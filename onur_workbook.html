@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onur — B2 Workbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060c10;--bg2:#0a1318;--surface:#0d1b22;--surface2:#112028;
+  --border:#1a3040;--border2:#1f3a4d;
+  --teal:#0d9488;--teal-l:#14b8a6;--teal-dim:rgba(13,148,136,0.12);
+  --cyan:#22d3ee;--cyan-dim:rgba(34,211,238,0.08);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.1);
+  --red:#ef4444;--red-dim:rgba(239,68,68,0.1);
+  --green:#22c55e;--green-dim:rgba(34,197,94,0.08);
+  --violet:#8b5cf6;--violet-dim:rgba(139,92,246,0.1);
+  --text:#e2f0f5;--muted:#5a8090;--muted2:#3a5060;
+  --sb:265px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-weight:300;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(13,148,136,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,0.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+
+/* SIDEBAR */
+.sb{width:var(--sb);background:var(--surface);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;display:flex;flex-direction:column;}
+.sb-logo{padding:22px 18px 16px;border-bottom:1px solid var(--border);}
+.sb-logo h1{font-family:'Space Mono',monospace;font-size:11px;color:var(--teal-l);letter-spacing:0.05em;margin-bottom:3px;}
+.sb-logo p{font-size:10px;color:var(--muted);line-height:1.4;}
+.sb-levels{padding:12px 18px;border-bottom:1px solid var(--border);}
+.sb-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.sb-bar-row{display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9px;color:var(--muted2);margin-bottom:5px;}
+.sb-track{flex:1;height:2px;background:var(--border);border-radius:1px;overflow:hidden;}
+.sb-fill{height:100%;border-radius:1px;}
+.sb-nav{padding:10px 0;flex:1;}
+.sb-home{width:100%;background:none;border:none;color:var(--muted);cursor:pointer;padding:9px 18px;display:flex;align-items:center;gap:9px;font-family:'Outfit',sans-serif;font-weight:500;font-size:12px;transition:all 0.15s;text-align:left;}
+.sb-home:hover{background:var(--teal-dim);color:var(--teal-l);}
+.sb-ph-wrap{padding:0 8px;margin-bottom:2px;}
+.sb-ph-btn{width:100%;background:none;border:none;color:var(--muted);cursor:pointer;padding:8px 10px;display:flex;align-items:center;gap:9px;font-family:'Outfit',sans-serif;font-weight:600;font-size:11.5px;transition:all 0.15s;text-align:left;border-radius:4px;}
+.sb-ph-btn:hover{background:var(--teal-dim);color:var(--teal-l);}
+.sb-badge{width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;flex-shrink:0;color:white;}
+.sb-sub{padding-left:43px;display:none;}
+.sb-sub.open{display:block;}
+.sb-sub-btn{width:100%;background:none;border:none;color:var(--muted2);cursor:pointer;padding:4px 10px;font-family:'Outfit',sans-serif;font-size:11px;transition:all 0.15s;text-align:left;border-radius:3px;}
+.sb-sub-btn:hover{color:var(--teal-l);}
+.sb-sub-btn.active{color:var(--teal);}
+.sb-foot{padding:12px 18px;border-top:1px solid var(--border);}
+.xp-box{background:var(--teal-dim);border:1px solid rgba(13,148,136,0.2);padding:9px;text-align:center;}
+.xp-val{font-family:'Space Mono',monospace;font-size:24px;font-weight:700;color:var(--teal-l);line-height:1;}
+.xp-lbl{font-size:8px;font-family:'Space Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:2px;}
+
+/* MAIN */
+.main{margin-left:var(--sb);flex:1;}
+.page{display:none;min-height:100vh;position:relative;z-index:1;}
+.page.active{display:block;}
+
+/* HOME */
+.home-hero{background:linear-gradient(135deg,#020609,#061218,#071820);padding:52px 48px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.home-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%,rgba(13,148,136,0.07),transparent 60%);}
+.home-hero::after{content:'B2';position:absolute;right:32px;bottom:-20px;font-family:'Fraunces',serif;font-size:200px;font-weight:700;color:rgba(13,148,136,0.03);line-height:1;pointer-events:none;}
+.htag{display:inline-block;background:var(--teal-dim);border:1px solid rgba(13,148,136,0.25);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal-l);padding:4px 12px;margin-bottom:16px;}
+.home-hero h1{font-family:'Fraunces',serif;font-size:clamp(30px,5vw,56px);font-weight:700;font-style:italic;color:var(--text);margin-bottom:10px;line-height:1.05;}
+.home-hero p{font-size:14px;color:var(--muted);max-width:480px;line-height:1.65;margin-bottom:28px;}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-stat{background:rgba(255,255,255,0.03);border:1px solid var(--border);padding:12px 18px;}
+.hs-val{font-family:'Space Mono',monospace;font-size:22px;color:var(--teal-l);line-height:1;display:block;}
+.hs-lbl{font-size:11px;color:var(--muted);margin-top:3px;}
+
+.home-body{padding:36px 48px;}
+.h-stitle{font-family:'Fraunces',serif;font-size:20px;font-weight:700;font-style:italic;margin-bottom:16px;color:var(--text);}
+.ph-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:36px;}
+.ph-card{background:var(--surface);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:border-color 0.2s,transform 0.2s;}
+.ph-card:hover{border-color:var(--teal);transform:translateY(-2px);}
+.ph-card-top{padding:18px;position:relative;overflow:hidden;}
+.ph-card-top::after{content:attr(data-num);position:absolute;right:10px;bottom:-15px;font-family:'Space Mono',monospace;font-size:70px;font-weight:700;color:rgba(255,255,255,0.04);pointer-events:none;}
+.ph-label{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:5px;}
+.ph-card-top h3{font-family:'Fraunces',serif;font-size:17px;font-weight:700;font-style:italic;color:white;margin-bottom:4px;}
+.ph-card-top p{font-size:11px;color:rgba(255,255,255,0.5);}
+.ph-card-bot{padding:12px 18px;}
+.ph-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px;}
+.ph-tag{font-family:'Space Mono',monospace;font-size:8px;padding:2px 7px;border:1px solid var(--border);color:var(--muted);}
+.ph-cta{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.05em;}
+
+/* PHASE HEADER */
+.ph-hero{padding:36px 48px 24px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.ph-hero::after{content:attr(data-emoji);position:absolute;right:40px;top:50%;transform:translateY(-50%);font-size:140px;opacity:0.05;pointer-events:none;}
+.ph-hero-tag{display:inline-block;background:rgba(255,255,255,0.07);font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;padding:3px 10px;margin-bottom:8px;color:rgba(255,255,255,0.5);}
+.ph-hero h1{font-family:'Fraunces',serif;font-size:28px;font-weight:700;font-style:italic;color:var(--text);margin-bottom:7px;}
+.ph-hero p{font-size:13.5px;color:var(--muted);max-width:520px;line-height:1.65;}
+.ph-goals{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;}
+.ph-goal{background:rgba(255,255,255,0.05);border:1px solid var(--border);padding:4px 11px;font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,0.5);letter-spacing:0.04em;}
+
+/* PHASE BODY */
+.ph-body{padding:28px 48px;}
+.week-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:20px;}
+.wtab{padding:6px 16px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-family:'Space Mono',monospace;font-size:10px;cursor:pointer;transition:all 0.15s;letter-spacing:0.05em;}
+.wtab.active{color:white;border-color:transparent;}
+.wtab:hover:not(.active){border-color:var(--teal);color:var(--teal-l);}
+.unit-panel{display:none;}
+.unit-panel.active{display:block;}
+
+.week-hdr{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.w-badge{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;padding:4px 11px;color:white;white-space:nowrap;letter-spacing:0.08em;}
+.week-hdr h3{font-size:15px;font-weight:700;color:var(--text);}
+.week-hdr p{font-size:11px;color:var(--muted);}
+
+/* LESSON BLOCK */
+.lblock{background:var(--surface);border:1px solid var(--border);margin-bottom:12px;overflow:hidden;transition:border-color 0.2s;}
+.lblock:hover{border-color:var(--border2);}
+.ltop{padding:13px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid var(--border);}
+.lico{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:1px solid var(--border);}
+.ltop-meta{flex:1;}
+.ltop-meta h3{font-size:13px;font-weight:700;margin-bottom:1px;color:var(--text);}
+.ltop-meta p{font-size:10.5px;color:var(--muted);}
+.lbadge{font-family:'Space Mono',monospace;font-size:8px;padding:2px 8px;border:1px solid;}
+.lbody{padding:4px 18px 18px;display:none;}
+.lbody.open{display:block;}
+.lbody>p{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.65;}
+
+/* ELEMENTS */
+.gram-box{border-left:2px solid;padding:16px;margin-bottom:13px;}
+.gram-box h4{font-size:13px;font-weight:700;margin-bottom:9px;color:var(--text);}
+.gram-box p{font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:8px;}
+.formula{background:var(--surface2);border:1px solid var(--border);padding:11px 13px;font-family:'Space Mono',monospace;font-size:11px;line-height:2;margin-bottom:9px;}
+.formula .ok{color:var(--green);}
+.formula .err{color:var(--red);}
+
+.tip-box{border-left:2px solid var(--amber);background:var(--amber-dim);padding:9px 13px;font-size:12.5px;color:#b28420;margin-bottom:13px;line-height:1.6;}
+
+.fb{padding:10px 13px;background:var(--surface2);border:1px solid var(--border);margin-bottom:7px;font-size:13.5px;line-height:1.6;display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.fb-num{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);min-width:18px;}
+.fi{display:inline-block;min-width:100px;padding:3px 8px;border:none;border-bottom:1.5px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-weight:500;font-size:12.5px;color:var(--text);outline:none;transition:border-color 0.2s;vertical-align:middle;}
+.fi:focus{border-bottom-color:var(--teal);}
+.fi.ok{border-bottom-color:var(--green);color:var(--green);}
+.fi.no{border-bottom-color:var(--red);color:var(--red);}
+.chk{padding:2px 9px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;cursor:pointer;vertical-align:middle;margin-left:4px;}
+
+.qex{border-left:1px solid var(--border);padding:5px 13px;margin:7px 0;background:var(--surface2);}
+.qex-wrong{font-family:'Space Mono',monospace;font-size:11px;color:var(--red);margin-bottom:3px;}
+.qex-right{font-family:'Space Mono',monospace;font-size:11px;color:var(--green);}
+.qex-note{font-size:10.5px;color:var(--muted);margin-top:3px;font-style:italic;}
+
+.sbox{background:var(--surface2);border:1px solid var(--border);border-left:2px solid var(--violet);padding:14px 16px;margin-bottom:12px;}
+.sbox h4{font-size:12.5px;font-weight:700;margin-bottom:5px;color:var(--text);}
+.sbox p{font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.6;}
+.sta{width:100%;min-height:75px;padding:9px 12px;background:var(--surface);border:1px solid var(--border);font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--text);outline:none;resize:vertical;line-height:1.6;}
+.sta:focus{border-color:var(--violet);}
+
+.vc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:7px;margin-bottom:12px;}
+.vc{background:var(--surface2);border:1px solid var(--border);padding:10px 12px;cursor:pointer;transition:border-color 0.2s;}
+.vc:hover{border-color:var(--teal);}
+.vc-cat{font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:3px;}
+.vc-term{font-size:13px;font-weight:700;color:var(--teal-l);margin-bottom:3px;}
+.vc-ex{font-size:10.5px;color:var(--muted);line-height:1.4;display:none;font-style:italic;}
+.vc.flip .vc-ex{display:block;}
+.vc.flip .vc-term{color:var(--cyan);}
+
+.ex-title{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;margin-top:14px;display:flex;align-items:center;gap:8px;}
+.ex-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.callout{border:1px solid var(--border);border-left:2px solid var(--teal);background:var(--teal-dim);padding:10px 14px;font-size:12.5px;color:var(--muted);line-height:1.65;margin:10px 0;}
+.callout strong{color:var(--text);}
+
+@media(max-width:700px){
+  .sb{width:210px;}
+  .main{margin-left:210px;}
+  .home-hero,.home-body,.ph-hero,.ph-body{padding-left:18px;padding-right:18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sb">
+  <div class="sb-logo">
+    <h1>// ONUR_B2_WORKBOOK</h1>
+    <p>R&D Engineer · Ankara · 6-Month B2 Target</p>
+  </div>
+  <div class="sb-levels">
+    <div class="sb-lbl">level_progress</div>
+    <div class="sb-bar-row">B1 <div class="sb-track"><div class="sb-fill" style="width:100%;background:var(--green);"></div></div> ✅</div>
+    <div class="sb-bar-row">B1+ <div class="sb-track"><div class="sb-fill" style="width:82%;background:var(--teal-l);"></div></div> 82%</div>
+    <div class="sb-bar-row">B2 <div class="sb-track"><div class="sb-fill" style="width:48%;background:var(--amber);"></div></div> 48%</div>
+  </div>
+  <div class="sb-nav">
+    <button class="sb-home" onclick="showPage('home')">🏠&nbsp; Home</button>
+    <div class="sb-ph-wrap">
+      <button class="sb-ph-btn" onclick="toggleNav(1,'p1')">
+        <div class="sb-badge" style="background:var(--teal);">1</div> Phase 1 — Accuracy
+      </button>
+      <div class="sb-sub" id="sub1">
+        <button class="sb-sub-btn" onclick="showUnit('p1','w1')">W1: Passive Voice</button>
+        <button class="sb-sub-btn" onclick="showUnit('p1','w2')">W2: Reported Speech</button>
+        <button class="sb-sub-btn" onclick="showUnit('p1','w3')">W3: Simple vs Continuous</button>
+        <button class="sb-sub-btn" onclick="showUnit('p1','w4')">W4: Professional Collocations</button>
+        <button class="sb-sub-btn" onclick="showUnit('p1','w5')">W5: Academic Writing Intro</button>
+        <button class="sb-sub-btn" onclick="showUnit('p1','w6')">W6: Lab Vocabulary</button>
+        <button class="sb-sub-btn" onclick="showUnit('p1','w7')">W7: Administrative English</button>
+        <button class="sb-sub-btn" onclick="showUnit('p1','w8')">W8: Phase 1 Test 🏆</button>
+      </div>
+    </div>
+    <div class="sb-ph-wrap">
+      <button class="sb-ph-btn" onclick="toggleNav(2,'p2')">
+        <div class="sb-badge" style="background:var(--amber);">2</div> Phase 2 — Professional
+      </button>
+      <div class="sb-sub" id="sub2">
+        <button class="sb-sub-btn" onclick="showUnit('p2','w1')">W9: Academic Writing Structure</button>
+        <button class="sb-sub-btn" onclick="showUnit('p2','w2')">W10: Formal vs Informal</button>
+        <button class="sb-sub-btn" onclick="showUnit('p2','w3')">W11: Complex Structures</button>
+        <button class="sb-sub-btn" onclick="showUnit('p2','w4')">W12: Vocabulary — Admin/Legal</button>
+        <button class="sb-sub-btn" onclick="showUnit('p2','w5')">W13: Presenting Data</button>
+        <button class="sb-sub-btn" onclick="showUnit('p2','w6')">W14: Hedging Language</button>
+        <button class="sb-sub-btn" onclick="showUnit('p2','w7')">W15: B2 Reading</button>
+        <button class="sb-sub-btn" onclick="showUnit('p2','w8')">W16: Phase 2 Test 🏆</button>
+      </div>
+    </div>
+    <div class="sb-ph-wrap">
+      <button class="sb-ph-btn" onclick="toggleNav(3,'p3')">
+        <div class="sb-badge" style="background:var(--violet);">3</div> Phase 3 — B2 Mastery
+      </button>
+      <div class="sb-sub" id="sub3">
+        <button class="sb-sub-btn" onclick="showUnit('p3','w1')">W17: Research Presentation</button>
+        <button class="sb-sub-btn" onclick="showUnit('p3','w2')">W18: Discussion & Debate</button>
+        <button class="sb-sub-btn" onclick="showUnit('p3','w3')">W19: Abstract Writing</button>
+        <button class="sb-sub-btn" onclick="showUnit('p3','w4')">W20: Extended Monologue</button>
+        <button class="sb-sub-btn" onclick="showUnit('p3','w5')">W21: B2 Reading — Science</button>
+        <button class="sb-sub-btn" onclick="showUnit('p3','w6')">W22: Accuracy Consolidation</button>
+        <button class="sb-sub-btn" onclick="showUnit('p3','w7')">W23: Mock B2 Test</button>
+        <button class="sb-sub-btn" onclick="showUnit('p3','w8')">W24: B2 Final 🏆</button>
+      </div>
+    </div>
+  </div>
+  <div class="sb-foot">
+    <div class="xp-box">
+      <div class="xp-val" id="xpNum">0</div>
+      <div class="xp-lbl">// XP_EARNED</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="home-hero">
+    <div class="htag">// personal_workbook · initialized</div>
+    <h1>Onur's Road<br>to B2 English</h1>
+    <p>Built around your world — hydrometallurgy, rare earth research, Ankara life, and the Kaizen philosophy you already apply to your work. 24 weeks. 1% at a time.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hs-val">24</span><div class="hs-lbl">Weeks</div></div>
+      <div class="hero-stat"><span class="hs-val">3</span><div class="hs-lbl">Phases</div></div>
+      <div class="hero-stat"><span class="hs-val">72+</span><div class="hs-lbl">Exercises</div></div>
+      <div class="hero-stat"><span class="hs-val">B2</span><div class="hs-lbl">Target</div></div>
+    </div>
+  </div>
+  <div class="home-body">
+    <div class="h-stitle">Your 6-Month Journey</div>
+    <div class="ph-cards">
+      <div class="ph-card" onclick="showPage('p1')">
+        <div class="ph-card-top" style="background:linear-gradient(135deg,#021810,#062820,#09382c);" data-num="01">
+          <div class="ph-label">Phase 1 · Weeks 1–8</div>
+          <h3>Accuracy Foundation</h3>
+          <p>Fix the gaps between what you know and what you produce</p>
+        </div>
+        <div class="ph-card-bot">
+          <div class="ph-tags"><span class="ph-tag">Passive Voice</span><span class="ph-tag">Reported Speech</span><span class="ph-tag">Simple/Continuous</span><span class="ph-tag">Collocations</span></div>
+          <div class="ph-cta" style="color:var(--teal);">→ Start Phase 1</div>
+        </div>
+      </div>
+      <div class="ph-card" onclick="showPage('p2')">
+        <div class="ph-card-top" style="background:linear-gradient(135deg,#1a0e00,#2d1e00,#3d2b00);" data-num="02">
+          <div class="ph-label">Phase 2 · Weeks 9–16</div>
+          <h3>Professional Expression</h3>
+          <p>Academic writing, formal register, data presentation</p>
+        </div>
+        <div class="ph-card-bot">
+          <div class="ph-tags"><span class="ph-tag">Academic Writing</span><span class="ph-tag">Formal Register</span><span class="ph-tag">Hedging</span><span class="ph-tag">B2 Reading</span></div>
+          <div class="ph-cta" style="color:var(--amber);">→ Start Phase 2</div>
+        </div>
+      </div>
+      <div class="ph-card" onclick="showPage('p3')">
+        <div class="ph-card-top" style="background:linear-gradient(135deg,#0f0820,#1e1240,#2a1a58);" data-num="03">
+          <div class="ph-label">Phase 3 · Weeks 17–24</div>
+          <h3>B2 Mastery</h3>
+          <p>Research presentation, debate, and the final test</p>
+        </div>
+        <div class="ph-card-bot">
+          <div class="ph-tags"><span class="ph-tag">Presentation</span><span class="ph-tag">Discussion</span><span class="ph-tag">Abstract</span><span class="ph-tag">B2 Test</span></div>
+          <div class="ph-cta" style="color:var(--violet);">→ Start Phase 3</div>
+        </div>
+      </div>
+    </div>
+    <div class="h-stitle">How to Use This Workbook</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;">
+      <div style="background:var(--surface);border:1px solid var(--border);padding:15px;"><div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--teal);margin-bottom:7px;">// RULE_01</div><div style="font-size:11.5px;color:var(--muted);line-height:1.55;">One week at a time. Do not rush. Accuracy over speed — Kaizen applies to grammar too.</div></div>
+      <div style="background:var(--surface);border:1px solid var(--border);padding:15px;"><div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--teal);margin-bottom:7px;">// RULE_02</div><div style="font-size:11.5px;color:var(--muted);line-height:1.55;">The daily report: Every morning, report 3 things you heard/said in correct reported speech. Do this in writing or mentally.</div></div>
+      <div style="background:var(--surface);border:1px solid var(--border);padding:15px;"><div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--teal);margin-bottom:7px;">// RULE_03</div><div style="font-size:11.5px;color:var(--muted);line-height:1.55;">Every lab process you do — also describe it in English passive voice. "The sample was weighed and dissolved in..."</div></div>
+      <div style="background:var(--surface);border:1px solid var(--border);padding:15px;"><div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--teal);margin-bottom:7px;">// RULE_04</div><div style="font-size:11.5px;color:var(--muted);line-height:1.55;">5 new collocations per week — always in a sentence about your work. Never memorise words in isolation.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 1 -->
+<div class="page" id="page-p1">
+  <div class="ph-hero" style="background:linear-gradient(135deg,#021810,#062820,#07201a);" data-emoji="⚡">
+    <div class="ph-hero-tag">Phase 1 · Weeks 1–8</div>
+    <h1>Accuracy Foundation ⚡</h1>
+    <p>Your grammar knowledge is already B2. Phase 1 is about making that knowledge fast and automatic in spontaneous speech — closing the gap between what you know and what you produce.</p>
+    <div class="ph-goals">
+      <span class="ph-goal">✅ Passive voice — automatic</span>
+      <span class="ph-goal">✅ Reported speech backshift — consistent</span>
+      <span class="ph-goal">✅ Simple vs continuous — zero confusion</span>
+      <span class="ph-goal">✅ 40 professional collocations</span>
+      <span class="ph-goal">✅ Lab paragraph writing</span>
+    </div>
+  </div>
+  <div class="ph-body">
+    <div class="week-tabs" id="tabs-p1">
+      <button class="wtab active" style="background:var(--teal);color:white;" onclick="showUnit('p1','w1')">W1</button>
+      <button class="wtab" onclick="showUnit('p1','w2')">W2</button>
+      <button class="wtab" onclick="showUnit('p1','w3')">W3</button>
+      <button class="wtab" onclick="showUnit('p1','w4')">W4</button>
+      <button class="wtab" onclick="showUnit('p1','w5')">W5</button>
+      <button class="wtab" onclick="showUnit('p1','w6')">W6</button>
+      <button class="wtab" onclick="showUnit('p1','w7')">W7</button>
+      <button class="wtab" onclick="showUnit('p1','w8')">W8</button>
+    </div>
+
+    <!-- W1 -->
+    <div class="unit-panel active" id="unit-p1-w1">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--teal);">WEEK 01</span><div><h3>Passive Voice — Active or Passive?</h3><p>The most important accuracy target for B2</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p1w1')">
+          <div class="lico">⚗️</div>
+          <div class="ltop-meta"><h3>Grammar: Active vs Passive — When to Use Each</h3><p>With lab process examples from your actual work</p></div>
+          <span class="lbadge" style="border-color:var(--teal);color:var(--teal);">GRAMMAR</span>
+        </div>
+        <div class="lbody open" id="p1w1">
+          <div class="gram-box" style="border-color:var(--teal);background:var(--teal-dim);">
+            <h4>// RULE: Active vs Passive</h4>
+            <div class="formula">
+              <div class="ok">ACTIVE: Subject + verb + object → "I dissolved the sample in acid."</div>
+              <div class="ok">PASSIVE: Object + was/were + past participle → "The sample was dissolved in acid."</div>
+              <div class="err">ERROR: "I was handled it." → Subject is the agent → USE ACTIVE → "I handled it."</div>
+            </div>
+            <p><strong>When to use passive:</strong><br>
+            ① Academic/lab writing — "Experiments were conducted at room temperature."<br>
+            ② When the agent is unknown or unimportant — "The product was stored incorrectly."<br>
+            ③ Formal descriptions of processes — "The solution was filtered and dried."</p>
+            <p><strong>When NOT to use passive:</strong><br>
+            ① When you are clearly the person who did something: "I handled the procedure." NOT "I was handled the procedure."<br>
+            ② In casual conversation about what you personally did.</p>
+          </div>
+          <div class="qex">
+            <div class="qex-wrong">✗ "There was a lot of procedure, but I was handled it."</div>
+            <div class="qex-right">✓ "There was a lot of procedure, but I handled it." (active: I was the agent)</div>
+          </div>
+          <div class="ex-title">Exercise 1 — Active or Passive?</div>
+          <div class="fb"><span class="fb-num">1.</span><span>10 grams of the sample _______ (dissolve) in sulphuric acid at 80°C.</span><input class="fi" id="p1w1e1" placeholder="passive"><button class="chk" onclick="chk('p1w1e1','was dissolved')">✓</button></div>
+          <div class="fb"><span class="fb-num">2.</span><span>I _______ (handle) the whole procedure from start to finish.</span><input class="fi" id="p1w1e2" placeholder="active"><button class="chk" onclick="chk('p1w1e2','handled')">✓</button></div>
+          <div class="fb"><span class="fb-num">3.</span><span>The purity _______ (measure) using spectroscopy.</span><input class="fi" id="p1w1e3" placeholder="passive"><button class="chk" onclick="chk('p1w1e3','was measured')">✓</button></div>
+          <div class="fb"><span class="fb-num">4.</span><span>I _______ (produce) 10 grams in the first experiment.</span><input class="fi" id="p1w1e4" placeholder="active"><button class="chk" onclick="chk('p1w1e4','produced')">✓</button></div>
+          <div class="fb"><span class="fb-num">5.</span><span>The final product _______ (store) at room temperature overnight.</span><input class="fi" id="p1w1e5" placeholder="passive"><button class="chk" onclick="chk('p1w1e5','was stored')">✓</button></div>
+          <div class="sbox">
+            <h4>🔬 Lab Report Paragraph</h4>
+            <p>Write a 6-sentence description of one of your experiments in academic passive voice. Use: was dissolved, was filtered, was measured, was achieved, was conducted, was stored.</p>
+            <textarea class="sta" placeholder="The experiment was conducted at the institute's central laboratory using a large industrial oven. A 200-gram sample was prepared and dissolved in sulphuric acid at 80°C. The leaching process was carried out for 6 hours. The solution was then filtered and the metals were separated using solvent extraction. A purity of 97% was achieved in the final product..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W2 -->
+    <div class="unit-panel" id="unit-p1-w2">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--teal);">WEEK 02</span><div><h3>Reported Speech — Tense Backshift</h3><p>The rule that separates B1+ from B2</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p1w2')">
+          <div class="lico">💬</div>
+          <div class="ltop-meta"><h3>Grammar: Reported Speech — Backshift Rules</h3><p>will→would, is→was, am doing→was doing, can→could</p></div>
+          <span class="lbadge" style="border-color:var(--amber);color:var(--amber);">GRAMMAR</span>
+        </div>
+        <div class="lbody" id="p1w2">
+          <div class="gram-box" style="border-color:var(--amber);background:var(--amber-dim);">
+            <h4>// BACKSHIFT TABLE</h4>
+            <div class="formula">
+              <div>Direct → Reported</div>
+              <div class="ok">"She WILL be late." → He said she WOULD be late.</div>
+              <div class="ok">"I AM working." → She said she WAS working.</div>
+              <div class="ok">"We CAN do it." → They said they COULD do it.</div>
+              <div class="ok">"I HAVE finished." → He said he HAD finished.</div>
+              <div class="err">✗ "I told you that she WILL be late." (no backshift — ERROR at B2 level)</div>
+            </div>
+          </div>
+          <div class="ex-title">Daily Report Practice</div>
+          <div class="fb"><span class="fb-num">1.</span><span>"I will finish the experiment by Friday." → My manager said he _______ the experiment by Friday.</span><input class="fi" id="p1w2e1" style="width:160px;" placeholder="backshift"><button class="chk" onclick="chkContains('p1w2e1',['would finish'])">✓</button></div>
+          <div class="fb"><span class="fb-num">2.</span><span>"We are planning to visit your lab." → They said they _______ to visit our lab.</span><input class="fi" id="p1w2e2" style="width:160px;" placeholder="backshift"><button class="chk" onclick="chkContains('p1w2e2',['were planning'])">✓</button></div>
+          <div class="fb"><span class="fb-num">3.</span><span>"Seda can start the job next month." → They told me Seda _______ the job next month.</span><input class="fi" id="p1w2e3" style="width:160px;" placeholder="backshift"><button class="chk" onclick="chkContains('p1w2e3',['could start'])">✓</button></div>
+          <div class="fb"><span class="fb-num">4.</span><span>"The results have been confirmed." → The team reported that the results _______.</span><input class="fi" id="p1w2e4" style="width:160px;" placeholder="backshift"><button class="chk" onclick="chkContains('p1w2e4',['had been confirmed'])">✓</button></div>
+          <div class="sbox">
+            <h4>📋 Your Daily Report — Sentences from THIS week</h4>
+            <p>Write 5 sentences reporting real things you said, heard, or read this week. Use correct backshift every time.</p>
+            <textarea class="sta" style="min-height:100px;" placeholder="1. My colleague told me that the new equipment would arrive next week.&#10;2. Seda said that she would accept the job offer because the salary was acceptable.&#10;3. My manager explained that the pilot scale trial was planned for next month.&#10;4. I told Bernice that I had been working late every day this week.&#10;5. The landlord informed me that the rent would increase starting from next month."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W3 -->
+    <div class="unit-panel" id="unit-p1-w3">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--teal);">WEEK 03</span><div><h3>Simple vs Continuous — End the Confusion</h3><p>Habit vs right now vs temporary period</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p1w3')">
+          <div class="lico">🔬</div>
+          <div class="ltop-meta"><h3>Grammar: Present Simple vs Present Continuous</h3><p>Three contexts — three rules</p></div>
+          <span class="lbadge" style="border-color:var(--cyan);color:var(--cyan);">GRAMMAR</span>
+        </div>
+        <div class="lbody" id="p1w3">
+          <div class="gram-box" style="border-color:var(--cyan);background:var(--cyan-dim);">
+            <h4>// THREE CONTEXTS</h4>
+            <div class="formula">
+              <div class="ok">SIMPLE PRESENT = habit/routine/fact (always true)</div>
+              <div>"Every day I <span class="ok">check</span> my schedule and <span class="ok">go</span> to the laboratory."</div>
+              <div style="margin-top:6px;" class="ok">PRESENT CONTINUOUS = right now (this moment)</div>
+              <div>"Right now I <span class="ok">am talking</span> to Bernice."</div>
+              <div style="margin-top:6px;" class="ok">PRESENT CONTINUOUS = temporary period</div>
+              <div>"This month I <span class="ok">am working</span> on the pilot scale. (not my normal work)"</div>
+              <div style="margin-top:6px;" class="err">✗ "Every day I am going to my office." → routine = SIMPLE: "Every day I go to my office."</div>
+            </div>
+          </div>
+          <div class="qex">
+            <div class="qex-wrong">✗ "I'm going to my office and after I'm going to do my laboratory."</div>
+            <div class="qex-right">✓ "I go to my office and then I go to the laboratory." (daily routine)</div>
+          </div>
+          <div class="ex-title">Onur's Lab Routine — Fix the Verb</div>
+          <div class="fb"><span class="fb-num">1.</span><span>Every morning I _______ (walk) to the office — it takes 20 minutes.</span><input class="fi" id="p1w3e1" placeholder="verb"><button class="chk" onclick="chk('p1w3e1','walk')">✓</button></div>
+          <div class="fb"><span class="fb-num">2.</span><span>Right now I _______ (work) on an experiment in the pilot scale facility.</span><input class="fi" id="p1w3e2" placeholder="verb"><button class="chk" onclick="chk('p1w3e2','am working')">✓</button></div>
+          <div class="fb"><span class="fb-num">3.</span><span>I usually _______ (arrive) at the lab by 8:30 every morning.</span><input class="fi" id="p1w3e3" placeholder="verb"><button class="chk" onclick="chk('p1w3e3','arrive')">✓</button></div>
+          <div class="fb"><span class="fb-num">4.</span><span>This week I _______ (stay) late because we have a deadline on Friday.</span><input class="fi" id="p1w3e4" placeholder="verb"><button class="chk" onclick="chk('p1w3e4','am staying')">✓</button></div>
+          <div class="fb"><span class="fb-num">5.</span><span>I always _______ (check) the experiment notes before starting.</span><input class="fi" id="p1w3e5" placeholder="verb"><button class="chk" onclick="chk('p1w3e5','check')">✓</button></div>
+          <div class="sbox">
+            <h4>🗓️ Describe Your Morning Routine</h4>
+            <p>Write 8 sentences about your typical morning using simple present for habits and present continuous for what's happening right now or this week only.</p>
+            <textarea class="sta" style="min-height:110px;" placeholder="Every morning I wake up at 7 AM and walk to work. It takes about 20 minutes if I take the long route. When I arrive, I check my schedule and review my experiment notes. I usually drink coffee before going to the laboratory. Right now I am working on a particularly important experiment because we need to scale up to 200 grams this month..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W4 -->
+    <div class="unit-panel" id="unit-p1-w4">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--teal);">WEEK 04</span><div><h3>Professional Collocations — Sound Like a Scientist</h3><p>Upgrade "do experiment" to real academic English</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p1w4')">
+          <div class="lico">🧪</div>
+          <div class="ltop-meta"><h3>Vocabulary: Lab & Research Collocations</h3><p>Click each card — then use it in a sentence about YOUR work</p></div>
+          <span class="lbadge" style="border-color:var(--green);color:var(--green);">VOCAB</span>
+        </div>
+        <div class="lbody" id="p1w4">
+          <div class="tip-box">💡 A collocation is a verb-noun pair that sounds natural together. "Carry out an experiment" sounds professional. "Do an experiment" sounds like a school student.</div>
+          <div class="vc-grid">
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">lab process</div><div class="vc-term">carry out / conduct</div><div class="vc-ex">"We conducted leaching experiments over three months."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">results</div><div class="vc-term">obtain / achieve</div><div class="vc-ex">"We obtained a purity of 97% — unprecedented in Turkey."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">analysis</div><div class="vc-term">perform an analysis</div><div class="vc-ex">"A spectroscopic analysis was performed on each sample."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">production</div><div class="vc-term">scale up</div><div class="vc-ex">"The process needs to be scaled up from lab to pilot scale."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">research</div><div class="vc-term">publish / present</div><div class="vc-ex">"We plan to present our findings at an international conference."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">conditions</div><div class="vc-term">optimise / determine</div><div class="vc-ex">"I determined the optimum conditions for the leaching process."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">metals</div><div class="vc-term">extract / separate / isolate</div><div class="vc-ex">"Nickel and cobalt were extracted and separated from the iron."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">safety</div><div class="vc-term">handle with care</div><div class="vc-ex">"Hydrofluoric acid must be handled with extreme care."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">process</div><div class="vc-term">run / set up</div><div class="vc-ex">"I set up the leaching process at 80°C and ran it for 6 hours."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">problem</div><div class="vc-term">address / overcome</div><div class="vc-ex">"We overcame the contamination challenge by adjusting pH levels."</div></div>
+          </div>
+          <div class="sbox">
+            <h4>🏆 Write About Your Breakthrough</h4>
+            <p>Write 8–10 sentences about your rare earth achievement — as if explaining it to an international scientist. Use at least 6 collocations from above.</p>
+            <textarea class="sta" style="min-height:140px;" placeholder="Our team has been conducting research into rare earth element extraction for the past two years. I determined the optimum conditions for the leaching process using hydrofluoric acid and sulphuric acid. After carrying out over 100 experiments, we achieved a purity of 97% — the highest recorded in Turkey. The separation of neodymium and cobalt from iron was accomplished using solvent extraction methods. Currently, we are in the process of scaling up from lab scale (10g) to pilot scale (200g). We plan to present these results at an international conference and publish our findings in a peer-reviewed journal..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W5 -->
+    <div class="unit-panel" id="unit-p1-w5">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--teal);">WEEK 05</span><div><h3>Academic Writing — Structure & Passive</h3><p>Introduction · Method · Result · Discussion</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p1w5')">
+          <div class="lico">📄</div>
+          <div class="ltop-meta"><h3>Writing: The IMRaD Structure</h3><p>How scientific writing is organised — and why it uses passive</p></div>
+          <span class="lbadge" style="border-color:var(--violet);color:var(--violet);">WRITING</span>
+        </div>
+        <div class="lbody" id="p1w5">
+          <div class="gram-box" style="border-color:var(--violet);background:var(--violet-dim);">
+            <h4>// ACADEMIC PARAGRAPH STRUCTURE (IMRaD)</h4>
+            <p><strong>Introduction:</strong> "This study investigates the extraction of rare earth elements from..." (active or passive)<br>
+            <strong>Method:</strong> "The sample was dissolved in sulphuric acid. The solution was then filtered..." (passive — standard)<br>
+            <strong>Result:</strong> "A purity of 97% was achieved. The yield was calculated at..." (passive — standard)<br>
+            <strong>Discussion:</strong> "These results suggest that... / This indicates that... / The findings demonstrate that..." (active with hedging)</p>
+          </div>
+          <div class="callout"><strong>Why passive in academic writing?</strong> Scientific writing focuses on what happened (the process/result), not who did it. Passive removes the personal subject — making it sound objective and formal. "The sample was weighed" sounds more scientific than "I weighed the sample."</div>
+          <div class="sbox">
+            <h4>📄 Write a Methods Paragraph</h4>
+            <p>Describe the leaching process in academic passive voice. 6–8 sentences. Use: was prepared / was dissolved / was heated / was filtered / was extracted / was measured / was achieved.</p>
+            <textarea class="sta" style="min-height:130px;" placeholder="In this study, 10 grams of the ore sample was prepared and weighed. The sample was then dissolved in a solution of sulphuric acid at a temperature of 80°C. The mixture was stirred continuously for six hours. After leaching, the solution was filtered to remove undissolved particles. The metals were then extracted using solvent extraction methods. A purity of 97% was achieved in the final neodymium-cobalt product. These results were confirmed by spectroscopic analysis..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W6 -->
+    <div class="unit-panel" id="unit-p1-w6">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--teal);">WEEK 06</span><div><h3>Lab & Science Vocabulary</h3><p>The words your international colleagues use</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p1w6')">
+          <div class="lico">🔭</div>
+          <div class="ltop-meta"><h3>Vocabulary: Science & Research English</h3><p>Click to learn — then use in your lab description</p></div>
+          <span class="lbadge" style="border-color:var(--green);color:var(--green);">VOCAB</span>
+        </div>
+        <div class="lbody" id="p1w6">
+          <div class="vc-grid">
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">noun</div><div class="vc-term">batch</div><div class="vc-ex">"One batch of 200 grams was produced in the pilot scale trial."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">noun</div><div class="vc-term">yield</div><div class="vc-ex">"The yield was calculated at 94% — above our target."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">noun</div><div class="vc-term">breakthrough</div><div class="vc-ex">"This was a significant breakthrough — no one in Turkey had achieved this before."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">noun</div><div class="vc-term">parameter</div><div class="vc-ex">"We adjusted the temperature and pH parameters to optimise the process."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">adjective</div><div class="vc-term">groundbreaking</div><div class="vc-ex">"Our research is considered groundbreaking in the Turkish metallurgy sector."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">phrase</div><div class="vc-term">scale up</div><div class="vc-ex">"We are ready to scale up from 10 grams to 200 grams per batch."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">noun</div><div class="vc-term">purity</div><div class="vc-ex">"The final product had a purity of 97%, exceeding our target."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">phrase</div><div class="vc-term">inhale / exposure risk</div><div class="vc-ex">"There is a significant exposure risk when working with hydrofluoric acid."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">noun</div><div class="vc-term">contamination</div><div class="vc-ex">"Iron contamination in the sample reduced the purity of the final product."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">phrase</div><div class="vc-term">trial and error</div><div class="vc-ex">"Like Dyson's 5,000 prototypes, this required significant trial and error."</div></div>
+          </div>
+          <div class="sbox">
+            <h4>🔬 Explain Your Research to a Non-Scientist</h4>
+            <p>Write 6–8 sentences explaining your rare earth research to someone who doesn't know science. Use analogies (like the sugar-in-tea analogy you already use!). Use at least 5 vocabulary words above.</p>
+            <textarea class="sta" placeholder="Imagine dissolving sugar in tea — the sugar disappears into the liquid. In our laboratory, we do something similar but with metals. We take an ore sample containing valuable rare earth elements — like neodymium, which is used in powerful magnets — and we dissolve it in acid. This is called leaching. After several batches and a lot of trial and error, we achieved a groundbreaking result: a purity of 97%, which had never been reached in Turkey before..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W7 -->
+    <div class="unit-panel" id="unit-p1-w7">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--teal);">WEEK 07</span><div><h3>Administrative English</h3><p>Landlord, contracts, applications — everyday life vocabulary</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p1w7')">
+          <div class="lico">📋</div>
+          <div class="ltop-meta"><h3>Vocabulary: Life Admin English</h3><p>The words that come up in your daily life — right now!</p></div>
+          <span class="lbadge" style="border-color:var(--amber);color:var(--amber);">VOCAB</span>
+        </div>
+        <div class="lbody" id="p1w7">
+          <div class="tip-box">💡 These words are directly from your life this month: rent increase, Seda's job offer, Italy application. Learn them in context!</div>
+          <div class="vc-grid">
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">housing</div><div class="vc-term">landlord / tenant</div><div class="vc-ex">"Our landlord increased the rent from 30,000 to 42,000 — we are tenants."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">legal</div><div class="vc-term">lease / rental agreement</div><div class="vc-ex">"According to our lease, the landlord must give 30 days notice."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">work</div><div class="vc-term">job offer / accept / decline</div><div class="vc-ex">"Seda received a job offer and decided to accept it."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">work</div><div class="vc-term">annual leave / notice period</div><div class="vc-ex">"After one year, employees are entitled to annual leave."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">travel</div><div class="vc-term">application / visa / apply for</div><div class="vc-ex">"We applied for the visa but missed the deadline for the March flight."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">finance</div><div class="vc-term">negotiate / increase</div><div class="vc-ex">"We negotiated with the landlord about the rent increase."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">family</div><div class="vc-term">childcare / routine</div><div class="vc-ex">"We need to arrange childcare before Seda starts her new job."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">work</div><div class="vc-term">commute / service bus</div><div class="vc-ex">"Seda might use the company service bus for her daily commute."</div></div>
+          </div>
+          <div class="sbox">
+            <h4>📋 Describe Your Current Situation</h4>
+            <p>Write 7–8 sentences about what's happening in your life right now — Seda's new job, the rent situation, the Italy plans. Use admin vocabulary above + correct tenses!</p>
+            <textarea class="sta" style="min-height:110px;" placeholder="Our landlord recently informed us that the rent would increase from 30,000 to 42,000 lira. Although we were not happy about this, we negotiated and eventually agreed to the new terms. Seda received a job offer this week and will accept it tomorrow. However, we need to arrange childcare before she starts because Neva will need to be looked after while Seda is at work. We had also applied for visas to visit Italy but unfortunately we missed the deadlines for both March and April flights..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W8 TEST -->
+    <div class="unit-panel" id="unit-p1-w8">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--green);">WEEK 08</span><div><h3>Phase 1 Test 🏆</h3><p>Passive voice · Reported speech · Simple/Continuous · Collocations</p></div></div>
+      <div style="background:var(--surface);border:1px solid var(--teal);padding:20px 24px;margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div><div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--teal);margin-bottom:4px;">// PHASE_1_ASSESSMENT</div><div style="font-family:'Fraunces',serif;font-size:18px;font-style:italic;color:var(--text);">Grammar Accuracy Test</div></div>
+          <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);">Name: Onur · Score: ___ / 20</div>
+        </div>
+      </div>
+      <div class="ex-title">All Phase 1 Topics</div>
+      <div class="fb"><span class="fb-num">1.</span><span>10 grams of sample _______ (dissolve) in acid at 80°C. (passive)</span><input class="fi" id="t1e1" placeholder="passive"><button class="chk" onclick="chk('t1e1','was dissolved')">✓</button></div>
+      <div class="fb"><span class="fb-num">2.</span><span>Fix: "I was handled all the paperwork myself." →</span><input class="fi" id="t1e2" style="width:220px;" placeholder="correct form"><button class="chk" onclick="chkContains('t1e2',['handled'])">✓</button></div>
+      <div class="fb"><span class="fb-num">3.</span><span>"We will achieve 200 grams." → My manager said we _______ 200 grams. (reported)</span><input class="fi" id="t1e3" style="width:160px;" placeholder="backshift"><button class="chk" onclick="chkContains('t1e3',['would achieve'])">✓</button></div>
+      <div class="fb"><span class="fb-num">4.</span><span>Every morning, I _______ (walk) to the office. It's my routine. (simple)</span><input class="fi" id="t1e4" placeholder="verb"><button class="chk" onclick="chk('t1e4','walk')">✓</button></div>
+      <div class="fb"><span class="fb-num">5.</span><span>This week I _______ (stay) late because of the pilot scale deadline. (continuous)</span><input class="fi" id="t1e5" placeholder="verb"><button class="chk" onclick="chk('t1e5','am staying')">✓</button></div>
+      <div class="fb"><span class="fb-num">6.</span><span>Replace "do": "We need to _______ more experiments on this sample." (professional)</span><input class="fi" id="t1e6" placeholder="professional verb"><button class="chk" onclick="chkContains('t1e6',['conduct','carry out','run'])">✓</button></div>
+      <div class="fb"><span class="fb-num">7.</span><span>Replace "get": "We need to _______ a purity of at least 95%." (professional)</span><input class="fi" id="t1e7" placeholder="professional verb"><button class="chk" onclick="chkContains('t1e7',['achieve','obtain','reach'])">✓</button></div>
+      <div class="fb"><span class="fb-num">8.</span><span>What do you call the person you rent from? A _______</span><input class="fi" id="t1e8" placeholder="word"><button class="chk" onclick="chk('t1e8','landlord')">✓</button></div>
+      <div class="sbox" style="margin-top:18px;">
+        <h4>📝 Writing Test — 12 points</h4>
+        <p>Describe your research achievement in 8–10 sentences. Use: passive voice for the lab process, reported speech (what your manager said), simple present for your routine, professional collocations throughout.</p>
+        <textarea class="sta" style="min-height:140px;" placeholder="Every morning I check my experiment notes before going to the laboratory. This year, our team has been conducting research into rare earth element extraction. A series of leaching experiments was carried out using sulphuric acid and hydrofluoric acid. The metals were extracted using solvent extraction methods and a purity of 97% was achieved. My manager told me that the results would be presented at a national conference. We are now working on scaling up the process to pilot scale..."></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 2 -->
+<div class="page" id="page-p2">
+  <div class="ph-hero" style="background:linear-gradient(135deg,#0d0800,#201400,#2a1c00);" data-emoji="📊">
+    <div class="ph-hero-tag">Phase 2 · Weeks 9–16</div>
+    <h1>Professional Expression 📊</h1>
+    <p>In Weeks 9–16 you will develop the language skills your international career requires — academic writing, formal register, hedging, and data presentation. The language of a research scientist.</p>
+    <div class="ph-goals">
+      <span class="ph-goal">✅ Full academic paragraph structure</span>
+      <span class="ph-goal">✅ Formal vs informal register</span>
+      <span class="ph-goal">✅ Hedging language for research</span>
+      <span class="ph-goal">✅ Data presentation vocabulary</span>
+      <span class="ph-goal">✅ B2 reading — science articles</span>
+    </div>
+  </div>
+  <div class="ph-body">
+    <div class="week-tabs" id="tabs-p2">
+      <button class="wtab active" style="background:var(--amber);color:white;" onclick="showUnit('p2','w1')">W9</button>
+      <button class="wtab" onclick="showUnit('p2','w2')">W10</button>
+      <button class="wtab" onclick="showUnit('p2','w3')">W11</button>
+      <button class="wtab" onclick="showUnit('p2','w4')">W12</button>
+      <button class="wtab" onclick="showUnit('p2','w5')">W13</button>
+      <button class="wtab" onclick="showUnit('p2','w6')">W14</button>
+      <button class="wtab" onclick="showUnit('p2','w7')">W15</button>
+      <button class="wtab" onclick="showUnit('p2','w8')">W16</button>
+    </div>
+
+    <div class="unit-panel active" id="unit-p2-w1">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--amber);">WEEK 09</span><div><h3>Academic Writing — The Full Structure</h3><p>Introduction · Method · Result · Discussion</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p2w1')">
+          <div class="lico">📄</div>
+          <div class="ltop-meta"><h3>Writing: Complete Research Paragraph in English</h3><p>Your rare earth work in full academic format</p></div>
+          <span class="lbadge" style="border-color:var(--amber);color:var(--amber);">WRITING</span>
+        </div>
+        <div class="lbody" id="p2w1">
+          <div class="gram-box" style="border-color:var(--amber);background:var(--amber-dim);">
+            <h4>// FULL ACADEMIC STRUCTURE</h4>
+            <p><strong>1. Introduction:</strong> "This paper investigates / This study aims to / The purpose of this research is to..."<br>
+            <strong>2. Background:</strong> "Previous studies have shown... / To date, no research has demonstrated..."<br>
+            <strong>3. Method:</strong> "A 10-gram sample was prepared... The solution was heated to..."<br>
+            <strong>4. Results:</strong> "A purity of 97% was achieved... The yield was calculated at..."<br>
+            <strong>5. Discussion:</strong> "These results suggest... / This indicates that... / Further research is required..."<br>
+            <strong>6. Conclusion:</strong> "In conclusion, this study has demonstrated that..."</p>
+          </div>
+          <div class="sbox">
+            <h4>📄 Write Your Research Summary</h4>
+            <p>Write a full 6-part academic paragraph about your rare earth project. One sentence per section minimum. This is the kind of text you might send to an international partner or include in a report.</p>
+            <textarea class="sta" style="min-height:180px;" placeholder="Introduction: This study investigates the hydrometallurgical extraction of rare earth elements (REEs) from domestic ore samples.&#10;Background: To date, no research group in Turkey has achieved a purity level above 95% using domestic ore sources.&#10;Method: A 10-gram sample was prepared and dissolved in a sulphuric acid solution at 80°C. The leaching process was carried out for 6 hours, after which the solution was filtered.&#10;Results: A purity of 97% was achieved in the final neodymium-cobalt mixed product. This represents the highest recorded purity in Turkey.&#10;Discussion: These results suggest that domestic rare earth production at an industrial scale is feasible.&#10;Conclusion: In conclusion, this study demonstrates that high-purity REE extraction is achievable using the optimised parameters described above."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p2-w2">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--amber);">WEEK 10</span><div><h3>Formal vs Informal Register</h3><p>Know when to switch — a key B2 competency</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p2w2')">
+          <div class="lico">🎯</div>
+          <div class="ltop-meta"><h3>Language: Formal vs Informal — Rewrite Practice</h3><p>Same meaning, different register</p></div>
+          <span class="lbadge" style="border-color:var(--cyan);color:var(--cyan);">LANGUAGE</span>
+        </div>
+        <div class="lbody" id="p2w2">
+          <div class="gram-box" style="border-color:var(--cyan);background:var(--cyan-dim);">
+            <h4>// REGISTER COMPARISON</h4>
+            <div class="formula">
+              <div>INFORMAL → FORMAL</div>
+              <div>"We did the experiment" → <span class="ok">"The experiment was conducted"</span></div>
+              <div>"We got 97% purity" → <span class="ok">"A purity of 97% was achieved"</span></div>
+              <div>"The boss said we need more time" → <span class="ok">"Management indicated that additional time would be required"</span></div>
+              <div>"We couldn't do it before" → <span class="ok">"This had not previously been achieved"</span></div>
+            </div>
+          </div>
+          <div class="ex-title">Rewrite in Formal Register</div>
+          <div class="fb" style="flex-direction:column;align-items:flex-start;gap:7px;"><span><span class="fb-num">1.</span> "We tried lots of different things and eventually found what worked."</span><input class="fi" style="width:100%;min-width:0;" id="p2w2e1" placeholder="formal version..."><button class="chk" onclick="chkContains('p2w2e1',['conducted','investigated','parameters','identified'])">✓</button></div>
+          <div class="fb" style="flex-direction:column;align-items:flex-start;gap:7px;"><span><span class="fb-num">2.</span> "Nobody in Turkey had done this before us."</span><input class="fi" style="width:100%;min-width:0;" id="p2w2e2" placeholder="formal version..."><button class="chk" onclick="chkContains('p2w2e2',['previously','achieved','demonstrated','turkey'])">✓</button></div>
+          <div class="fb" style="flex-direction:column;align-items:flex-start;gap:7px;"><span><span class="fb-num">3.</span> "My boss is waiting for 1 kilo but I can only make 10 grams."</span><input class="fi" style="width:100%;min-width:0;" id="p2w2e3" placeholder="formal version..."><button class="chk" onclick="chkContains('p2w2e3',['management','required','currently','produced'])">✓</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p2-w3">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--amber);">WEEK 11</span><div><h3>Complex Sentences — Participle Clauses & Nominalisation</h3><p>Advanced structures that signal B2</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p2w3')">
+          <div class="lico">🔗</div>
+          <div class="ltop-meta"><h3>Grammar: Participle Clauses + Nominalisation</h3><p>Compress two sentences into one sophisticated sentence</p></div>
+          <span class="lbadge" style="border-color:var(--violet);color:var(--violet);">GRAMMAR</span>
+        </div>
+        <div class="lbody" id="p2w3">
+          <div class="gram-box" style="border-color:var(--violet);background:var(--violet-dim);">
+            <h4>// PARTICIPLE CLAUSES</h4>
+            <div class="formula">
+              <div>"I dissolved the sample. Then I filtered it." →</div>
+              <div class="ok">"Having dissolved the sample, I filtered it."</div>
+              <div style="margin-top:6px;">"The sample was heated. It was then analysed." →</div>
+              <div class="ok">"Heated to 80°C, the sample was then analysed." (past participle clause)</div>
+            </div>
+            <h4 style="margin-top:14px;">// NOMINALISATION (noun from verb)</h4>
+            <div class="formula">
+              <div>"We extracted the metals." → <span class="ok">"The extraction of metals..."</span></div>
+              <div>"We dissolved the sample." → <span class="ok">"The dissolution of the sample..."</span></div>
+              <div>"We produced the final product." → <span class="ok">"The production of the final product..."</span></div>
+            </div>
+          </div>
+          <div class="sbox">
+            <h4>✍️ Upgrade Your Writing</h4>
+            <p>Rewrite these simple sentences using participle clauses or nominalisation:</p>
+            <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">1. "We ran the experiment. We got 97%." → 2. "We dissolved the sample. Then we filtered it." → 3. "We extracted the metals. This was the key step."</p>
+            <textarea class="sta" placeholder="1. Having run the experiment, we achieved a purity of 97%.&#10;2. Having dissolved the sample in acid, we filtered it to remove undissolved particles.&#10;3. The extraction of the metals proved to be the key step in achieving high purity."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p2-w4">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--amber);">WEEK 12</span><div><h3>Vocabulary — Administrative & Legal English</h3><p>Contracts, procedures, rights, applications</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p2w4')">
+          <div class="lico">📋</div>
+          <div class="ltop-meta"><h3>Vocabulary: The Language of Adult Life</h3><p>All based on what you're dealing with right now</p></div>
+          <span class="lbadge" style="border-color:var(--green);color:var(--green);">VOCAB</span>
+        </div>
+        <div class="lbody" id="p2w4">
+          <div class="vc-grid">
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">housing</div><div class="vc-term">tenancy agreement</div><div class="vc-ex">"According to our tenancy agreement, rent can only increase once per year."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">work</div><div class="vc-term">probationary period</div><div class="vc-ex">"Seda's first three months will be a probationary period."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">travel</div><div class="vc-term">application deadline</div><div class="vc-ex">"We missed the application deadline for the March and April flights."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">work</div><div class="vc-term">entitled to</div><div class="vc-ex">"After one year, employees are entitled to annual leave."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">finance</div><div class="vc-term">budget / allocate</div><div class="vc-ex">"We need to allocate a budget for childcare expenses."</div></div>
+            <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">work</div><div class="vc-term">resign / give notice</div><div class="vc-ex">"Seda gave notice at her old company before accepting the new offer."</div></div>
+          </div>
+          <div class="sbox">
+            <h4>📝 Your Life Update — Professional Language</h4>
+            <p>Write 6–8 sentences about the current situation in your life (Seda's job, rent, Italy) using formal/administrative vocabulary.</p>
+            <textarea class="sta" style="min-height:100px;" placeholder="Seda recently received a job offer which she plans to accept tomorrow. However, according to Turkish labour law, employees are not entitled to annual leave during their first year of employment, which limits our travel options. Additionally, our landlord has notified us of a significant rent increase, which we were not expecting. We are currently allocating our budget to cover both the increased rent and childcare costs once Seda begins her probationary period..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p2-w5">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--amber);">WEEK 13</span><div><h3>Presenting Data & Results</h3><p>The language of graphs, tables, and findings</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p2w5')">
+          <div class="lico">📈</div>
+          <div class="ltop-meta"><h3>Language: Describing Data and Trends</h3><p>Essential for your research presentations</p></div>
+          <span class="lbadge" style="border-color:var(--teal);color:var(--teal);">LANGUAGE</span>
+        </div>
+        <div class="lbody" id="p2w5">
+          <div class="gram-box" style="border-color:var(--teal);background:var(--teal-dim);">
+            <h4>// DATA LANGUAGE</h4>
+            <p><strong>Showing results:</strong> "The results show / indicate / demonstrate / reveal that..."<br>
+            <strong>Trends:</strong> "The purity increased significantly / decreased slightly / remained constant at..."<br>
+            <strong>Comparisons:</strong> "Compared to Chinese production methods, our process achieves..."<br>
+            <strong>Conclusions:</strong> "This suggests / implies / confirms that..."<br>
+            <strong>Units:</strong> "A yield of X% / A purity of X grams per litre / At a temperature of X°C"</p>
+          </div>
+          <div class="sbox">
+            <h4>📊 Present Your Results</h4>
+            <p>Write 6–8 sentences presenting your experimental results as you would in a presentation to international scientists. Use: the results indicate / compared to / this suggests / a purity of / at a temperature of.</p>
+            <textarea class="sta" style="min-height:120px;" placeholder="The results of our leaching experiments indicate that a purity of 97% is achievable under the optimised conditions. Compared to standard industrial methods, our process reduces energy consumption significantly. The yield remained consistent at approximately 94% across all batch sizes. This suggests that the process is scalable from laboratory to pilot scale. These findings demonstrate that Turkey is capable of producing internationally competitive rare earth materials..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p2-w6">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--amber);">WEEK 14</span><div><h3>Hedging Language — How Scientists Express Uncertainty</h3><p>B2 precision: know how certain you are</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p2w6')">
+          <div class="lico">🔍</div>
+          <div class="ltop-meta"><h3>Language: Hedging — Essential for Academic & Scientific English</h3><p>Scientists don't claim certainty they don't have</p></div>
+          <span class="lbadge" style="border-color:var(--amber);color:var(--amber);">LANGUAGE</span>
+        </div>
+        <div class="lbody" id="p2w6">
+          <div class="gram-box" style="border-color:var(--amber);background:var(--amber-dim);">
+            <h4>// HEDGING = EXPRESSING APPROPRIATE CERTAINTY</h4>
+            <p><strong>Strong (high certainty):</strong> "The results clearly demonstrate that... / This confirms that..."<br>
+            <strong>Medium:</strong> "The results suggest that... / This indicates that... / It appears that..."<br>
+            <strong>Weak (low certainty):</strong> "It is possible that... / This may indicate that... / Further research is needed to confirm..."</p>
+            <p>Compare: "Inhaling the gas gives you cancer." (overclaiming) vs "Prolonged exposure to the gas may present a health risk." (appropriate hedging)</p>
+          </div>
+          <div class="sbox">
+            <h4>🔍 Rewrite with Appropriate Hedging</h4>
+            <p>Rewrite these overconfident statements using hedging language:</p>
+            <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">1. "Breathing the gas gives you lung problems." → 2. "We will definitely produce 1 kilo per month." → 3. "The Chinese method is wrong." →</p>
+            <textarea class="sta" style="min-height:100px;" placeholder="1. Prolonged exposure to hydrofluoric acid gas may present a significant risk to respiratory health, particularly without proper protective equipment.&#10;2. Based on current progress, it appears feasible to scale production to 1 kilogram per month, although further pilot-scale trials will be required to confirm this.&#10;3. While Chinese methods have achieved comparable results, alternative extraction techniques may offer advantages in terms of safety and cost-efficiency."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p2-w7">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--amber);">WEEK 15</span><div><h3>B2 Reading — Science & Technology</h3><p>Read · Understand · Summarise · Respond</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p2w7')">
+          <div class="lico">📰</div>
+          <div class="ltop-meta"><h3>Reading: Rare Earth Elements — Global Context</h3><p>Your field, in English, at B2 level</p></div>
+          <span class="lbadge" style="border-color:var(--green);color:var(--green);">READING</span>
+        </div>
+        <div class="lbody" id="p2w7">
+          <div class="gram-box" style="border-color:var(--green);background:var(--green-dim);">
+            <h4>📰 Read this extract:</h4>
+            <p style="font-size:13px;line-height:1.8;">Rare earth elements — a group of 17 metallic elements critical to modern technology — are essential components in electric vehicle batteries, wind turbines, and advanced military equipment. Currently, China dominates global production, accounting for approximately 60% of supply. European nations and Turkey have begun investing heavily in domestic extraction capabilities, driven by concerns over supply chain security and the rapid growth of the green energy sector. However, the hydrometallurgical processes required for high-purity extraction are technically demanding, requiring years of research and optimisation before reaching industrial scale. Scientists working in this field must navigate not only complex chemistry but also significant health and safety challenges, including exposure to hazardous acids such as hydrofluoric acid.</p>
+          </div>
+          <div class="ex-title">Comprehension</div>
+          <div class="fb"><span class="fb-num">1.</span><span>What percentage of rare earth supply does China control?</span><input class="fi" style="width:140px;" id="p2w7e1" placeholder="answer"><button class="chk" onclick="chkContains('p2w7e1',['60','sixty'])">✓</button></div>
+          <div class="fb"><span class="fb-num">2.</span><span>Find a word in the text that means "the process of supplying goods from production to customer".</span><input class="fi" id="p2w7e2" placeholder="two words"><button class="chk" onclick="chkContains('p2w7e2',['supply chain'])">✓</button></div>
+          <div class="fb"><span class="fb-num">3.</span><span>What two challenges does the text say scientists face?</span><input class="fi" style="width:280px;" id="p2w7e3" placeholder="answer"><button class="chk" onclick="chkContains('p2w7e3',['chemistry','health','safety'])">✓</button></div>
+          <div class="sbox">
+            <h4>🔬 Your Response</h4>
+            <p>Write 5–6 sentences responding to the article. Connect it to your own work. Use hedging language and professional vocabulary.</p>
+            <textarea class="sta" placeholder="This article accurately reflects the current global situation in rare earth production. As someone working in this field in Turkey, I can confirm that achieving high purity levels requires significant trial and error over several years. The health risks described — particularly regarding hydrofluoric acid — are something I experience daily in my laboratory. Turkey's investment in this sector appears to be gaining momentum, and the results our team has achieved suggest that domestic production at industrial scale may be feasible within the next few years..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p2-w8">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--green);">WEEK 16</span><div><h3>Phase 2 Test 🏆</h3><p>Academic writing · Formal register · Data language · Hedging</p></div></div>
+      <div style="background:var(--surface);border:1px solid var(--amber);padding:18px 22px;margin-bottom:16px;">
+        <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--amber);margin-bottom:4px;">// PHASE_2_ASSESSMENT</div>
+        <div style="font-family:'Fraunces',serif;font-size:17px;font-style:italic;color:var(--text);">Professional Language Test · Score: ___ / 20</div>
+      </div>
+      <div class="fb"><span class="fb-num">1.</span><span>Change to passive: "We dissolved the sample." →</span><input class="fi" id="p2t1" style="width:220px;" placeholder="passive"><button class="chk" onclick="chkContains('p2t1',['was dissolved'])">✓</button></div>
+      <div class="fb"><span class="fb-num">2.</span><span>Backshift: "We will scale up." → She said they _______.</span><input class="fi" id="p2t2" style="width:160px;" placeholder="backshift"><button class="chk" onclick="chkContains('p2t2',['would scale'])">✓</button></div>
+      <div class="fb"><span class="fb-num">3.</span><span>Formal rewrite: "We got amazing results." →</span><input class="fi" id="p2t3" style="width:260px;" placeholder="formal"><button class="chk" onclick="chkContains('p2t3',['achieved','obtained','demonstrated','results'])">✓</button></div>
+      <div class="fb"><span class="fb-num">4.</span><span>Hedging: "This method is perfect." → (rewrite with uncertainty)</span><input class="fi" id="p2t4" style="width:260px;" placeholder="hedged"><button class="chk" onclick="chkContains('p2t4',['appears','suggests','may','seems'])">✓</button></div>
+      <div class="fb"><span class="fb-num">5.</span><span>What is the academic noun for "we extracted"? The _______ of metals...</span><input class="fi" id="p2t5" style="width:120px;" placeholder="noun"><button class="chk" onclick="chk('p2t5','extraction')">✓</button></div>
+      <div class="sbox" style="margin-top:16px;">
+        <h4>📄 Writing Test — Full Academic Paragraph</h4>
+        <p>Write a 6-part (IMRaD) academic paragraph about your research, using passive voice, professional collocations, formal register, and hedging language. Minimum 10 sentences.</p>
+        <textarea class="sta" style="min-height:160px;" placeholder="Introduction: This study investigates the hydrometallurgical extraction of rare earth elements from Turkish domestic ore sources.&#10;Background: To date, no research group in Turkey has demonstrated purity levels above 95%.&#10;Method: Samples were prepared and dissolved in sulphuric acid at 80°C. The leaching process was carried out for 6 hours.&#10;Results: A purity of 97% was achieved, which appears to be the highest recorded in Turkey.&#10;Discussion: These results suggest that high-purity domestic production may be feasible at industrial scale.&#10;Conclusion: In conclusion, this study demonstrates that with further optimisation, Turkey could become a significant contributor to the global rare earth supply chain."></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 3 -->
+<div class="page" id="page-p3">
+  <div class="ph-hero" style="background:linear-gradient(135deg,#0c0820,#180f3a,#201450);" data-emoji="🏆">
+    <div class="ph-hero-tag">Phase 3 · Weeks 17–24</div>
+    <h1>B2 Mastery 🏆</h1>
+    <p>The final phase. Extended monologue, abstract writing, mock B2 test, and the full assessment. By Week 24, you will be operating at consistent B2 accuracy.</p>
+    <div class="ph-goals">
+      <span class="ph-goal">✅ 5-minute research presentation</span>
+      <span class="ph-goal">✅ Discussion & debate language</span>
+      <span class="ph-goal">✅ Research abstract in English</span>
+      <span class="ph-goal">✅ Mock B2 speaking test</span>
+      <span class="ph-goal">✅ B2 final assessment</span>
+    </div>
+  </div>
+  <div class="ph-body">
+    <div class="week-tabs" id="tabs-p3">
+      <button class="wtab active" style="background:var(--violet);color:white;" onclick="showUnit('p3','w1')">W17</button>
+      <button class="wtab" onclick="showUnit('p3','w2')">W18</button>
+      <button class="wtab" onclick="showUnit('p3','w3')">W19</button>
+      <button class="wtab" onclick="showUnit('p3','w4')">W20</button>
+      <button class="wtab" onclick="showUnit('p3','w5')">W21</button>
+      <button class="wtab" onclick="showUnit('p3','w6')">W22</button>
+      <button class="wtab" onclick="showUnit('p3','w7')">W23</button>
+      <button class="wtab" onclick="showUnit('p3','w8')">W24</button>
+    </div>
+
+    <div class="unit-panel active" id="unit-p3-w1">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--violet);">WEEK 17</span><div><h3>Research Presentation — 5-Minute Talk</h3><p>The "First in Turkey" story in polished English</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p3w1')">
+          <div class="lico">🎤</div>
+          <div class="ltop-meta"><h3>Speaking: Structure Your Research Presentation</h3><p>Context → Problem → Method → Result → Significance</p></div>
+          <span class="lbadge" style="border-color:var(--violet);color:var(--violet);">SPEAKING</span>
+        </div>
+        <div class="lbody" id="p3w1">
+          <div class="gram-box" style="border-color:var(--violet);background:var(--violet-dim);">
+            <h4>// 5-MINUTE PRESENTATION STRUCTURE</h4>
+            <p><strong>1. Hook (30s):</strong> Start with the most impressive fact. "Turkey is now capable of producing rare earth elements at 97% purity — for the first time."<br>
+            <strong>2. Context (1min):</strong> Why does this matter? China controls 60%. Green energy needs these materials.<br>
+            <strong>3. Problem (30s):</strong> Why was this hard? Dangerous acids, years of trial and error, no previous success in Turkey.<br>
+            <strong>4. Method (1min):</strong> What did you do? Leaching, solvent extraction, optimising parameters.<br>
+            <strong>5. Result (1min):</strong> What did you achieve? 97% purity, first in Turkey, pilot scale next.<br>
+            <strong>6. Future (1min):</strong> What's next? Plant scale, international collaboration, publications.</p>
+          </div>
+          <div class="sbox">
+            <h4>🎤 Write Your 5-Minute Presentation</h4>
+            <p>Write the full text of your 5-minute presentation. Use all Phase 1 & 2 language: passive voice, professional collocations, hedging, formal register, reported speech where relevant. Then say it aloud — time yourself!</p>
+            <textarea class="sta" style="min-height:250px;" placeholder="Good morning. I would like to present the results of our research into rare earth element extraction — a project that has achieved something unprecedented in Turkey.&#10;&#10;Let me begin with some context. Rare earth elements — including neodymium, cobalt, and lanthanide compounds — are critical components of electric vehicle batteries, wind turbines, and advanced electronics. China currently controls approximately 60% of the global supply, which creates significant risks for countries seeking to develop green energy infrastructure.&#10;&#10;The challenge we faced was significant. No research team in Turkey had previously achieved a purity level above 90% using domestic ore sources. The process requires the use of hazardous acids including hydrofluoric acid, and demands years of parameter optimisation...&#10;&#10;Over the past two years, our team conducted a series of leaching experiments...&#10;&#10;The results were remarkable. A purity of 97% was achieved in the final neodymium-cobalt product...&#10;&#10;Looking ahead, we are currently preparing to scale up production..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p3-w2">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--violet);">WEEK 18</span><div><h3>Discussion & Debate Language</h3><p>Express, agree, disagree — like a professional</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p3w2')">
+          <div class="lico">💬</div>
+          <div class="ltop-meta"><h3>Language: Professional Discussion Phrases</h3><p>Beyond "I think" — the language of serious debate</p></div>
+          <span class="lbadge" style="border-color:var(--amber);color:var(--amber);">LANGUAGE</span>
+        </div>
+        <div class="lbody" id="p3w2">
+          <div class="gram-box" style="border-color:var(--amber);background:var(--amber-dim);">
+            <h4>// B2 DISCUSSION PHRASES</h4>
+            <p><strong>Presenting your view:</strong> "In my view... / From my perspective... / I would argue that..."<br>
+            <strong>Conceding a point:</strong> "You make a valid point, however... / While I understand that view, I believe..."<br>
+            <strong>Challenging:</strong> "I'm not entirely convinced by... / Could you clarify...? / Have you considered...?"<br>
+            <strong>Building on:</strong> "That's a good point. I would add that... / This relates to what I mentioned earlier..."<br>
+            <strong>Concluding:</strong> "To sum up... / All things considered... / On balance, I believe..."</p>
+          </div>
+          <div class="sbox">
+            <h4>💬 Discussion — Should Turkey focus on recycling or new extraction?</h4>
+            <p>Write 8 sentences discussing this question. Use at least 4 different discussion phrases. Bring in what you know from the article and your own research.</p>
+            <textarea class="sta" style="min-height:130px;" placeholder="In my view, Turkey should focus primarily on new extraction rather than recycling at this stage. While I understand the argument for recycling — as European countries are doing — I would argue that Turkey's domestic ore deposits represent a unique strategic opportunity. You make a valid point that recycling is more environmentally friendly, however, the infrastructure for large-scale magnet recycling does not yet exist in Turkey. That said, I believe the long-term goal should be a combination of both approaches..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p3-w3">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--violet);">WEEK 19</span><div><h3>Writing a Research Abstract</h3><p>150 words. Maximum precision. This is your international calling card.</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p3w3')">
+          <div class="lico">📑</div>
+          <div class="ltop-meta"><h3>Writing: Research Abstract Structure</h3><p>Purpose · Method · Results · Conclusion · Keywords</p></div>
+          <span class="lbadge" style="border-color:var(--teal);color:var(--teal);">WRITING</span>
+        </div>
+        <div class="lbody" id="p3w3">
+          <div class="gram-box" style="border-color:var(--teal);background:var(--teal-dim);">
+            <h4>// ABSTRACT STRUCTURE (150 words)</h4>
+            <p><strong>Sentence 1 — Purpose:</strong> "This study investigates / aims to / examines..."<br>
+            <strong>Sentences 2–3 — Method:</strong> "Experiments were conducted using... / A [X]-gram sample was dissolved in..."<br>
+            <strong>Sentences 4–5 — Results:</strong> "A purity of [X]% was achieved... / The yield was calculated at..."<br>
+            <strong>Sentence 6 — Significance:</strong> "These results represent / suggest / demonstrate..."<br>
+            <strong>Keywords:</strong> rare earth elements, hydrometallurgy, leaching, solvent extraction, purity</p>
+          </div>
+          <div class="sbox">
+            <h4>📑 Write Your Research Abstract</h4>
+            <p>Write a 150-word abstract about your rare earth project. This should be something you could actually submit to an international journal or conference. Every word counts.</p>
+            <textarea class="sta" style="min-height:160px;" placeholder="This study investigates the hydrometallurgical extraction of rare earth elements (REEs) from domestic Turkish ore samples. Leaching experiments were conducted using sulphuric and hydrofluoric acid solutions at temperatures ranging from 60°C to 90°C. The optimal leaching conditions were determined through systematic parameter optimisation over a series of 50 experimental runs. Following leaching, nickel, cobalt, and neodymium were separated from iron contamination using solvent extraction methods. A mixed REE product was obtained at a purity of 97%, representing the highest recorded value for domestically sourced Turkish ore. These results suggest that high-purity REE production is feasible at laboratory scale and support the feasibility of scaling to pilot production. Keywords: rare earth elements, hydrometallurgy, leaching, solvent extraction, neodymium, purity optimisation."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p3-w4">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--violet);">WEEK 20</span><div><h3>Extended Monologue — 5 Topics</h3><p>Speak continuously. This is B2.</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p3w4')">
+          <div class="lico">🎤</div>
+          <div class="ltop-meta"><h3>Speaking: 2-Minute Monologues on Personal Topics</h3><p>Prepare · rehearse · say without notes</p></div>
+          <span class="lbadge" style="border-color:var(--violet);color:var(--violet);">SPEAKING</span>
+        </div>
+        <div class="lbody" id="p3w4">
+          <div class="tip-box">💡 For each topic: write 6–8 key points, NOT full sentences. Then speak for 2 minutes using only the key points. Don't read — speak!</div>
+          <div class="sbox">
+            <h4>🎤 Topic 1: "My work and what drives me"</h4>
+            <textarea class="sta" placeholder="Key points (not full sentences):&#10;• R&D engineer, hydrometallurgy, Ankara&#10;• rare earth elements — what are they, why important&#10;• the 97% breakthrough — first in Turkey&#10;• Kaizen philosophy — 1% at a time, like Dyson&#10;• what motivates me: being the first, pioneering work&#10;• safety challenges (hydrofluoric acid)&#10;• future: pilot scale, 1kg, international publication"></textarea>
+          </div>
+          <div class="sbox">
+            <h4>🎤 Topic 2: "My family and the changes happening this year"</h4>
+            <textarea class="sta" placeholder="Key points:&#10;• Seda's new job — exciting but emotional change&#10;• Neva — almost 1 year old, growing fast&#10;• logistics: childcare, commute, car vs service bus&#10;• rent increase — Ankara housing market&#10;• Italy trip — delayed but not cancelled&#10;• motorcycle — finally back after years without"></textarea>
+          </div>
+          <div class="sbox">
+            <h4>🎤 Topic 3: "Turkey's role in the global green energy transition"</h4>
+            <textarea class="sta" placeholder="Key points:&#10;• China dominates 60% of rare earth supply&#10;• electric vehicles, wind turbines need these materials&#10;• Turkey's opportunity — domestic ore deposits&#10;• European countries investing in recycling&#10;• our research as part of Turkey's industrial development&#10;• challenges: 50 years behind China&#10;• BUT: Turkey moving in right direction"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p3-w5">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--violet);">WEEK 21</span><div><h3>B2 Reading — Science Article</h3><p>Read. Understand. Respond critically.</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p3w5')">
+          <div class="lico">📰</div>
+          <div class="ltop-meta"><h3>Reading: Green Energy & Critical Minerals</h3><p>B2 level text with critical response task</p></div>
+          <span class="lbadge" style="border-color:var(--green);color:var(--green);">READING</span>
+        </div>
+        <div class="lbody" id="p3w5">
+          <div class="gram-box" style="border-color:var(--green);background:var(--green-dim);">
+            <h4>📰 Read carefully:</h4>
+            <p style="font-size:13px;line-height:1.8;">The global transition to clean energy has created an unprecedented demand for critical minerals, particularly rare earth elements used in permanent magnets and battery technology. The International Energy Agency estimates that the clean energy sector will require up to four times the current annual supply of rare earth elements by 2040. Nations with strategic mineral reserves are therefore under increasing pressure to develop domestic processing capabilities, reducing dependency on Chinese exports. Turkey, which possesses significant deposits of boron, thorium, and various rare earth minerals, has recently intensified research into extraction technologies. Experts suggest that developing a domestic rare earth processing industry could significantly strengthen Turkey's position in the emerging green energy supply chain. However, they caution that technological development, safety infrastructure, and trained personnel represent significant barriers to rapid scaling.</p>
+          </div>
+          <div class="ex-title">Comprehension & Critical Response</div>
+          <div class="fb"><span class="fb-num">1.</span><span>According to the IEA, by how much will demand increase by 2040?</span><input class="fi" style="width:120px;" id="p3r1" placeholder="answer"><button class="chk" onclick="chkContains('p3r1',['four times','4 times','400'])">✓</button></div>
+          <div class="fb"><span class="fb-num">2.</span><span>Find a word meaning "to make less strong" or "reduce".</span><input class="fi" id="p3r2" placeholder="word"><button class="chk" onclick="chkContains('p3r2',['reducing','caution','develop'])">✓</button></div>
+          <div class="sbox">
+            <h4>🔬 Critical Response — Your Expert Opinion</h4>
+            <p>Write 6–8 sentences responding to this article from your perspective as a rare earth researcher in Turkey. Use hedging, discussion language, and professional vocabulary.</p>
+            <textarea class="sta" placeholder="From my perspective as an R&D engineer working in this exact field, the article's assessment is broadly accurate. I would argue that Turkey has significant potential in this area — our team's results suggest that high-purity domestic production is achievable. However, I would caution that the article underestimates the time required for technology development. In my experience, scaling from 10 grams to pilot scale production requires not just investment, but years of systematic experimentation..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p3-w6">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--violet);">WEEK 22</span><div><h3>Accuracy Consolidation</h3><p>Review all errors · Final polish before tests</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p3w6')">
+          <div class="lico">🔧</div>
+          <div class="ltop-meta"><h3>Review: All Phase 1 & 2 Errors</h3><p>The final check before the mock and final tests</p></div>
+          <span class="lbadge" style="border-color:var(--red);color:var(--red);">REVIEW</span>
+        </div>
+        <div class="lbody" id="p3w6">
+          <div class="callout"><strong>Final accuracy check:</strong> By this week, passive voice and reported speech backshift should be fully automatic. If any errors remain, this is the week to fix them permanently.</div>
+          <div class="ex-title">Error Check — All Major Patterns</div>
+          <div class="fb"><span class="fb-num">1.</span><span>The samples _______ (analyse) using X-ray spectroscopy. (passive)</span><input class="fi" id="p3w6e1" placeholder="passive"><button class="chk" onclick="chkContains('p3w6e1',['were analysed'])">✓</button></div>
+          <div class="fb"><span class="fb-num">2.</span><span>"We will publish the results." → My colleague confirmed that we _______ the results. (reported)</span><input class="fi" id="p3w6e2" style="width:160px;" placeholder="backshift"><button class="chk" onclick="chkContains('p3w6e2',['would publish'])">✓</button></div>
+          <div class="fb"><span class="fb-num">3.</span><span>Every morning I _______ (go) to the lab — it's my routine. (simple)</span><input class="fi" id="p3w6e3" placeholder="verb"><button class="chk" onclick="chk('p3w6e3','go')">✓</button></div>
+          <div class="fb"><span class="fb-num">4.</span><span>This week I _______ (prepare) samples for the pilot trial — it's temporary. (continuous)</span><input class="fi" id="p3w6e4" placeholder="verb"><button class="chk" onclick="chk('p3w6e4','am preparing')">✓</button></div>
+          <div class="fb"><span class="fb-num">5.</span><span>Professional: "We got the metals out." → The metals _______ using solvent extraction. (formal)</span><input class="fi" id="p3w6e5" style="width:200px;" placeholder="formal passive"><button class="chk" onclick="chkContains('p3w6e5',['were extracted','were separated'])">✓</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p3-w7">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--violet);">WEEK 23</span><div><h3>Mock B2 Speaking Test</h3><p>The real format. Say everything aloud first.</p></div></div>
+      <div class="lblock">
+        <div class="ltop" onclick="toggleL('p3w7')">
+          <div class="lico">🎤</div>
+          <div class="ltop-meta"><h3>Mock Test: B2 Speaking Assessment — 3 Parts</h3><p>Do with Bernice · Speak first, write notes after</p></div>
+          <span class="lbadge" style="border-color:var(--amber);color:var(--amber);">MOCK TEST</span>
+        </div>
+        <div class="lbody" id="p3w7">
+          <div class="tip-box">💡 This is the mock test. Attempt to speak each part aloud for the required time BEFORE writing anything. Only use the writing boxes for post-speaking notes and review.</div>
+          <div class="sbox">
+            <h4>Part 1 — Personal Interview (3 minutes)</h4>
+            <p>Answer all questions in complete, accurate sentences with B2 grammar:<br>• Describe your career and what you do in the laboratory.<br>• What has been your greatest professional achievement?<br>• How has your family life changed in the past year?<br>• What are your personal and professional goals for the next 3 years?</p>
+            <textarea class="sta" placeholder="Notes for your spoken answers — speak first, write after..."></textarea>
+          </div>
+          <div class="sbox">
+            <h4>Part 2 — Long Turn (2 minutes without notes)</h4>
+            <p>Topic: <em>"Describe a challenge you overcame. What was the problem, how did you approach it, and what did you learn?"</em></p>
+            <textarea class="sta" placeholder="Notes only — this must be spoken without reading..."></textarea>
+          </div>
+          <div class="sbox">
+            <h4>Part 3 — Discussion (3 minutes)</h4>
+            <p>Discuss with Bernice: <em>"Some people argue that scientific research should be open-source and freely shared internationally. Others argue that competitive research must be protected. What is your view?"</em></p>
+            <textarea class="sta" style="min-height:120px;" placeholder="In my view, this is a complex question that affects my work directly. I would argue that... However, from a competitive standpoint... You make a valid point, but... On balance, I believe..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="unit-p3-w8">
+      <div class="week-hdr"><span class="w-badge" style="background:var(--amber);">WEEK 24</span><div><h3>🏆 B2 FINAL TEST</h3><p>Six months. 1% at a time. This is the result.</p></div></div>
+      <div style="background:linear-gradient(135deg,var(--surface),#0a1f28);border:1px solid var(--teal);padding:28px;text-align:center;margin-bottom:20px;position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 50%,rgba(13,148,136,0.07),transparent 60%);pointer-events:none;"></div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--teal);letter-spacing:0.2em;margin-bottom:10px;">// FINAL_ASSESSMENT · WEEK_24</div>
+        <div style="font-family:'Fraunces',serif;font-size:28px;font-style:italic;color:var(--text);margin-bottom:8px;">Congratulations, Onur.</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65;max-width:480px;margin:0 auto;">You've reached Week 24. Every experiment was 1% at a time. So was this. Take this test with the same precision and determination you bring to your laboratory.</p>
+      </div>
+      <div class="ex-title">Part A — Grammar (All Structures)</div>
+      <div class="fb"><span class="fb-num">1.</span><span>A purity of 97% _______ (achieve) using the optimised parameters. (passive)</span><input class="fi" id="ft1" placeholder="passive"><button class="chk" onclick="chkContains('ft1',['was achieved'])">✓</button></div>
+      <div class="fb"><span class="fb-num">2.</span><span>"We can present at the conference." → She told me we _______ at the conference. (reported)</span><input class="fi" id="ft2" style="width:160px;" placeholder="backshift"><button class="chk" onclick="chkContains('ft2',['could present'])">✓</button></div>
+      <div class="fb"><span class="fb-num">3.</span><span>I usually _______ (check) experiment notes before starting — it's a daily routine. (simple)</span><input class="fi" id="ft3" placeholder="verb"><button class="chk" onclick="chk('ft3','check')">✓</button></div>
+      <div class="fb"><span class="fb-num">4.</span><span>This month I _______ (work) on the scale-up trial. It's not my usual work. (continuous)</span><input class="fi" id="ft4" placeholder="verb"><button class="chk" onclick="chk('ft4','am working')">✓</button></div>
+      <div class="fb"><span class="fb-num">5.</span><span>Professional: "We did many experiments." → A series of experiments _______ over 24 months. (formal)</span><input class="fi" id="ft5" style="width:200px;" placeholder="formal passive"><button class="chk" onclick="chkContains('ft5',['was conducted','were conducted','was carried out'])">✓</button></div>
+      <div class="fb"><span class="fb-num">6.</span><span>Hedging: Rewrite "This will solve all problems." →</span><input class="fi" id="ft6" style="width:240px;" placeholder="hedged"><button class="chk" onclick="chkContains('ft6',['may','suggest','appears','indicates'])">✓</button></div>
+      <div class="sbox" style="margin-top:20px;">
+        <h4>📄 Final Writing Task — 200+ words</h4>
+        <p>Write your definitive statement about your work and your journey as a scientist. Use passive voice for processes, reported speech to quote colleagues/managers, professional collocations, hedging language, and academic structure. This should be something you are proud of.</p>
+        <textarea class="sta" style="min-height:240px;" placeholder="Over the past two years, a systematic series of hydrometallurgical experiments was conducted at our research institute with the aim of producing high-purity rare earth elements from domestic Turkish ore sources. Prior to this research, my manager had told me that this was considered impossible at the required purity level in Turkey. Despite this, the Kaizen approach — improving by 1% at each iteration — was applied systematically to every parameter of the leaching and extraction process.&#10;&#10;A purity of 97% was ultimately achieved, which appears to represent the highest level recorded for domestically produced rare earth materials in Turkey. These results suggest that industrial-scale production may be feasible within the next two to three years, pending successful completion of pilot-scale trials.&#10;&#10;Looking back, I would argue that the most important lesson of this research was not chemical — it was about persistence. As I was told by a mentor early in my career, every failed experiment contains data. Every parameter that doesn't work narrows the space of what does..."></textarea>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+let xp = 0;
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');window.scrollTo(0,0);}
+}
+
+function toggleNav(n, pageId) {
+  const sub = document.getElementById('sub'+n);
+  if(sub) sub.classList.toggle('open');
+  showPage(pageId);
+}
+
+function showUnit(phase, week) {
+  const prefix = 'unit-'+phase+'-';
+  document.querySelectorAll('[id^="'+prefix+'"]').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById(prefix+week);
+  if(panel) panel.classList.add('active');
+  const tabsEl = document.getElementById('tabs-'+phase);
+  if(tabsEl){
+    const tabs = tabsEl.querySelectorAll('.wtab');
+    const wm = {w1:0,w2:1,w3:2,w4:3,w5:4,w6:5,w7:6,w8:7};
+    const colors = {p1:'#0d9488',p2:'#f59e0b',p3:'#8b5cf6'};
+    tabs.forEach(t=>{t.classList.remove('active');t.style.background='';t.style.color='';});
+    const idx = wm[week];
+    if(tabs[idx]){tabs[idx].classList.add('active');tabs[idx].style.background=colors[phase];tabs[idx].style.color='white';}
+  }
+  window.scrollTo(0,0);
+}
+
+function toggleL(id) {
+  const el = document.getElementById(id);
+  if(el) el.classList.toggle('open');
+}
+
+function chk(id, correct) {
+  const el = document.getElementById(id);
+  if(!el) return;
+  const val = el.value.trim().toLowerCase().replace(/['']/g,"'");
+  if(val === correct.toLowerCase()){
+    el.classList.add('ok'); el.classList.remove('no');
+    xp += 5; document.getElementById('xpNum').textContent = xp;
+  } else {
+    el.classList.add('no'); el.classList.remove('ok');
+  }
+}
+
+function chkContains(id, keywords) {
+  const el = document.getElementById(id);
+  if(!el) return;
+  const val = el.value.trim().toLowerCase();
+  const m = keywords.filter(k => val.includes(k.toLowerCase())).length;
+  if(m >= Math.ceil(keywords.length * 0.6)){
+    el.classList.add('ok'); el.classList.remove('no');
+    xp += 5; document.getElementById('xpNum').textContent = xp;
+  } else {
+    el.classList.add('no'); el.classList.remove('ok');
+  }
+}
+</script>
+</body>
+</html>

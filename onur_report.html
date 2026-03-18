@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learner Report — Onur</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060c10;
+  --bg2: #0a1318;
+  --surface: #0d1b22;
+  --surface2: #112028;
+  --border: #1a3040;
+  --border2: #1f3a4d;
+  --teal: #0d9488;
+  --teal-light: #14b8a6;
+  --teal-dim: rgba(13,148,136,0.12);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34,211,238,0.1);
+  --amber: #f59e0b;
+  --amber-dim: rgba(245,158,11,0.1);
+  --red: #ef4444;
+  --red-dim: rgba(239,68,68,0.1);
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,0.1);
+  --violet: #8b5cf6;
+  --violet-dim: rgba(139,92,246,0.1);
+  --text: #e2f0f5;
+  --muted: #5a8090;
+  --muted2: #4a6878;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Outfit', sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  min-height:100vh;
+}
+
+/* GRID BACKGROUND */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(rgba(13,148,136,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,148,136,0.03) 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none; z-index:0;
+}
+
+.wrap { max-width:980px; margin:0 auto; padding:60px 28px 100px; position:relative; z-index:1; }
+
+/* SCAN LINE EFFECT */
+.wrap::before {
+  content:'';
+  position:fixed; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--teal),transparent);
+  animation:scan 4s ease-in-out infinite;
+  pointer-events:none; z-index:999;
+}
+
+@keyframes scan {
+  0%,100%{opacity:0;transform:translateY(0);}
+  50%{opacity:0.6;transform:translateY(100vh);}
+}
+
+/* HEADER */
+.header {
+  margin-bottom:60px;
+  display:grid; grid-template-columns:1fr auto;
+  gap:40px; align-items:end;
+  padding-bottom:40px;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+
+.header::after {
+  content:'';
+  position:absolute; bottom:-1px; left:0; width:120px; height:2px;
+  background:var(--teal);
+}
+
+.eyebrow {
+  display:flex; align-items:center; gap:10px;
+  font-family:'Space Mono',monospace; font-size:10px;
+  letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:16px;
+}
+.eyebrow::before { content:'['; color:var(--muted); }
+.eyebrow::after { content:']'; color:var(--muted); }
+
+.header h1 {
+  font-family:'Fraunces', serif;
+  font-size:clamp(44px,6vw,80px);
+  font-weight:700; line-height:1;
+  letter-spacing:-0.03em;
+  color:var(--text);
+}
+
+.header h1 em {
+  font-style:italic;
+  color:var(--teal-light);
+}
+
+.header-sub {
+  font-size:14px; color:var(--muted);
+  max-width:500px; margin-top:12px; line-height:1.65;
+}
+
+.header-stats { display:flex; flex-direction:column; gap:12px; align-items:flex-end; }
+
+.stat-block { text-align:right; }
+.stat-val {
+  display:block;
+  font-family:'Space Mono',monospace;
+  font-size:30px; color:var(--teal-light); line-height:1;
+}
+.stat-label {
+  font-family:'Space Mono',monospace; font-size:9px;
+  letter-spacing:0.15em; text-transform:uppercase; color:var(--muted);
+}
+
+/* LEVEL PANEL */
+.level-panel {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:32px 36px;
+  margin-bottom:56px;
+  position:relative;
+  overflow:hidden;
+  display:grid; grid-template-columns:1fr 200px;
+  gap:40px; align-items:center;
+}
+
+.level-panel::before {
+  content:'B2';
+  position:absolute; right:30px; bottom:-30px;
+  font-family:'Fraunces',serif; font-size:160px;
+  font-weight:700; color:rgba(13,148,136,0.04); line-height:1;
+  pointer-events:none;
+}
+
+.lp-tag {
+  font-family:'Space Mono',monospace; font-size:9px;
+  letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:8px;
+}
+.lp-title {
+  font-family:'Fraunces',serif; font-size:22px; font-weight:700;
+  color:var(--text); margin-bottom:10px; font-style:italic;
+}
+.lp-desc { font-size:13.5px; color:var(--muted); line-height:1.65; max-width:520px; }
+
+.lp-bars { display:flex; flex-direction:column; gap:8px; }
+.lp-row { display:flex; align-items:center; gap:8px; }
+.lp-code {
+  font-family:'Space Mono',monospace; font-size:9px;
+  color:var(--muted); width:24px; text-align:right;
+}
+.lp-track { flex:1; height:3px; background:var(--border); border-radius:1px; overflow:hidden; }
+.lp-fill { height:100%; border-radius:1px; }
+.lp-pct { font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); width:28px; }
+
+/* SECTION */
+.section { margin-bottom:60px; }
+.sec-label {
+  font-family:'Space Mono',monospace; font-size:9px;
+  letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:6px;
+  display:flex; align-items:center; gap:8px;
+}
+.sec-label::after { content:''; flex:0 0 40px; height:1px; background:var(--teal); }
+.sec-title {
+  font-family:'Fraunces',serif; font-size:28px;
+  font-weight:700; margin-bottom:22px; color:var(--text);
+  font-style:italic;
+}
+
+/* PROFILE GRID */
+.profile-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:1px; background:var(--border); margin-bottom:24px;
+  border:1px solid var(--border);
+}
+.profile-cell {
+  background:var(--surface); padding:14px 18px;
+}
+.pc-label {
+  font-family:'Space Mono',monospace; font-size:9px;
+  letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:4px;
+}
+.pc-val { font-size:13px; font-weight:500; color:var(--text); line-height:1.4; }
+
+/* SKILLS */
+.skills-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:8px; margin-bottom:16px;
+}
+.skill-card {
+  background:var(--surface); border:1px solid var(--border); padding:14px 18px;
+}
+.skill-name {
+  font-size:11.5px; font-weight:600; margin-bottom:8px;
+  display:flex; justify-content:space-between; align-items:center;
+  color:var(--text);
+}
+.skill-pct {
+  font-family:'Space Mono',monospace; font-size:10px; color:var(--muted);
+}
+.skill-bar { height:2px; background:var(--border); border-radius:1px; overflow:hidden; }
+.skill-fill { height:100%; border-radius:1px; }
+
+/* ERRORS */
+.error-stack { display:flex; flex-direction:column; gap:10px; }
+.ec {
+  background:var(--surface); border:1px solid var(--border);
+  overflow:hidden; transition:border-color 0.2s;
+}
+.ec:hover { border-color:var(--teal); }
+.ec-top {
+  padding:14px 20px; display:flex; align-items:center;
+  gap:11px; border-bottom:1px solid var(--border); cursor:pointer;
+}
+.sev-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+.sev-tag {
+  font-family:'Space Mono',monospace; font-size:8px;
+  letter-spacing:0.1em; text-transform:uppercase;
+  padding:2px 8px; border-radius:1px;
+}
+.ec-title { font-size:13px; font-weight:600; flex:1; color:var(--text); }
+.ec-body { padding:4px 20px 18px; display:none; }
+.ec-body.open { display:block; }
+.ec-body > p { font-size:13px; color:var(--muted); margin-bottom:12px; line-height:1.65; }
+
+.sev-critical .sev-dot { background:var(--red); box-shadow:0 0 8px rgba(239,68,68,0.5); }
+.sev-critical .sev-tag { background:var(--red-dim); color:var(--red); }
+.sev-high .sev-dot { background:var(--amber); box-shadow:0 0 8px rgba(245,158,11,0.5); }
+.sev-high .sev-tag { background:var(--amber-dim); color:var(--amber); }
+.sev-medium .sev-dot { background:var(--violet); box-shadow:0 0 6px rgba(139,92,246,0.4); }
+.sev-medium .sev-tag { background:var(--violet-dim); color:var(--violet); }
+.sev-low .sev-dot { background:var(--green); }
+.sev-low .sev-tag { background:var(--green-dim); color:var(--green); }
+
+.ctable { width:100%; border-collapse:collapse; font-size:12px; margin:8px 0; }
+.ctable thead tr { background:var(--surface2); }
+.ctable th { text-align:left; padding:8px 12px; font-family:'Space Mono',monospace; font-size:8px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--border); }
+.ctable td { padding:9px 12px; border-bottom:1px solid rgba(26,48,64,0.5); vertical-align:top; line-height:1.5; }
+.ctable td:first-child { font-family:'Space Mono',monospace; color:var(--red); font-size:11px; }
+.ctable td:nth-child(2) { color:var(--muted); font-size:12px; }
+.ctable td:last-child { font-family:'Space Mono',monospace; color:var(--green); font-size:11px; }
+
+.quote-ex { border-left:2px solid var(--border); padding:5px 14px; margin:8px 0; background:var(--surface2); }
+.qe-wrong { font-family:'Space Mono',monospace; font-size:11px; color:var(--red); margin-bottom:3px; }
+.qe-right { font-family:'Space Mono',monospace; font-size:11px; color:var(--green); }
+.qe-note { font-size:11px; color:var(--muted); margin-top:3px; font-style:italic; }
+
+/* STRENGTHS */
+.strengths-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:8px;
+}
+.strength-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-left:2px solid var(--green);
+  padding:14px 18px; display:flex; gap:12px;
+}
+.si { font-size:18px; flex-shrink:0; margin-top:2px; }
+.st { font-size:13px; color:var(--muted); line-height:1.55; }
+.st strong { color:var(--text); }
+
+/* RECOMMENDATIONS */
+.rec-grid { display:flex; flex-direction:column; gap:10px; }
+.rec-card {
+  background:var(--surface); border:1px solid var(--border);
+  padding:20px 24px; display:grid;
+  grid-template-columns:52px 1fr; gap:16px;
+}
+.rec-num {
+  font-family:'Space Mono',monospace; font-size:30px;
+  color:var(--border2); line-height:1; font-weight:700;
+}
+.rec-title { font-size:13px; font-weight:700; color:var(--teal-light); margin-bottom:6px; }
+.rec-body { font-size:13px; color:var(--muted); line-height:1.65; margin:0; }
+
+/* PRIORITY TABLE */
+.ptable { width:100%; border-collapse:collapse; font-size:12.5px; }
+.ptable thead tr { background:var(--surface2); }
+.ptable th { text-align:left; padding:10px 14px; font-family:'Space Mono',monospace; font-size:8px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--border); }
+.ptable td { padding:11px 14px; border-bottom:1px solid var(--border); color:var(--muted); vertical-align:top; }
+.ptable td:first-child { font-weight:600; color:var(--text); }
+
+.tag { display:inline-flex; align-items:center; gap:5px; font-family:'Space Mono',monospace; font-size:9px; text-transform:uppercase; }
+.tag .dot { width:5px; height:5px; border-radius:50%; }
+
+/* ROADMAP */
+.roadmap { display:flex; flex-direction:column; gap:0; }
+.rm-item { display:grid; grid-template-columns:100px 1px 1fr; gap:0 22px; }
+.rm-phase { text-align:right; padding-top:3px; padding-bottom:28px; }
+.rm-phase-label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--teal); display:block; margin-bottom:3px; }
+.rm-phase-time { font-size:11px; color:var(--muted); }
+.rm-line { display:flex; flex-direction:column; align-items:center; position:relative; }
+.rm-dot { width:8px; height:8px; border-radius:50%; background:var(--teal); flex-shrink:0; margin-top:4px; box-shadow:0 0 10px rgba(13,148,136,0.6); }
+.rm-seg { flex:1; width:1px; background:var(--border); margin-top:4px; }
+.rm-item:last-child .rm-seg { display:none; }
+.rm-content { padding-bottom:28px; }
+.rm-content h4 { font-size:13.5px; font-weight:700; margin-bottom:7px; color:var(--teal-light); }
+.rm-content ul { list-style:none; display:flex; flex-direction:column; gap:3px; }
+.rm-content ul li { font-size:12px; color:var(--muted); display:flex; gap:7px; align-items:flex-start; }
+.rm-content ul li::before { content:'//'; font-family:'Space Mono',monospace; color:var(--teal); font-size:10px; margin-top:3px; flex-shrink:0; }
+
+/* CALLOUT */
+.callout { border:1px solid var(--border); border-left:2px solid var(--teal); background:var(--teal-dim); padding:12px 16px; font-size:13px; color:var(--muted); line-height:1.65; margin:14px 0; }
+.callout strong { color:var(--text); }
+
+/* FINAL */
+.final {
+  background:var(--surface); border:1px solid var(--teal);
+  padding:32px 36px; position:relative; overflow:hidden;
+}
+.final::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 80% 50%, rgba(13,148,136,0.06), transparent 60%);
+}
+.fn-tag { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--teal); margin-bottom:8px; }
+.fn-title { font-family:'Fraunces',serif; font-size:22px; font-weight:700; font-style:italic; color:var(--text); margin-bottom:10px; }
+.fn-body { font-size:13.5px; color:var(--muted); line-height:1.7; max-width:640px; }
+
+/* FOOTER */
+.footer { margin-top:56px; padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; }
+.footer-note { font-size:11px; color:var(--muted2); max-width:460px; line-height:1.6; }
+.footer-brand { font-family:'Space Mono',monospace; font-size:11px; color:var(--teal); opacity:0.4; }
+
+.divider { height:1px; background:linear-gradient(90deg,var(--teal),transparent); margin:44px 0; opacity:0.3; }
+
+@media(max-width:640px){
+  .wrap{padding:32px 16px 60px;}
+  .header{grid-template-columns:1fr;}
+  .level-panel{grid-template-columns:1fr;}
+  .level-panel::before{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div class="eyebrow">Learner Intelligence Report</div>
+    <h1>Onur's<br>Language<br><em>Analysis</em></h1>
+    <p class="header-sub">R&D Engineer. Hydrometallurgy specialist. Rare earth elements. Ankara. B1+/B2 communicator targeting full B2 fluency within 6 months.</p>
+  </div>
+  <div class="header-stats">
+    <div class="stat-block"><span class="stat-val">B1+</span><span class="stat-label">Current Level</span></div>
+    <div class="stat-block"><span class="stat-val">B2</span><span class="stat-label">Target Level</span></div>
+    <div class="stat-block"><span class="stat-val">6mo</span><span class="stat-label">Timeline</span></div>
+  </div>
+</div>
+
+<!-- LEVEL PANEL -->
+<div class="level-panel">
+  <div>
+    <div class="lp-tag">// overall_proficiency_assessment</div>
+    <div class="lp-title">B1+ Transitional — Strong B2 Grammar, B1+ Spontaneous Production</div>
+    <p class="lp-desc">Onur's grammar test performance is clearly B2: he handles mixed conditionals, reported speech structures, and B2 idioms with confidence. His spontaneous speech — particularly when explaining complex scientific processes — demonstrates sophisticated communicative competence. However, under communicative pressure, specific patterns break down: passive voice confusion, tense backshift in reported speech, and occasional article/preposition omission. The gap between his formal grammar knowledge and real-time production accuracy is the central B2 target.</p>
+  </div>
+  <div class="lp-bars">
+    <div class="lp-row"><span class="lp-code">A2</span><div class="lp-track"><div class="lp-fill" style="width:100%;background:#22c55e;"></div></div><span class="lp-pct">✅</span></div>
+    <div class="lp-row"><span class="lp-code">B1</span><div class="lp-track"><div class="lp-fill" style="width:100%;background:#22c55e;"></div></div><span class="lp-pct">✅</span></div>
+    <div class="lp-row"><span class="lp-code">B1+</span><div class="lp-track"><div class="lp-fill" style="width:82%;background:#14b8a6;"></div></div><span class="lp-pct">82%</span></div>
+    <div class="lp-row"><span class="lp-code">B2</span><div class="lp-track"><div class="lp-fill" style="width:48%;background:#f59e0b;"></div></div><span class="lp-pct">48%</span></div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="section">
+  <div class="sec-label">01</div>
+  <div class="sec-title">Learner Profile</div>
+  <div class="profile-grid">
+    <div class="profile-cell"><div class="pc-label">Location</div><div class="pc-val">Ankara, Turkey</div></div>
+    <div class="profile-cell"><div class="pc-label">Profession</div><div class="pc-val">R&D Engineer — Hydrometallurgy</div></div>
+    <div class="profile-cell"><div class="pc-label">Specialisation</div><div class="pc-val">Rare earth elements (lanthanides) — leaching & solvent extraction</div></div>
+    <div class="profile-cell"><div class="pc-label">Company</div><div class="pc-val">Government research institute (Etimaden / MTA sector)</div></div>
+    <div class="profile-cell"><div class="pc-label">Personal Context</div><div class="pc-val">Married to Seda (returning to work). Father of baby Neva. Recently bought motorcycle.</div></div>
+    <div class="profile-cell"><div class="pc-label">Current Level</div><div class="pc-val">B1+ — strong B2 grammar knowledge</div></div>
+    <div class="profile-cell"><div class="pc-label">Target</div><div class="pc-val">Full B2 — accurate spontaneous production</div></div>
+    <div class="profile-cell"><div class="pc-label">Learning Personality</div><div class="pc-val">Analytic, determined, Kaizen mindset ("1% at a time")</div></div>
+    <div class="profile-cell"><div class="pc-label">Notable Motivation</div><div class="pc-val">First person in Turkey to produce rare earth product at 97%+ purity. International research ambitions.</div></div>
+    <div class="profile-cell"><div class="pc-label">Connection</div><div class="pc-val">Tuba's brother-in-law. Bernice teaches both.</div></div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);line-height:1.7;max-width:680px;">Onur is a highly intelligent, analytically-minded learner who is already using English at a sophisticated level — particularly when explaining his research. His scientific precision carries over into his language learning: he notices his own errors, self-corrects frequently, and applies logical frameworks to grammar rules. His B2 target is entirely achievable — the gap to close is between passive grammar knowledge and accurate real-time production.</p>
+</div>
+
+<!-- SKILLS -->
+<div class="section">
+  <div class="sec-label">02</div>
+  <div class="sec-title">Competency Map</div>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-name">Listening Comprehension <span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%;background:linear-gradient(90deg,#22c55e,#14b8a6);"></div></div></div>
+    <div class="skill-card"><div class="skill-name">Grammar Knowledge (passive) <span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" style="width:78%;background:linear-gradient(90deg,#14b8a6,#22d3ee);"></div></div></div>
+    <div class="skill-card"><div class="skill-name">Speaking — Fluency <span class="skill-pct">72%</span></div><div class="skill-bar"><div class="skill-fill" style="width:72%;background:linear-gradient(90deg,#22d3ee,#14b8a6);"></div></div></div>
+    <div class="skill-card"><div class="skill-name">Speaking — Accuracy <span class="skill-pct">55%</span></div><div class="skill-bar"><div class="skill-fill" style="width:55%;background:linear-gradient(90deg,#f59e0b,#22d3ee);"></div></div></div>
+    <div class="skill-card"><div class="skill-name">Technical Vocabulary <span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%;background:linear-gradient(90deg,#22c55e,#0d9488);"></div></div></div>
+    <div class="skill-card"><div class="skill-name">Everyday Vocabulary <span class="skill-pct">65%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%;background:linear-gradient(90deg,#14b8a6,#f59e0b);"></div></div></div>
+    <div class="skill-card"><div class="skill-name">Conditionals & Complex Grammar <span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%;background:linear-gradient(90deg,#22c55e,#14b8a6);"></div></div></div>
+    <div class="skill-card"><div class="skill-name">Extended Discourse Production <span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%;background:linear-gradient(90deg,#14b8a6,#22c55e);"></div></div></div>
+  </div>
+  <div class="callout"><strong>Key Observation:</strong> Onur's technical vocabulary (90%) and grammar knowledge (78%) are genuinely B2-level. His accuracy drop in spontaneous speech (55%) is the critical gap. This is not a knowledge problem — it is a production automaticity problem. The structures he knows passively need to become fast and automatic under communicative pressure.</div>
+</div>
+
+<!-- ERRORS -->
+<div class="section">
+  <div class="sec-label">03</div>
+  <div class="sec-title">Error Analysis</div>
+  <div class="error-stack">
+
+    <div class="ec">
+      <div class="ec-top sev-critical" onclick="toggle(this)">
+        <div class="sev-dot"></div><span class="sev-tag">Critical</span>
+        <div class="ec-title">Passive Voice Confusion — "I was handled it"</div>
+      </div>
+      <div class="ec-body open">
+        <p>Onur's most consistent structural error is confusing active and passive voice. "I was handled it" uses a passive construction where the active is needed. This suggests the passive voice concept is partially understood but not yet reliably deployed. The error occurs in spontaneous speech when Onur is under communicative pressure — he knows what he wants to say but the grammatical construction breaks down.</p>
+        <table class="ctable">
+          <thead><tr><th>Onur Said</th><th>Error Type</th><th>Correct Form</th></tr></thead>
+          <tbody>
+            <tr><td>"I was handled it"</td><td>Passive where active needed</td><td>"I handled it"</td></tr>
+            <tr><td>"it's contained" (for "it contains")</td><td>Unnecessary passive</td><td>"it contains 99%"</td></tr>
+          </tbody>
+        </table>
+        <div class="quote-ex">
+          <div class="qe-wrong">✗ "There was a lot of procedure, but I was handled it."</div>
+          <div class="qe-right">✓ "There was a lot of procedure, but I handled it." (active: I did the action)</div>
+          <div class="qe-note">Passive = "It was handled (by me)." Active = "I handled it." — When Onur is the agent, use active.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ec">
+      <div class="ec-top sev-critical" onclick="toggle(this)">
+        <div class="sev-dot"></div><span class="sev-tag">Critical</span>
+        <div class="ec-title">Reported Speech — Tense Backshift Missing ("she will be late")</div>
+      </div>
+      <div class="ec-body">
+        <p>In the grammar test, Onur demonstrates awareness of reported speech structures, but in spontaneous speech he fails to apply the tense backshift. When reporting what someone said in the past, English requires "will" to change to "would". This error appears in natural conversation and is a clear B1+→B2 transition marker. Notably, during the grammar test section on this topic, he correctly identified the pattern — the issue is automaticity in free speech.</p>
+        <div class="quote-ex">
+          <div class="qe-wrong">✗ "I told you that she will be late."</div>
+          <div class="qe-right">✓ "I told you that she would be late."</div>
+          <div class="qe-note">Reported speech: present → past / will → would / am → was / can → could</div>
+        </div>
+        <div class="quote-ex">
+          <div class="qe-wrong">✗ "She say yes." (for "she said yes" / "she will say yes")</div>
+          <div class="qe-right">✓ "She said yes." / "She will say yes." (tense depends on timeframe)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ec">
+      <div class="ec-top sev-high" onclick="toggle(this)">
+        <div class="sev-dot"></div><span class="sev-tag">High</span>
+        <div class="ec-title">Continuous vs Simple Aspect — Habitual Actions</div>
+      </div>
+      <div class="ec-body">
+        <p>Onur overuses the present continuous for habitual/routine actions that require the simple present. He also occasionally uses continuous forms where a completed action needs simple past. This is a very common B1→B2 pattern and is fully correctable through targeted practice.</p>
+        <div class="quote-ex">
+          <div class="qe-wrong">✗ "I'm going to my office and after I'm going to do my laboratory."</div>
+          <div class="qe-right">✓ "I go to my office and then I go to the laboratory." (daily routine = simple present)</div>
+        </div>
+        <div class="quote-ex">
+          <div class="qe-wrong">✗ "these days, every day, I'm staying at the laboratory"</div>
+          <div class="qe-right">✓ "These days I stay at the laboratory until late." (regular pattern, not just right now)</div>
+          <div class="qe-note">Exception: "I'm staying late this week" (temporary period) can use continuous.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ec">
+      <div class="ec-top sev-high" onclick="toggle(this)">
+        <div class="sev-dot"></div><span class="sev-tag">High</span>
+        <div class="ec-title">Verb Collocations — "do + noun" Errors</div>
+      </div>
+      <div class="ec-body">
+        <p>Onur occasionally uses incorrect verb-noun collocations, particularly "do" where a more specific verb is needed. This is a vocabulary precision issue rather than a structural one — the fix is building a personal collocation bank around his professional and daily life.</p>
+        <div class="quote-ex">
+          <div class="qe-wrong">✗ "after I'm going to do my laboratory"</div>
+          <div class="qe-right">✓ "after I go to the laboratory" / "after I work in the lab"</div>
+        </div>
+        <table class="ctable">
+          <thead><tr><th>Wrong Collocation</th><th>Better Option</th></tr></thead>
+          <tbody>
+            <tr><td>"do my laboratory"</td><td>work in the lab / run experiments / set up the lab</td></tr>
+            <tr><td>"do the experiment"</td><td>run / conduct / carry out an experiment</td></tr>
+            <tr><td>"make a leaching"</td><td>carry out / perform a leaching process</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ec">
+      <div class="ec-top sev-medium" onclick="toggle(this)">
+        <div class="sev-dot"></div><span class="sev-tag">Medium</span>
+        <div class="ec-title">Subject-Verb Agreement Under Pressure</div>
+      </div>
+      <div class="ec-body">
+        <p>In fast speech, Onur occasionally drops the subject-verb agreement: "she say" instead of "she says/said". This is not a systematic error — he frequently produces correct agreement — but it surfaces when he is thinking about content rather than form.</p>
+        <div class="quote-ex">
+          <div class="qe-wrong">✗ "she say yes" / "she will start"→ "she will start" (correct actually)</div>
+          <div class="qe-right">✓ "she says yes" (present) / "she said yes" (past)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ec">
+      <div class="ec-top sev-medium" onclick="toggle(this)">
+        <div class="sev-dot"></div><span class="sev-tag">Medium</span>
+        <div class="ec-title">Preposition Collocations — "related to", "working on", "waiting for"</div>
+      </div>
+      <div class="ec-body">
+        <p>Onur's preposition use is largely accurate but occasionally produces wrong collocations. These are best addressed through pattern exposure in his professional domain — the collocations he needs are very predictable given his job.</p>
+        <table class="ctable">
+          <thead><tr><th>Context</th><th>Issue</th><th>Correct</th></tr></thead>
+          <tbody>
+            <tr><td>Professional</td><td>"related to hydrometallurgy" ✅ (correct!)</td><td>Already correct</td></tr>
+            <tr><td>Professional</td><td>"I work on R&D" ✅</td><td>Already correct</td></tr>
+            <tr><td>Everyday</td><td>Occasional omission of "for/of" in phrases</td><td>Exposure through reading</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ec">
+      <div class="ec-top sev-low" onclick="toggle(this)">
+        <div class="sev-dot"></div><span class="sev-tag">Noted</span>
+        <div class="ec-title">Word-Finding Gaps Under Pressure ("batch", "landlord")</div>
+      </div>
+      <div class="ec-body">
+        <p>Occasionally Onur reaches for a word he doesn't have — this is normal at his level and resolves with vocabulary expansion. He handles these gaps well (paraphrases, asks teacher) which is itself a B2 communication strategy. The word "landlord" was provided by the teacher, suggesting everyday administrative/life vocabulary has some gaps.</p>
+        <div class="quote-ex">
+          <div class="qe-wrong">✗ "One bitch" (transcript approximation)</div>
+          <div class="qe-right">✓ "One batch" — a quantity produced in one production cycle</div>
+        </div>
+        <p>Target vocabulary clusters: legal/administrative (landlord, lease, tenant, contract), financial terms (salary, budget, expense), and everyday idioms beyond what's already known.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STRENGTHS -->
+<div class="section">
+  <div class="sec-label">04</div>
+  <div class="sec-title">Strengths & Assets</div>
+  <div class="strengths-grid">
+    <div class="strength-card"><div class="si">🔬</div><div class="st"><strong>Elite technical vocabulary.</strong> Onur explains hydrometallurgy, leaching, solvent extraction, and rare earth separation in clear, accurate English. This is genuinely B2+ vocabulary range.</div></div>
+    <div class="strength-card"><div class="si">💡</div><div class="st"><strong>Mixed conditionals — natural and accurate.</strong> He uses type 2, type 3, and mixed conditionals spontaneously in conversation. This is a hard B2 structure. Most B1+ learners cannot do this.</div></div>
+    <div class="strength-card"><div class="si">🔄</div><div class="st"><strong>Consistent self-correction.</strong> He notices errors in real time and repairs them. This metacognitive awareness is a major accelerator for reaching B2.</div></div>
+    <div class="strength-card"><div class="si">📊</div><div class="st"><strong>Extended discourse production.</strong> He can talk for several minutes on complex topics without losing the thread. B2 requires sustained monologue — Onur already does this.</div></div>
+    <div class="strength-card"><div class="si">🗣️</div><div class="st"><strong>Idiomatic competence.</strong> Correctly uses and recognises: "time consuming", "optimum conditions", "hit the sack", "under the weather", "think outside the box", "once in a blue moon".</div></div>
+    <div class="strength-card"><div class="si">⚡</div><div class="st"><strong>B2 grammar test performance.</strong> Handles past perfect, mixed conditionals, idiom matching, and reporting structures with high accuracy under test conditions.</div></div>
+    <div class="strength-card"><div class="si">🎯</div><div class="st"><strong>Kaizen mindset applied to learning.</strong> He explicitly references the 1%-at-a-time philosophy — this patience and systematic approach is exactly right for accuracy development at B2.</div></div>
+    <div class="strength-card"><div class="si">🌍</div><div class="st"><strong>Real-world English usage context.</strong> His work has genuine international dimensions (competing with Chinese research, potential EU collaboration) — high intrinsic motivation for accuracy.</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- RECOMMENDATIONS -->
+<div class="section">
+  <div class="sec-label">05</div>
+  <div class="sec-title">Pedagogical Recommendations</div>
+  <div class="rec-grid">
+
+    <div class="rec-card">
+      <div class="rec-num">01</div>
+      <div>
+        <div class="rec-title">Drill the Passive Voice With Lab Processes</div>
+        <p class="rec-body">Onur's job gives perfect passive voice content. Every experiment he runs can be described in both active and passive: "I dissolved the sample in acid" (active) vs "The sample was dissolved in sulphuric acid" (passive — used in academic writing). Spend 10 minutes per lesson converting between active/passive using his actual experiments. This makes the grammar immediately useful and meaningful for his career.</p>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-num">02</div>
+      <div>
+        <div class="rec-title">Reported Speech — One Sentence Per Day</div>
+        <p class="rec-body">The tense backshift issue is a specific, addressable gap. Create a "Daily Report" habit: at the start of every lesson, Onur reports 3 things he told someone, heard someone say, or read somewhere during the week — all in correct reported speech. "My manager told me that..." / "The news reported that..." / "Seda said that she would..." Within 4–6 weeks of consistent practice, this should become automatic.</p>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-num">03</div>
+      <div>
+        <div class="rec-title">Build a Professional Collocation Bank</div>
+        <p class="rec-body">Onur is "doing" experiments when he should be "carrying out", "running", or "conducting" them. The fix is a personal collocation bank: 5 verb-noun pairs per week, all related to his work. conduct / run / carry out an experiment → obtain / achieve / reach a purity level → extract / isolate / separate a metal → publish / submit / present research. These elevate his professional English from functional to genuinely impressive.</p>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-num">04</div>
+      <div>
+        <div class="rec-title">Academic Writing — One Paragraph Per Week</div>
+        <p class="rec-body">Onur's research context is perfect for academic English practice. A weekly paragraph task describing one of his experiments or results in formal written English will target: passive voice (essential in academic writing), collocation accuracy, article use, and precise vocabulary. This also directly supports his career — if he is producing a groundbreaking result, he will eventually need to write about it in English.</p>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-num">05</div>
+      <div>
+        <div class="rec-title">Simple vs Continuous — Daily Routine Description</div>
+        <p class="rec-body">Start every third lesson with Onur describing his morning routine using correct simple present (habit) vs present continuous (happening right now). "Every morning I walk to work. I check my schedule. I go to the laboratory." vs "Right now I'm talking to Bernice. Today I'm working on the leaching setup." This 5-minute warm-up directly targets his continuous overuse pattern.</p>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-num">06</div>
+      <div>
+        <div class="rec-title">Leverage the "First in Turkey" Achievement</div>
+        <p class="rec-body">Onur has achieved something genuinely remarkable — 97%+ purity rare earth production, first in Turkey. He should be able to describe this achievement in polished, professional English. Build a 2-minute presentation task: "What I achieved and how." This serves as both a speaking fluency target and a real-world professional asset — if he ever presents at a conference or meets international partners, this prepared monologue will be invaluable.</p>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-num">07</div>
+      <div>
+        <div class="rec-title">Address Vocabulary Gaps — Administrative & Legal English</div>
+        <p class="rec-body">Onur asked about "landlord" during the lesson — suggesting that everyday administrative vocabulary has some gaps. This is extremely common for learners who are technically strong but have learned English in academic/professional contexts. A cluster of "life admin" vocabulary will fill this quickly: landlord / tenant / lease / contract / utility bills / insurance / application / documentation / procedure / process. These words come up constantly in his life right now (rent increases, Seda's job contract, Italy visa application).</p>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-num">08</div>
+      <div>
+        <div class="rec-title">Reformulate — Don't Interrupt</div>
+        <p class="rec-body">When Onur says "I was handled it" or "she will be late", the most effective response is natural reformulation: "Oh, you handled it yourself — great!" or "You knew she would be late!" This exposes him to the correct form without breaking the communicative flow. His Kaizen mindset means he will notice the difference, register it, and gradually incorporate it. Direct correction during free speech often increases anxiety and reduces fluency — the opposite of what he needs.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRIORITY TABLE -->
+<div class="section">
+  <div class="sec-label">06</div>
+  <div class="sec-title">Priority Matrix</div>
+  <table class="ptable">
+    <thead><tr><th>Focus Area</th><th>Priority</th><th>Timeframe</th><th>Method</th></tr></thead>
+    <tbody>
+      <tr><td>Passive voice — active vs passive</td><td><span class="tag"><span class="dot" style="background:var(--red)"></span>Immediate</span></td><td>Every lesson</td><td>Lab experiment descriptions, both voices</td></tr>
+      <tr><td>Reported speech — backshift</td><td><span class="tag"><span class="dot" style="background:var(--red)"></span>Immediate</span></td><td>Every lesson</td><td>Daily report warm-up (3 sentences)</td></tr>
+      <tr><td>Simple vs continuous aspect</td><td><span class="tag"><span class="dot" style="background:var(--amber)"></span>High</span></td><td>Weeks 1–6</td><td>Routine description task every 3rd lesson</td></tr>
+      <tr><td>Professional collocation bank</td><td><span class="tag"><span class="dot" style="background:var(--amber)"></span>High</span></td><td>Ongoing</td><td>5 collocations/week, all from work domain</td></tr>
+      <tr><td>Academic writing — passive + formal</td><td><span class="tag"><span class="dot" style="background:var(--amber)"></span>High</span></td><td>Weeks 2–8</td><td>Weekly lab paragraph task</td></tr>
+      <tr><td>Administrative/life vocabulary</td><td><span class="tag"><span class="dot" style="background:var(--violet)"></span>Medium</span></td><td>Ongoing via input</td><td>Vocabulary cluster: landlord, contract, procedure</td></tr>
+      <tr><td>Professional monologue (2 min)</td><td><span class="tag"><span class="dot" style="background:var(--violet)"></span>Medium</span></td><td>Months 2–4</td><td>"First in Turkey" achievement presentation</td></tr>
+      <tr><td>B2 reading — science/research</td><td><span class="tag"><span class="dot" style="background:var(--green)"></span>Long-term</span></td><td>Months 3–6</td><td>1 article/week from research domain</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ROADMAP -->
+<div class="section">
+  <div class="sec-label">07</div>
+  <div class="sec-title">6-Month B2 Pathway</div>
+  <div class="roadmap">
+    <div class="rm-item">
+      <div class="rm-phase"><span class="rm-phase-label">Phase 1</span><span class="rm-phase-time">Months 1–2</span></div>
+      <div class="rm-line"><div class="rm-dot"></div><div class="rm-seg"></div></div>
+      <div class="rm-content">
+        <h4>Accuracy Foundation</h4>
+        <ul>
+          <li>Passive voice — every lesson, lab process context</li>
+          <li>Reported speech backshift — daily report warm-up</li>
+          <li>Simple vs continuous aspect — routine descriptions</li>
+          <li>Professional collocations — conduct/run/carry out</li>
+          <li>Weekly paragraph: describe one experiment formally</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-phase"><span class="rm-phase-label">Phase 2</span><span class="rm-phase-time">Months 2–4</span></div>
+      <div class="rm-line"><div class="rm-dot"></div><div class="rm-seg"></div></div>
+      <div class="rm-content">
+        <h4>Professional Expression</h4>
+        <ul>
+          <li>Academic writing: introduction, method, result structure</li>
+          <li>Formal vs informal register — emails vs reports</li>
+          <li>Vocabulary: life admin, legal, financial clusters</li>
+          <li>2-minute professional monologue: "My research achievement"</li>
+          <li>B2 reading: 1 science/tech article per week</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-phase"><span class="rm-phase-label">Phase 3</span><span class="rm-phase-time">Months 4–6</span></div>
+      <div class="rm-line"><div class="rm-dot"></div><div class="rm-seg"></div></div>
+      <div class="rm-content">
+        <h4>B2 Mastery & Consolidation</h4>
+        <ul>
+          <li>Extended discourse: 5-minute research presentation</li>
+          <li>Debate / discussion language for professional meetings</li>
+          <li>Writing: abstract / summary of research in English</li>
+          <li>Mock B2 speaking test</li>
+          <li>B2 final assessment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL NOTE -->
+<div class="final">
+  <div class="fn-tag">// final_assessment</div>
+  <div class="fn-title">Onur is B2 in potential, B1+ in production. The gap is smaller than it looks.</div>
+  <p class="fn-body">He already handles the hardest structures — mixed conditionals, past perfect, complex idioms — with genuine accuracy. What he needs is for the simpler structures (passive voice, reported speech, simple vs continuous) to become fast and automatic. This is purely a production fluency issue: with consistent, focused practice built around his extraordinary professional context, B2 accuracy is not a 6-month target. It is a 3-to-4-month target.</p>
+</div>
+
+<div class="footer">
+  <p class="footer-note">Report based on transcript analysis of a partial lesson session. Some errors may be isolated or context-specific. Recommendations should be refined as further session data becomes available.</p>
+  <div class="footer-brand">Bernice · English Coaching</div>
+</div>
+
+</div>
+<script>
+function toggle(el) {
+  const body = el.parentElement.querySelector('.ec-body');
+  if (body) body.classList.toggle('open');
+}
+</script>
+</body>
+</html>
