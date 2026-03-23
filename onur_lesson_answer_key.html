@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onur B2 — Lesson Answer Key</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060c10;--surface:#0d1b22;--surface2:#112028;--border:#1a3040;--teal:#0d9488;--teal-l:#14b8a6;--teal-dim:rgba(13,148,136,0.12);--amber:#f59e0b;--amber-dim:rgba(245,158,11,0.1);--red:#ef4444;--red-dim:rgba(239,68,68,0.1);--green:#22c55e;--green-dim:rgba(34,197,94,0.08);--violet:#8b5cf6;--violet-dim:rgba(139,92,246,0.1);--cyan:#22d3ee;--text:#e2f0f5;--muted:#5a8090;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-weight:300;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(13,148,136,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,0.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+.page{max-width:840px;margin:0 auto;padding:36px 18px 80px;position:relative;z-index:1;}
+.hdr{border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:24px;position:relative;overflow:hidden;}
+.hdr::after{content:'AK';position:absolute;right:0;top:-10px;font-family:'Fraunces',serif;font-size:160px;font-weight:700;color:rgba(13,148,136,0.04);line-height:1;pointer-events:none;}
+.tag{display:inline-block;background:var(--teal-dim);border:1px solid rgba(13,148,136,0.25);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal-l);padding:4px 12px;margin-bottom:12px;}
+.hdr h1{font-family:'Fraunces',serif;font-size:clamp(22px,4vw,38px);font-weight:700;font-style:italic;color:var(--text);margin-bottom:6px;}
+.hdr p{font-size:13px;color:var(--muted);max-width:520px;line-height:1.6;}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-bottom:22px;}
+.toc-btn{background:var(--surface);border:1px solid var(--border);padding:9px 12px;text-align:center;cursor:pointer;transition:all 0.15s;}
+.toc-btn:hover{border-color:var(--teal);}
+.toc-n{font-family:'Space Mono',monospace;font-size:11px;color:var(--teal-l);margin-bottom:2px;}
+.toc-s{font-size:10px;color:var(--muted);}
+
+/* LESSON BLOCK */
+.lesson{background:var(--surface);border:1px solid var(--border);margin-bottom:10px;overflow:hidden;}
+.lesson-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
+.l-badge{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;padding:4px 12px;color:white;white-space:nowrap;}
+.lesson-top h2{font-family:'Fraunces',serif;font-size:16px;font-style:italic;color:var(--text);flex:1;}
+.lesson-top span.sub{font-size:11px;color:var(--muted);font-family:'Space Mono',monospace;}
+.chev{color:var(--muted);font-size:11px;transition:transform 0.25s;flex-shrink:0;}
+.lesson-body{padding:0 18px;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
+.lesson-body.open{max-height:5000px;padding:16px 18px 22px;}
+
+/* EXERCISE SECTIONS */
+.ex-sec{margin-bottom:16px;}
+.ex-sec-hdr{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;display:flex;align-items:center;gap:9px;}
+.ex-sec-hdr::after{content:'';flex:1;height:1px;background:var(--border);}
+.ex-label{padding:2px 9px;font-size:8px;font-weight:700;color:white;}
+
+/* ANSWER ITEMS */
+.ans-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:5px;margin-bottom:4px;}
+.ans{background:var(--surface2);border:1px solid var(--border);padding:8px 12px;display:flex;gap:9px;align-items:flex-start;}
+.a-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);min-width:20px;flex-shrink:0;margin-top:2px;}
+.a-val{font-size:12.5px;font-weight:600;color:var(--teal-l);line-height:1.45;}
+.a-note{font-size:10px;color:var(--muted);margin-top:2px;font-style:italic;}
+
+/* FULL SENTENCE answers */
+.full-ans{background:var(--surface2);border:1px solid var(--border);border-left:2px solid var(--green);padding:8px 13px;margin-bottom:5px;display:flex;gap:9px;}
+.fa-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);min-width:20px;flex-shrink:0;margin-top:2px;}
+.fa-v{font-size:12.5px;color:var(--green);font-family:'Space Mono',monospace;line-height:1.55;}
+
+/* NOTES */
+.note{background:var(--amber-dim);border-left:2px solid var(--amber);padding:8px 12px;font-size:12px;color:#b28420;margin-bottom:10px;line-height:1.65;}
+.note strong{color:var(--text);}
+.rule{background:var(--teal-dim);border-left:2px solid var(--teal);padding:8px 12px;font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.65;}
+.rule strong{color:var(--text);}
+.teacher{background:var(--violet-dim);border-left:2px solid var(--violet);padding:8px 12px;font-size:12px;color:#a78bfa;margin-bottom:10px;line-height:1.65;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hdr">
+  <div class="tag">// LESSON_ANSWER_KEY — B2 PATHWAY</div>
+  <h1>Lesson Answer Key<br>Lessons 1–8</h1>
+  <p>Exercise answers for all 8 lessons. Writing tasks (Exercise 5 in most lessons) are marked as teacher assessment — model answers are provided as guidance only.</p>
+</div>
+
+<div class="toc">
+  <div class="toc-btn" onclick="openL(0)"><div class="toc-n">L01</div><div class="toc-s">Passive Voice</div></div>
+  <div class="toc-btn" onclick="openL(1)"><div class="toc-n">L02</div><div class="toc-s">Reported Speech</div></div>
+  <div class="toc-btn" onclick="openL(2)"><div class="toc-n">L03</div><div class="toc-s">Aspect + Collocations</div></div>
+  <div class="toc-btn" onclick="openL(3)"><div class="toc-n">L04</div><div class="toc-s">Academic Writing</div></div>
+  <div class="toc-btn" onclick="openL(4)"><div class="toc-n">L05</div><div class="toc-s">Formal Register</div></div>
+  <div class="toc-btn" onclick="openL(5)"><div class="toc-n">L06</div><div class="toc-s">Discourse Markers</div></div>
+  <div class="toc-btn" onclick="openL(6)"><div class="toc-n">L07</div><div class="toc-s">Discussion Language</div></div>
+  <div class="toc-btn" onclick="openL(7)"><div class="toc-n">L08</div><div class="toc-s">Abstract + Test</div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- LESSON 1 — PASSIVE VOICE -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="lesson" id="l0">
+  <div class="lesson-top" onclick="tog(0)">
+    <span class="l-badge" style="background:var(--teal);">LESSON 01</span>
+    <h2>Passive Voice</h2>
+    <span class="sub">5 exercises</span>
+    <span class="chev" id="ch0">▼</span>
+  </div>
+  <div class="lesson-body" id="b0">
+    <div class="rule"><strong>Core rule:</strong> Subject + be[tense] + past participle (+ by + agent). Agent omitted when obvious, unknown, or irrelevant. Stative verbs cannot be passivised.</div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--teal);">WARM-UP</span> Active or Passive?</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">ACTIVE</div><div class="a-note">passive: The equipment was calibrated every morning.</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">PASSIVE</div><div class="a-note">active: Someone stored the samples at −20°C.</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">PASSIVE</div><div class="a-note">active: Researchers analysed results using SPSS.</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">ACTIVE</div><div class="a-note">passive: The report was submitted on Friday.</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--teal);">EX 01</span> Active → Passive Transformation</div>
+      <div class="full-ans"><div class="fa-n">1</div><div class="fa-v">The samples were collected at dawn.</div></div>
+      <div class="full-ans"><div class="fa-n">2</div><div class="fa-v">The final version of the report has been submitted.</div></div>
+      <div class="full-ans"><div class="fa-n">3</div><div class="fa-v">The device must be calibrated before every use.</div></div>
+      <div class="full-ans"><div class="fa-n">4</div><div class="fa-v">The results will be announced next week.</div></div>
+      <div class="full-ans"><div class="fa-n">5</div><div class="fa-v">The samples were being processed when the alarm sounded.</div></div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--teal);">EX 02</span> Fill in the Passive Form</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">was heated</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">were documented</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">was tested</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">is required</div></div></div>
+        <div class="ans"><div class="a-n">5</div><div><div class="a-val">was not observed</div></div></div>
+        <div class="ans"><div class="a-n">6</div><div><div class="a-val">were established</div></div></div>
+        <div class="ans"><div class="a-n">7</div><div><div class="a-val">has been analysed</div></div></div>
+        <div class="ans"><div class="a-n">8</div><div><div class="a-val">will be extended</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--teal);">EX 03</span> Multiple Choice</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">B</div><div class="a-note">The temperature was maintained at 37°C.</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">will be presented</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">were instructed</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">B</div><div class="a-note">A 15% decrease in stress tolerance was observed.</div></div></div>
+        <div class="ans"><div class="a-n">5</div><div><div class="a-val">was exposed</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--teal);">EX 04</span> Error Correction</div>
+      <div class="full-ans"><div class="fa-n">1</div><div class="fa-v">The report was submitted to the board last Friday. (is → was)</div></div>
+      <div class="full-ans"><div class="fa-n">2</div><div class="fa-v">All samples were stored at −80°C for six months. (storing → stored)</div></div>
+      <div class="full-ans"><div class="fa-n">3</div><div class="fa-v">The pressure was reduced significantly after the valve was opened.</div></div>
+      <div class="full-ans"><div class="fa-n">4</div><div class="fa-v">The prototype has been tested under three different load conditions. (has tested → has been tested)</div></div>
+    </div>
+
+    <div class="teacher">EX 05 — Writing: Teacher assessment. Check: passive voice only, no first person, minimum 3 different tenses, appropriate agent omission.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- LESSON 2 — REPORTED SPEECH -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="lesson" id="l1">
+  <div class="lesson-top" onclick="tog(1)">
+    <span class="l-badge" style="background:linear-gradient(90deg,var(--teal),var(--violet));">LESSON 02</span>
+    <h2>Reported Speech</h2>
+    <span class="sub">4 exercises</span>
+    <span class="chev" id="ch1">▼</span>
+  </div>
+  <div class="lesson-body" id="b1">
+    <div class="rule"><strong>Backshift:</strong> present simple→past · pres. continuous→past continuous · present perfect→past perfect · will→would · can→could · may→might. <strong>told</strong> requires object; <strong>said</strong> does not.</div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--violet);">WARM-UP</span> Identify original tense</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">present perfect</div><div class="a-note">had reviewed → she has reviewed</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">present continuous</div><div class="a-note">was rising → is rising</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">will</div><div class="a-note">would be ready → will be ready</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">past simple</div><div class="a-note">had passed → passed (past perfect = reported past simple)</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--violet);">EX 01</span> Backshift Transformation</div>
+      <div class="full-ans"><div class="fa-n">1</div><div class="fa-v">She said that she was performing above expectations. (is → was performing)</div></div>
+      <div class="full-ans"><div class="fa-n">2</div><div class="fa-v">They confirmed that they had completed the initial stress tests.</div></div>
+      <div class="full-ans"><div class="fa-n">3</div><div class="fa-v">He stated that the final report would be ready by Friday.</div></div>
+      <div class="full-ans"><div class="fa-n">4</div><div class="fa-v">She offered to say that she could present the findings at the board meeting.</div></div>
+      <div class="full-ans"><div class="fa-n">5</div><div class="fa-v">He insisted that they had to submit the documentation that day.</div></div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--violet);">EX 02</span> Choose the Reporting Verb</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">denied</div><div class="a-note">denied + gerund (no responsibility)</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">recommended</div><div class="a-note">recommended + gerund (suggestion)</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">warned</div><div class="a-note">warned + that (negative prediction)</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">promised</div><div class="a-note">promised + infinitive (commitment)</div></div></div>
+        <div class="ans"><div class="a-n">5</div><div><div class="a-val">argued</div><div class="a-note">argued + that (claim with evidence)</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--violet);">EX 03</span> Error Correction</div>
+      <div class="full-ans"><div class="fa-n">1</div><div class="fa-v">She said she was working on the project at the time. (works → was working)</div></div>
+      <div class="full-ans"><div class="fa-n">2</div><div class="fa-v">He told me that the deadline had been extended. (said me → told me)</div></div>
+      <div class="full-ans"><div class="fa-n">3</div><div class="fa-v">She confirmed that the analysis was complete. (denied → confirmed — she was certain)</div></div>
+      <div class="full-ans"><div class="fa-n">4</div><div class="fa-v">He stated the tests showed no significant variance. (show → showed — past report)</div></div>
+    </div>
+
+    <div class="teacher">EX 04 — Meeting Report Writing: Teacher assessment. Check: correct backshift throughout · minimum 4 different reporting verbs · formal register · no direct speech.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- LESSON 3 — ASPECT + COLLOCATIONS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="lesson" id="l2">
+  <div class="lesson-top" onclick="tog(2)">
+    <span class="l-badge" style="background:var(--amber);color:#060c10;">LESSON 03</span>
+    <h2>Simple vs Continuous + Collocations</h2>
+    <span class="sub">4 exercises</span>
+    <span class="chev" id="ch2">▼</span>
+  </div>
+  <div class="lesson-body" id="b2">
+    <div class="rule"><strong>Simple present</strong> = routine, fact, state. <strong>Continuous</strong> = in progress, temporary, changing trend. Stative verbs (contain, consist, belong, know) never continuous. Collocations: <em>conduct</em> a study/analysis · <em>carry out</em> tests/repairs/maintenance · <em>run</em> a simulation/programme · <em>perform</em> a procedure/function · <em>undertake</em> research/a review.</div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--amber);color:#060c10;">WARM-UP</span> Identify aspect + reason</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">reviews (simple)</div><div class="a-note">habit / routine</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">am working (continuous)</div><div class="a-note">in progress / temporary</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">contains (simple)</div><div class="a-note">state — stative verb</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">runs (simple)</div><div class="a-note">established fact / permanent routine</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--amber);color:#060c10;">EX 01</span> Fill in Correct Aspect</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">submits</div><div class="a-note">established routine</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">am currently working</div><div class="a-note">in progress</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">contains</div><div class="a-note">stative — no continuous</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">are increasing</div><div class="a-note">ongoing changing trend</div></div></div>
+        <div class="ans"><div class="a-n">5</div><div><div class="a-val">automatically logs</div><div class="a-note">routine procedure</div></div></div>
+        <div class="ans"><div class="a-n">6</div><div><div class="a-val">are trialling</div><div class="a-note">temporary situation</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--amber);color:#060c10;">EX 02</span> Collocation Completion</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">conducted</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">carried out</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">ran</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">performed</div></div></div>
+        <div class="ans"><div class="a-n">5</div><div><div class="a-val">undertook</div></div></div>
+        <div class="ans"><div class="a-n">6</div><div><div class="a-val">carried out</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--amber);color:#060c10;">EX 03</span> Error Correction</div>
+      <div class="full-ans"><div class="fa-n">1</div><div class="fa-v">The new alloy consists of titanium and aluminium. (is consisting → consists — stative)</div></div>
+      <div class="full-ans"><div class="fa-n">2</div><div class="fa-v">Every Friday, the quality team checks the calibration logs. (is checking → checks — routine)</div></div>
+      <div class="full-ans"><div class="fa-n">3</div><div class="fa-v">We carried out major repairs on the coolant system last weekend. (conducted → carried out)</div></div>
+      <div class="full-ans"><div class="fa-n">4</div><div class="fa-v">Sales data is showing a downward trend over the past six weeks. (shows → is showing — ongoing change)</div></div>
+    </div>
+
+    <div class="teacher">EX 04 — Email Paragraph: Teacher assessment. Check: correct aspect usage throughout · minimum 3 professional collocations · no stative verb in continuous · professional register.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- LESSON 4 — ACADEMIC WRITING -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="lesson" id="l3">
+  <div class="lesson-top" onclick="tog(3)">
+    <span class="l-badge" style="background:var(--violet);">LESSON 04</span>
+    <h2>Academic Writing</h2>
+    <span class="sub">5 exercises</span>
+    <span class="chev" id="ch3">▼</span>
+  </div>
+  <div class="lesson-body" id="b3">
+    <div class="rule"><strong>Hedge</strong> when interpreting or speculating: suggest, indicate, may, appear to. <strong>Boost</strong> for measured/established facts: clearly, significantly, demonstrates. Method = passive. Never "I" or "we" in academic writing.</div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--violet);">WARM-UP</span> Section Identification</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">Introduction</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">Method</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">Results</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">Discussion</div></div></div>
+        <div class="ans"><div class="a-n">5</div><div><div class="a-val">Conclusion</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--violet);">EX 01</span> Add Hedging or Boosting Language</div>
+      <div class="full-ans"><div class="fa-n">1</div><div class="fa-v">These findings suggest a possible link between the treatment and reduced grain boundary cracking.</div></div>
+      <div class="full-ans"><div class="fa-n">2</div><div class="fa-v">The modified alloy appears to be superior under certain thermal conditions.</div></div>
+      <div class="full-ans"><div class="fa-n">3</div><div class="fa-v">The results clearly demonstrate a statistically significant 30% increase in tensile strength.</div></div>
+      <div class="full-ans"><div class="fa-n">4</div><div class="fa-v">High temperatures may contribute to the defects observed in Section 3.</div></div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--violet);">EX 02</span> Multiple Choice</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">A temperature increase of 15.3°C was recorded.</div><div class="a-note">measured result → no hedging</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">It is hypothesised that the modified process will reduce defect rates by ~20%.</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">These findings may suggest that grain refinement contributes to improved performance.</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">The specimens were subjected to a 3-point bending test at 2 mm/min.</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--violet);">EX 03</span> Register Error Correction</div>
+      <div class="full-ans"><div class="fa-n">1</div><div class="fa-v">It was found that the new approach performed significantly better than expected.</div></div>
+      <div class="full-ans"><div class="fa-n">2</div><div class="fa-v">Our results clearly demonstrate a 30% increase in tensile strength. (remove all hedges — it's measured data)</div></div>
+      <div class="full-ans"><div class="fa-n">3</div><div class="fa-v">Hardness was measured using a Vickers indenter at 10 locations.</div></div>
+      <div class="full-ans"><div class="fa-n">4</div><div class="fa-v">The specimens were placed in the oven at 200°C for 4 hours. (or: heated to 200°C for 4 hours)</div></div>
+    </div>
+
+    <div class="teacher">EX 04 — Method + Results Writing: Teacher assessment. Method: passive, specific parameters. Results: hedge for interpretation, boost for data, no first person.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- LESSON 5 — FORMAL REGISTER -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="lesson" id="l4">
+  <div class="lesson-top" onclick="tog(4)">
+    <span class="l-badge" style="background:linear-gradient(90deg,var(--teal),var(--amber));color:#060c10;">LESSON 05</span>
+    <h2>Formal Register</h2>
+    <span class="sub">5 exercises</span>
+    <span class="chev" id="ch4">▼</span>
+  </div>
+  <div class="lesson-body" id="b4">
+    <div class="rule"><strong>Formal markers:</strong> no contractions · impersonal constructions (It is... / There has been...) · nominalisation (decide → decision) · formal vocabulary (commence, procure, notify, facilitate) · passive preferred · full sentences.</div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--teal);">WARM-UP</span> Formal or Informal?</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">Formal</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">Informal</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">Formal</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">Informal</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--teal);">EX 01</span> Informal → Formal (accept reasonable alternatives)</div>
+      <div class="full-ans"><div class="fa-n">1</div><div class="fa-v">I would be grateful if you could forward the report at your earliest convenience.</div></div>
+      <div class="full-ans"><div class="fa-n">2</div><div class="fa-v">The deadline will be extended by one week. / A one-week extension of the deadline has been approved.</div></div>
+      <div class="full-ans"><div class="fa-n">3</div><div class="fa-v">An increase in expenditure was recorded due to elevated material costs.</div></div>
+      <div class="full-ans"><div class="fa-n">4</div><div class="fa-v">This falls outside the approved budget allocation and cannot be sanctioned at this time.</div></div>
+      <div class="full-ans"><div class="fa-n">5</div><div class="fa-v">Please notify us of any proposed modifications at your earliest convenience.</div></div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--teal);">EX 02</span> Nominalisation</div>
+      <div class="full-ans"><div class="fa-n">1</div><div class="fa-v">A decision was made to investigate the issue.</div></div>
+      <div class="full-ans"><div class="fa-n">2</div><div class="fa-v">Implementation of the new protocol will take place next quarter.</div></div>
+      <div class="full-ans"><div class="fa-n">3</div><div class="fa-v">A thorough analysis of the results is required before any conclusions can be drawn.</div></div>
+      <div class="full-ans"><div class="fa-n">4</div><div class="fa-v">Six months of collaboration on the project yielded significant results.</div></div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--teal);">EX 03</span> Multiple Choice</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">Unfortunately, I am unavailable at the proposed time...</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">I confirm receipt of the document referenced above.</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">The project experienced a significant deviation from the approved budget allocation.</div></div></div>
+      </div>
+    </div>
+
+    <div class="teacher">EX 04 — Email Rewrite: Teacher assessment. Check: no contractions · formal vocabulary · impersonal constructions · nominalisation present · polite tone · appropriate salutation and close.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- LESSON 6 — DISCOURSE MARKERS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="lesson" id="l5">
+  <div class="lesson-top" onclick="tog(5)">
+    <span class="l-badge" style="background:var(--cyan);color:#060c10;">LESSON 06</span>
+    <h2>Professional Monologue & Discourse Markers</h2>
+    <span class="sub">3 exercises</span>
+    <span class="chev" id="ch5">▼</span>
+  </div>
+  <div class="lesson-body" id="b5">
+    <div class="rule"><strong>Functions:</strong> Furthermore/Moreover = addition · However/That said = contrast · As a result/Consequently = cause-effect · Nevertheless/That said = concession · To summarise/In conclusion = conclusion. Always match the logical relationship between sentences.</div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--cyan);color:#060c10;">WARM-UP</span> Identify Function</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">Addition</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">Concession</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">Cause-Effect</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">Conclusion</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--cyan);color:#060c10;">EX 01</span> Fill in Discourse Markers (accept near-synonyms)</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">I'd like to begin by</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">Furthermore / Moreover</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">However / That said</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">As a result / Consequently</div></div></div>
+        <div class="ans"><div class="a-n">5</div><div><div class="a-val">To summarise / In conclusion</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--cyan);color:#060c10;">EX 02</span> Error Correction</div>
+      <div class="full-ans"><div class="fa-n">1</div><div class="fa-v">The results are impressive. However / That said, the costs have exceeded the budget.</div></div>
+      <div class="full-ans"><div class="fa-n">2</div><div class="fa-v">Moving on to the next section of the analysis... (remove informal filler)</div></div>
+      <div class="full-ans"><div class="fa-n">3</div><div class="fa-v">Production halted for 48 hours. As a result / Consequently, a full review was launched.</div></div>
+    </div>
+
+    <div class="teacher">EX 03 — Monologue Script: Teacher assessment. Check: clear 5-part structure · minimum 6 different discourse markers · hedging present for interpretation · boosting for measured data · ~250–280 words · formal register throughout.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- LESSON 7 — DEBATE & DISCUSSION LANGUAGE -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="lesson" id="l6">
+  <div class="lesson-top" onclick="tog(6)">
+    <span class="l-badge" style="background:var(--violet);">LESSON 07</span>
+    <h2>Debate & Discussion Language</h2>
+    <span class="sub">3 exercises</span>
+    <span class="chev" id="ch6">▼</span>
+  </div>
+  <div class="lesson-body" id="b6">
+    <div class="rule"><strong>Concession structures:</strong> Although/Even though + subject + verb · Despite/In spite of + noun/gerund · Whereas = direct contrast. "I take your point, but..." = concede + counter. "Building on that..." = add to previous speaker's point.</div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--violet);">WARM-UP</span> Function Matching</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">Disagreeing politely</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">Building on</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">Clarifying</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">Conceding</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--violet);">EX 01</span> Complete the Discussion Exchange (accept near-synonyms)</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">I take your point, but / With respect, I'd argue that</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">Although that would save time / Whilst that is understandable</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">To clarify / What I mean by that is</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">Building on that / I'd also add that</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--violet);">EX 02</span> Concession Structures</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">Although</div><div class="a-note">+ clause (subject + verb)</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">Despite</div><div class="a-note">+ noun phrase (no verb)</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">Whereas</div><div class="a-note">direct contrast — two facts</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">Even though / Although</div><div class="a-note">+ clause with subject</div></div></div>
+      </div>
+    </div>
+
+    <div class="teacher">EX 03 — Discussion Response: Teacher assessment. Check: clear concession structure present · polite counter-argument with evidence · minimum 3 discussion phrases · proposed next step · professional tone maintained throughout.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- LESSON 8 — ABSTRACT WRITING + B2 TEST -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="lesson" id="l7">
+  <div class="lesson-top" onclick="tog(7)">
+    <span class="l-badge" style="background:linear-gradient(90deg,var(--amber),var(--green));color:#060c10;">LESSON 08</span>
+    <h2>Abstract Writing + B2 Consolidation Test</h2>
+    <span class="sub">Warm-up + Test Sections A–E</span>
+    <span class="chev" id="ch7">▼</span>
+  </div>
+  <div class="lesson-body" id="b7">
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--amber);color:#060c10;">WARM-UP</span> Full Review Sprint</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">1</div><div><div class="a-val">was tested</div><div class="a-note">past simple passive</div></div></div>
+        <div class="ans"><div class="a-n">2</div><div><div class="a-val">had been extended</div><div class="a-note">reported speech backshift</div></div></div>
+        <div class="ans"><div class="a-n">3</div><div><div class="a-val">conducted</div><div class="a-note">conduct + analysis</div></div></div>
+        <div class="ans"><div class="a-n">4</div><div><div class="a-val">suggest</div><div class="a-note">hedging — interpretation</div></div></div>
+        <div class="ans"><div class="a-n">5</div><div><div class="a-val">That said / However</div><div class="a-note">contrast — unexpected info follows</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--teal);">TEST — SECTION A</span> Passive Voice</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">A1</div><div><div class="a-val">had been evaluated</div><div class="a-note">past perfect passive</div></div></div>
+        <div class="ans"><div class="a-n">A2</div><div><div class="a-val">will be required</div><div class="a-note">future modal passive</div></div></div>
+        <div class="ans"><div class="a-n">A3</div><div><div class="a-val">have been analysed</div><div class="a-note">present perfect passive</div></div></div>
+        <div class="ans"><div class="a-n">A4</div><div><div class="a-val">were set</div><div class="a-note">past simple passive</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--amber);color:#060c10;">TEST — SECTION B</span> Reported Speech</div>
+      <div class="full-ans"><div class="fa-n">B1</div><div class="fa-v">She noted that the system was running above capacity. (is running → was running)</div></div>
+      <div class="full-ans"><div class="fa-n">B2</div><div class="fa-v">He told me that the deadline had been extended. (said me → told me)</div></div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--violet);">TEST — SECTION C</span> Collocations & Hedging</div>
+      <div class="ans-grid">
+        <div class="ans"><div class="a-n">C1</div><div><div class="a-val">conduct a study</div><div class="a-note">standard collocation</div></div></div>
+        <div class="ans"><div class="a-n">C2</div><div><div class="a-val">These results suggest grain size may influence the outcome.</div><div class="a-note">hedged interpretation</div></div></div>
+      </div>
+    </div>
+
+    <div class="ex-sec">
+      <div class="ex-sec-hdr"><span class="ex-label" style="background:var(--cyan);color:#060c10;">TEST — SECTION D</span> Error Correction</div>
+      <div class="full-ans"><div class="fa-n">D1</div><div class="fa-v">The sample was stored at −40°C for three weeks. (is stored → was stored — past action)</div></div>
+      <div class="full-ans"><div class="fa-n">D2</div><div class="fa-v">An extension of the project timeline is required. / It has been determined that additional time is required.</div></div>
+    </div>
+
+    <div class="teacher">TEST — SECTION E — Abstract Writing: Teacher assessment. Scoring: Structure (6 pts) · Passive in method (6 pts) · Hedging in discussion (6 pts) · Quantified result present (6 pts) · Formal register throughout (6 pts). Max 30 pts. Deduct 2 pts per missing requirement.</div>
+  </div>
+</div>
+
+</div>
+<script>
+function tog(i){
+  const b=document.getElementById('b'+i);
+  const c=document.getElementById('ch'+i);
+  b.classList.toggle('open');
+  if(b.classList.contains('open')){b.style.maxHeight='5000px';b.style.padding='16px 18px 22px';if(c)c.style.transform='rotate(180deg)';}
+  else{b.style.maxHeight='0';b.style.padding='0 18px';if(c)c.style.transform='';}
+}
+function openL(i){
+  const b=document.getElementById('b'+i);
+  const c=document.getElementById('ch'+i);
+  b.classList.add('open');
+  b.style.maxHeight='5000px';
+  b.style.padding='16px 18px 22px';
+  if(c)c.style.transform='rotate(180deg)';
+  document.getElementById('l'+i)?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Onur B2 HW6 — Discourse Markers & Monologue</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060c10;--surface:#0d1b22;--surface2:#112028;--border:#1a3040;--teal:#0d9488;--teal-l:#14b8a6;--teal-dim:rgba(13,148,136,0.12);--amber:#f59e0b;--amber-dim:rgba(245,158,11,0.1);--red:#ef4444;--red-dim:rgba(239,68,68,0.1);--green:#22c55e;--green-dim:rgba(34,197,94,0.08);--violet:#8b5cf6;--violet-dim:rgba(139,92,246,0.1);--cyan:#22d3ee;--text:#e2f0f5;--muted:#5a8090;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-weight:300;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(13,148,136,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,0.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+.page{max-width:780px;margin:0 auto;padding:36px 18px 80px;position:relative;z-index:1;}
+.hw-hdr{border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:24px;}
+.hw-tag{display:inline-block;background:var(--teal-dim);border:1px solid rgba(13,148,136,0.25);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal-l);padding:4px 12px;margin-bottom:12px;}
+.hw-hdr h1{font-family:'Fraunces',serif;font-size:clamp(20px,4vw,32px);font-weight:700;font-style:italic;color:var(--text);margin-bottom:6px;}
+.hw-hdr p{font-size:12.5px;color:var(--muted);max-width:500px;line-height:1.6;margin-bottom:12px;}
+.hw-meta{display:flex;gap:7px;flex-wrap:wrap;}
+.hw-meta span{background:rgba(255,255,255,0.04);border:1px solid var(--border);font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);padding:3px 10px;}
+.part{background:var(--surface);border:1px solid var(--border);margin-bottom:10px;}
+.part-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);}
+.p-badge{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;padding:3px 10px;color:white;}
+.part-top h2{font-family:'Space Mono',monospace;font-size:11px;color:var(--text);flex:1;letter-spacing:0.05em;}
+.part-top .pts{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);}
+.part-body{padding:14px 16px 18px;}
+.instr{font-size:12.5px;color:var(--muted);margin-bottom:10px;line-height:1.6;padding:7px 11px;background:var(--surface2);border-left:2px solid var(--border);}
+.fi-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:9px 11px;background:var(--surface2);border:1px solid var(--border);margin-bottom:5px;font-size:13px;line-height:1.9;}
+.fi-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);min-width:20px;}
+.fi-inp{display:inline-block;min-width:130px;padding:2px 7px;border:none;border-bottom:1.5px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--text);outline:none;transition:border-color 0.2s;vertical-align:middle;}
+.fi-inp:focus{border-bottom-color:var(--teal);}
+.fi-inp.ok{border-bottom-color:var(--green);color:var(--green);}
+.fi-inp.no{border-bottom-color:var(--red);color:var(--red);}
+.chk{padding:2px 8px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;cursor:pointer;vertical-align:middle;margin-left:2px;}
+.mc{background:var(--surface2);border:1px solid var(--border);padding:10px 12px;margin-bottom:6px;}
+.mc-q{font-size:12.5px;color:var(--text);margin-bottom:7px;font-weight:500;}
+.mc-opts{display:flex;gap:5px;flex-wrap:wrap;}
+.mc-btn{padding:4px 12px;border:1px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-size:11.5px;color:var(--muted);cursor:pointer;transition:all 0.15s;}
+.mc-btn:hover{border-color:var(--teal);color:var(--teal-l);}
+.mc-btn.cor{background:var(--green-dim);border-color:var(--green);color:var(--green);}
+.mc-btn.wrng{background:var(--red-dim);border-color:var(--red);color:var(--red);}
+.mc-fb{font-size:10.5px;margin-top:5px;padding:3px 8px;display:none;}
+.mc-fb.show{display:block;}
+.mc-fb.ok{background:var(--green-dim);color:var(--green);}
+.mc-fb.no{background:var(--red-dim);color:var(--red);}
+.ec{background:var(--surface2);border:1px solid var(--border);padding:10px 12px;margin-bottom:6px;}
+.ec-n{font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;}
+.ec-wrong{font-family:'Space Mono',monospace;font-size:11px;color:var(--red);margin-bottom:7px;padding:5px 9px;background:var(--red-dim);border-left:2px solid var(--red);}
+.ec-wrong .err{text-decoration:line-through;opacity:0.6;}
+.ec-inp{width:100%;padding:6px 10px;background:var(--surface);border:1px solid var(--border);font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--text);outline:none;}
+.ec-inp:focus{border-color:var(--teal);}
+.ec-inp.ok{border-color:var(--green);background:var(--green-dim);}
+.ec-inp.no{border-color:var(--red);background:var(--red-dim);}
+.wl{display:flex;align-items:flex-start;gap:7px;margin-bottom:6px;}
+.wl-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);width:20px;flex-shrink:0;margin-top:5px;}
+.wl-inp{flex:1;background:transparent;border:none;border-bottom:1px solid var(--border);font-family:'Outfit',sans-serif;font-size:13px;color:var(--text);outline:none;padding:2px 4px;}
+.wl-inp:focus{border-bottom-color:var(--teal);}
+.submit-btn{width:100%;padding:10px;background:linear-gradient(90deg,var(--teal),rgba(13,148,136,0.7));color:white;border:none;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;margin-top:10px;}
+.score-card{background:var(--surface2);border:1px solid var(--teal);padding:16px;text-align:center;display:none;margin-top:10px;}
+.score-card.show{display:block;}
+.sc-val{font-family:'Space Mono',monospace;font-size:38px;color:var(--teal-l);line-height:1;}
+.sc-val span{font-size:14px;}
+.sc-label{font-family:'Fraunces',serif;font-size:16px;font-style:italic;color:var(--text);margin:5px 0 3px;}
+.sc-sub{font-size:11.5px;color:var(--muted);}
+.callout{border-left:2px solid var(--teal);background:var(--teal-dim);padding:9px 12px;font-size:12.5px;color:var(--muted);margin:9px 0;}
+</style></head><body><div class="page">
+<div class="hw-hdr">
+  <div class="hw-tag">// HOMEWORK_06</div>
+  <h1>Discourse Markers & Monologue</h1><p>Signposting language, discourse marker selection, and structured monologue writing.</p>
+  <div class="hw-meta"><span>HOMEWORK 06</span><span>20-25 MIN</span><span>Speaking + Writing</span></div>
+</div>
+<div class="part"><div class="part-top"><span class="p-badge" style="background:var(--teal);">P1</span><h2>Identify Marker Function (5 items)</h2><span class="pts">20 pts</span></div><div class="part-body"><div class="instr">Write: ADDITION / CONTRAST / CAUSE-EFFECT / CONCESSION / CONCLUSION</div><div class="fi-row"><span class="fi-n">01</span><span>"Moreover, the revised protocol reduces calibration time by 40%."</span><input class="fi-inp" id="dm1" placeholder="function" autocomplete="off"><span></span><button class="chk" onclick="cf('dm1','addition')">✓</button></div><div class="fi-row"><span class="fi-n">02</span><span>"Nevertheless, the sample size remains a significant limitation."</span><input class="fi-inp" id="dm2" placeholder="function" autocomplete="off"><span></span><button class="chk" onclick="cf('dm2','concession')">✓</button></div><div class="fi-row"><span class="fi-n">03</span><span>"As a result, the production line was temporarily halted."</span><input class="fi-inp" id="dm3" placeholder="function" autocomplete="off"><span></span><button class="chk" onclick="cf('dm3','cause-effect')">✓</button></div><div class="fi-row"><span class="fi-n">04</span><span>"That said, the overall findings are encouraging."</span><input class="fi-inp" id="dm4" placeholder="function" autocomplete="off"><span></span><button class="chk" onclick="cf('dm4','contrast')">✓</button></div><div class="fi-row"><span class="fi-n">05</span><span>"In conclusion, three key recommendations can be made."</span><input class="fi-inp" id="dm5" placeholder="function" autocomplete="off"><span></span><button class="chk" onclick="cf('dm5','conclusion')">✓</button></div><button class="submit-btn" style="background:var(--teal);" onclick="chkP1()">CHECK</button><div class="score-card" id="sc1"></div></div></div><div class="part"><div class="part-top"><span class="p-badge" style="background:var(--amber);">P2</span><h2>Fill in Correct Discourse Marker</h2><span class="pts">30 pts</span></div><div class="part-body"><div class="instr">Write the most appropriate discourse marker for each gap.</div><div class="fi-row"><span class="fi-n">01</span><span>The new material is lighter and stronger.</span><input class="fi-inp" id="dm6" placeholder="[Addition]" autocomplete="off"><span>it is also significantly cheaper to produce.</span><button class="chk" onclick="cf('dm6','Furthermore / Moreover')">✓</button></div><div class="fi-row"><span class="fi-n">02</span><span>The prototype passed the static load test.</span><input class="fi-inp" id="dm7" placeholder="[Contrast]" autocomplete="off"><span>dynamic fatigue testing revealed unexpected crack propagation.</span><button class="chk" onclick="cf('dm7','However / That said')">✓</button></div><div class="fi-row"><span class="fi-n">03</span><span>The valve was incorrectly installed.</span><input class="fi-inp" id="dm8" placeholder="[Cause-Effect]" autocomplete="off"><span>the system developed a pressure leak.</span><button class="chk" onclick="cf('dm8','As a result / Consequently')">✓</button></div><div class="fi-row"><span class="fi-n">04</span><span>The deadline is very tight.</span><input class="fi-inp" id="dm9" placeholder="[Concession]" autocomplete="off"><span>with additional resource it is achievable.</span><button class="chk" onclick="cf('dm9','That said / Nevertheless')">✓</button></div><div class="fi-row"><span class="fi-n">05</span><span></span><input class="fi-inp" id="dm10" placeholder="[Conclusion]" autocomplete="off"><span>three key actions are recommended.</span><button class="chk" onclick="cf('dm10','To summarise / In conclusion')">✓</button></div><button class="submit-btn" style="background:var(--teal);" onclick="chkP2()">CHECK</button><div class="score-card" id="sc2"></div></div></div><div class="part"><div class="part-top"><span class="p-badge" style="background:var(--violet);">P3</span><h2>Error Correction — Wrong Markers</h2><span class="pts">20 pts</span></div><div class="part-body"><div class="ec"><div class="ec-n">Wrong marker</div><div class="ec-wrong">Sales increased 20% last year. <span class="err"><span class="err">Therefore</span></span>, the management team was restructured. (unexpected contrast)</div><input class="ec-inp" id="ec3a" autocomplete="off" placeholder="Write corrected sentence..."><button class="chk" style="margin-top:6px;" onclick="cec('ec3a','However / That said')">✓</button></div><div class="ec"><div class="ec-n">Wrong marker</div><div class="ec-wrong">The test confirmed the hypothesis. <span class="err"><span class="err">However</span></span>, it exceeded the expected performance threshold. (addition of good news)</div><input class="ec-inp" id="ec3b" autocomplete="off" placeholder="Write corrected sentence..."><button class="chk" style="margin-top:6px;" onclick="cec('ec3b','Moreover / Furthermore')">✓</button></div><div class="ec"><div class="ec-n">Informal opener</div><div class="ec-wrong"><span class="err">OK so today</span> I'm gonna talk about our Q2 results. (formal presentation)</div><input class="ec-inp" id="ec3c" autocomplete="off" placeholder="Write corrected sentence..."><button class="chk" style="margin-top:6px;" onclick="cec('ec3c','I'd like to present')">✓</button></div></div></div><div class="part"><div class="part-top"><span class="p-badge" style="background:var(--teal-l);">P4</span><h2>Write a 2-Minute Monologue Script (~260 words)</h2><span class="pts">30 pts</span></div><div class="part-body"><div class="instr">Follow the 5-part structure. Use at least 6 different discourse markers. Base it on a real or hypothetical professional achievement.</div><div class="wl"><div class="wl-n">1</div><input class="wl-inp" placeholder="[Context 0:00-0:20] What I'd like to present today is ..."></div><div class="wl"><div class="wl-n">2</div><input class="wl-inp" placeholder="[Key finding 0:20-0:50] Our main finding was that ..."></div><div class="wl"><div class="wl-n">3</div><input class="wl-inp" placeholder="[Evidence 0:50-1:20] This is supported by ..."></div><div class="wl"><div class="wl-n">4</div><input class="wl-inp" placeholder="[Implication 1:20-1:45] Consequently / As a result ..."></div><div class="wl"><div class="wl-n">5</div><input class="wl-inp" placeholder="[Conclusion 1:45-2:00] To summarise ..."></div><div class="wl"><div class="wl-n">6</div><input class="wl-inp" placeholder="..."></div><button class="submit-btn" onclick="subHW6()">SUBMIT HOMEWORK</button><div class="score-card" id="finalSc"></div></div></div>
+</div><script>
+function cf(id,a,b2){const el=document.getElementById(id);if(!el)return;const v=el.value.trim().toLowerCase();const ok=v===a||(b2&&v===b2);el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);}
+function cec(id,kw){const el=document.getElementById(id);if(!el)return;const v=el.value.trim().toLowerCase();const ok=v.includes(kw);el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);}
+function smc(pid,btn,val,correct){const par=document.getElementById(pid);par.querySelectorAll('.mc-btn').forEach(b=>b.classList.remove('cor','wrng'));const ok=val===correct;btn.classList.add(ok?'cor':'wrng');if(!ok)par.querySelectorAll('.mc-btn').forEach(b=>{if(b.textContent.trim()===correct)b.classList.add('cor');});const fb=document.getElementById('f-'+pid);fb.textContent=ok?'Correct.':'Correct answer highlighted.';fb.className='mc-fb show '+(ok?'ok':'no');}
+function showSc(id,got,total){const el=document.getElementById(id);if(!el)return;const p=Math.round(got/total*100);el.innerHTML='<div class="sc-val">'+got+'<span>/'+total+'</span></div><div class="sc-label">'+(p>=80?'Excellent':'Review required')+'</div><div class="sc-sub">'+(p>=80?'Strong performance on this lesson.':'Check red answers against your lesson notes.')+'</div>';el.classList.add('show');el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+
+function chkP1(){const a={dm1:'addition',dm2:'concession',dm3:'cause-effect',dm4:'contrast',dm5:'conclusion'};let ok=0;Object.entries(a).forEach(([id,v])=>{cf(id,v);if(document.getElementById(id)?.classList.contains('ok'))ok++;});showSc('sc1',ok,5);}
+function chkP2(){const kws=['furthermore','however','as a result','that said','to summarise'];let ok=0;['dm6','dm7','dm8','dm9','dm10'].forEach((id,i)=>{cec(id,kws[i]);if(document.getElementById(id)?.classList.contains('ok'))ok++;});showSc('sc2',ok,5);}
+function subHW6(){const a={dm1:'addition',dm2:'concession',dm3:'cause-effect',dm4:'contrast',dm5:'conclusion'};let ok=0;Object.entries(a).forEach(([id,v])=>{cf(id,v);if(document.getElementById(id)?.classList.contains('ok'))ok++;});showSc('finalSc',ok,5);}
+</script></body></html>

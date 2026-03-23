@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onur B2 · Lesson 5 — Formal vs Informal Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060c10;--bg2:#0a1318;--surface:#0d1b22;--surface2:#112028;
+  --border:#1a3040;--border2:#1f3a4d;
+  --teal:#0d9488;--teal-l:#14b8a6;--teal-dim:rgba(13,148,136,0.12);
+  --cyan:#22d3ee;--cyan-dim:rgba(34,211,238,0.08);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.1);
+  --red:#ef4444;--red-dim:rgba(239,68,68,0.1);
+  --green:#22c55e;--green-dim:rgba(34,197,94,0.08);
+  --violet:#8b5cf6;--violet-dim:rgba(139,92,246,0.1);
+  --text:#e2f0f5;--muted:#5a8090;--muted2:#3a5060;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-weight:300;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(13,148,136,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,0.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+.page{max-width:820px;margin:0 auto;padding:40px 20px 100px;position:relative;z-index:1;}
+.lesson-header{border-bottom:1px solid var(--border);padding-bottom:28px;margin-bottom:32px;position:relative;overflow:hidden;}
+.l-num{position:absolute;right:0;top:-10px;font-family:'Fraunces',serif;font-size:160px;font-weight:700;color:rgba(13,148,136,0.04);line-height:1;pointer-events:none;}
+.l-tag{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dim);border:1px solid rgba(13,148,136,0.25);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal-l);padding:4px 12px;margin-bottom:14px;}
+.lesson-header h1{font-family:'Fraunces',serif;font-size:clamp(24px,5vw,44px);font-weight:700;font-style:italic;color:var(--text);margin-bottom:8px;line-height:1.05;}
+.lesson-header p{font-size:13.5px;color:var(--muted);max-width:500px;line-height:1.65;margin-bottom:16px;}
+.l-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.l-meta span{background:rgba(255,255,255,0.04);border:1px solid var(--border);font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);padding:3px 10px;letter-spacing:0.05em;}
+.prog-row{display:flex;align-items:center;gap:12px;margin-bottom:28px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);}
+.prog-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.prog-steps{display:flex;gap:3px;flex:1;}
+.prog-step{flex:1;height:3px;background:var(--border);}
+.prog-step.done{background:var(--teal);}
+.prog-step.active{background:var(--amber);}
+.prog-pct{font-family:'Space Mono',monospace;font-size:11px;color:var(--teal-l);}
+.block{background:var(--surface);border:1px solid var(--border);margin-bottom:10px;overflow:hidden;transition:border-color 0.2s;}
+.block:hover{border-color:var(--border2);}
+.block-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
+.b-ico{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.b-meta{flex:1;}
+.b-meta h2{font-size:13px;font-weight:700;color:var(--text);margin-bottom:1px;}
+.b-meta p{font-size:10.5px;color:var(--muted);}
+.b-tag{font-family:'Space Mono',monospace;font-size:8px;padding:2px 8px;border:1px solid var(--border);color:var(--muted);}
+.b-chev{color:var(--muted);font-size:11px;transition:transform 0.25s;flex-shrink:0;}
+.block-body{padding:0 18px;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
+.block-body.open{max-height:3000px;padding:18px;}
+.gram{border-left:2px solid var(--teal);padding:14px 16px;margin-bottom:12px;background:var(--teal-dim);}
+.gram h3{font-size:11px;font-weight:700;color:var(--teal-l);margin-bottom:7px;font-family:'Space Mono',monospace;letter-spacing:0.08em;}
+.gram p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:8px;}
+.gram-amber{border-left:2px solid var(--amber);padding:14px 16px;margin-bottom:12px;background:var(--amber-dim);}
+.gram-amber h3{font-size:11px;font-weight:700;color:var(--amber);margin-bottom:7px;font-family:'Space Mono',monospace;letter-spacing:0.08em;}
+.gram-amber p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:8px;}
+.gram-violet{border-left:2px solid var(--violet);padding:14px 16px;margin-bottom:12px;background:var(--violet-dim);}
+.gram-violet h3{font-size:11px;font-weight:700;color:var(--violet);margin-bottom:7px;font-family:'Space Mono',monospace;letter-spacing:0.08em;}
+.gram-violet p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:8px;}
+.formula{background:var(--surface2);border:1px solid var(--border);padding:11px 14px;font-family:'Space Mono',monospace;font-size:11px;line-height:2.2;margin-bottom:9px;}
+.formula .ok{color:var(--green);}
+.formula .err{color:var(--red);}
+.formula .hi{color:var(--teal-l);}
+.formula .amb{color:var(--amber);}
+.callout{border:1px solid var(--border);border-left:2px solid var(--cyan);background:var(--cyan-dim);padding:10px 14px;font-size:12.5px;color:var(--muted);line-height:1.65;margin:10px 0;}
+.callout strong{color:var(--text);}
+.vc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:7px;margin-bottom:12px;}
+.vc{background:var(--surface2);border:1px solid var(--border);padding:11px 13px;cursor:pointer;transition:border-color 0.2s;}
+.vc:hover{border-color:var(--teal);}
+.vc.flip{border-color:var(--teal);}
+.vc-cat{font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:3px;}
+.vc-term{font-size:13px;font-weight:700;color:var(--teal-l);margin-bottom:2px;}
+.vc-ex{font-size:11px;color:var(--muted);line-height:1.45;display:none;font-style:italic;margin-top:4px;}
+.vc.flip .vc-ex{display:block;}
+.ex-hdr{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:11px;display:flex;align-items:center;gap:10px;}
+.ex-hdr::after{content:'';flex:1;height:1px;background:var(--border);}
+.ex-label{background:var(--teal);color:white;padding:2px 9px;font-size:8px;font-weight:700;}
+.instr{font-size:12.5px;color:var(--muted);margin-bottom:11px;line-height:1.6;padding:8px 12px;background:var(--surface2);border-left:2px solid var(--border);}
+.fi-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 13px;background:var(--surface2);border:1px solid var(--border);margin-bottom:6px;font-size:13px;line-height:1.9;}
+.fi-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);min-width:20px;}
+.fi-inp{display:inline-block;min-width:130px;padding:2px 8px;border:none;border-bottom:1.5px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-weight:500;font-size:12.5px;color:var(--text);outline:none;transition:border-color 0.2s;vertical-align:middle;}
+.fi-inp:focus{border-bottom-color:var(--teal);}
+.fi-inp.ok{border-bottom-color:var(--green);color:var(--green);}
+.fi-inp.no{border-bottom-color:var(--red);color:var(--red);}
+.chk{padding:2px 9px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;cursor:pointer;letter-spacing:0.05em;vertical-align:middle;margin-left:3px;}
+.chk:hover{background:var(--cyan);color:var(--bg);}
+.mc-block{background:var(--surface2);border:1px solid var(--border);padding:12px 14px;margin-bottom:7px;}
+.mc-q{font-size:13px;color:var(--text);margin-bottom:9px;font-weight:500;line-height:1.55;}
+.mc-opts{display:flex;gap:6px;flex-wrap:wrap;}
+.mc-btn{padding:5px 14px;border:1px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-size:12px;color:var(--muted);cursor:pointer;transition:all 0.15s;}
+.mc-btn:hover{border-color:var(--teal);color:var(--teal-l);}
+.mc-btn.cor{background:var(--green-dim);border-color:var(--green);color:var(--green);}
+.mc-btn.wrng{background:var(--red-dim);border-color:var(--red);color:var(--red);}
+.mc-fb{font-size:11px;margin-top:7px;padding:4px 9px;display:none;}
+.mc-fb.show{display:block;}
+.mc-fb.ok{background:var(--green-dim);color:var(--green);}
+.mc-fb.no{background:var(--red-dim);color:var(--red);}
+.ec-block{background:var(--surface2);border:1px solid var(--border);padding:12px 14px;margin-bottom:7px;}
+.ec-n{font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:5px;}
+.ec-wrong{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--red);margin-bottom:8px;padding:6px 10px;background:var(--red-dim);border-left:2px solid var(--red);}
+.ec-wrong .err{text-decoration:line-through;opacity:0.6;}
+.ec-inp{width:100%;padding:7px 11px;background:var(--surface);border:1px solid var(--border);font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--text);outline:none;}
+.ec-inp:focus{border-color:var(--teal);}
+.ec-inp.ok{border-color:var(--green);background:var(--green-dim);}
+.ec-inp.no{border-color:var(--red);background:var(--red-dim);}
+.wl{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;}
+.wl-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);width:20px;flex-shrink:0;margin-top:6px;}
+.wl-inp{flex:1;background:transparent;border:none;border-bottom:1px solid var(--border2);font-family:'Outfit',sans-serif;font-size:13px;color:var(--text);outline:none;padding:3px 5px;}
+.wl-inp:focus{border-bottom-color:var(--teal);}
+.main-btn{width:100%;padding:11px;background:linear-gradient(90deg,var(--teal),rgba(13,148,136,0.7));color:white;border:none;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;margin-top:10px;transition:opacity 0.15s;}
+.main-btn:hover{opacity:0.85;}
+.score-card{background:var(--surface2);border:1px solid var(--teal);padding:18px;text-align:center;display:none;margin-top:10px;}
+.score-card.show{display:block;}
+.sc-val{font-family:'Space Mono',monospace;font-size:42px;color:var(--teal-l);line-height:1;}
+.sc-val span{font-size:16px;}
+.sc-label{font-family:'Fraunces',serif;font-size:18px;font-style:italic;color:var(--text);margin:6px 0 4px;}
+.sc-sub{font-size:12px;color:var(--muted);}
+.lesson-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--border);}
+.nav-btn{padding:9px 20px;border:1px solid var(--border);background:transparent;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);cursor:pointer;letter-spacing:0.05em;transition:all 0.15s;}
+.nav-btn:hover{border-color:var(--teal);color:var(--teal-l);}
+.nav-btn.next{background:var(--teal);color:white;border-color:var(--teal);}
+.nav-info{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);text-align:center;line-height:1.8;}
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px;}
+.pair-wrong{background:var(--red-dim);border:1px solid rgba(239,68,68,0.2);border-left:2px solid var(--red);padding:8px 11px;font-family:'Space Mono',monospace;font-size:11px;color:var(--red);}
+.pair-right{background:var(--green-dim);border:1px solid rgba(34,197,94,0.2);border-left:2px solid var(--green);padding:8px 11px;font-family:'Space Mono',monospace;font-size:11px;color:var(--green);}
+.pair-lbl{font-size:9px;opacity:0.6;margin-bottom:3px;}
+@media(max-width:580px){.pair-grid{grid-template-columns:1fr;}}
+
+.save-bar{position:fixed;bottom:18px;right:18px;display:flex;gap:8px;z-index:999;}
+.save-btn{padding:7px 14px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:opacity 0.15s;}
+.save-btn:hover{opacity:0.8;}
+.save-btn.clear{background:var(--surface2);border:1px solid var(--border);color:var(--muted);}
+#save-toast{position:fixed;bottom:58px;right:18px;background:var(--teal);color:white;font-family:'Space Mono',monospace;font-size:9px;padding:6px 14px;letter-spacing:0.1em;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none;z-index:1000;}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="lesson-header">
+  <div class="l-num">05</div>
+  <div class="l-tag">// B2_PATHWAY · PHASE_2 · LESSON_05</div>
+  <h1>Formal vs Informal Register<br><span style="font-style:normal;font-size:0.65em;color:var(--muted);">Nominalisation, Legal & Financial Vocabulary, Professional Email Writing</span></h1>
+  <p>Master the structural and lexical features that distinguish formal from informal professional English, and apply them in emails, reports and documentation.</p>
+  <div class="l-meta"><span>⏱ 45 MIN</span><span>PHASE 2</span><span>Register</span><span>Vocabulary</span><span>B2 LEVEL</span></div>
+</div>
+<div class="prog-row">
+  <span class="prog-lbl">lesson_progress</span>
+  <div class="prog-steps" id="steps"><div class="prog-step active"></div><div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div></div>
+  <span class="prog-pct" id="pct">0%</span>
+</div>
+<div class="block" id="s0">
+  <div class="block-top" onclick="tog(0)">
+    <div class="b-ico">⚡</div>
+    <div class="b-meta"><h2>Warm-Up — Register Identification</h2><p>Classify each sentence as formal or informal</p></div>
+    <span class="b-tag">5 MIN</span>
+    <span class="b-chev" id="ch0" style="transform:rotate(180deg);">▼</span>
+  </div>
+  <div class="block-body open" id="b0" style="max-height:3000px;padding:18px;"><div class="instr">Write FORMAL or INFORMAL for each sentence.</div><div class="fi-row"><span class="fi-n">01</span><span>"Please find attached the revised specification document for your review."</span><input class="fi-inp" id="w1" placeholder="formal/informal" autocomplete="off"><span></span><button class="chk" onclick="cf('w1','formal')">CHECK</button></div><div class="fi-row"><span class="fi-n">02</span><span>"I've looked into it and we can't do that."</span><input class="fi-inp" id="w2" placeholder="formal/informal" autocomplete="off"><span></span><button class="chk" onclick="cf('w2','informal')">CHECK</button></div><div class="fi-row"><span class="fi-n">03</span><span>"The committee voted to defer the decision pending further consultation."</span><input class="fi-inp" id="w3" placeholder="formal/informal" autocomplete="off"><span></span><button class="chk" onclick="cf('w3','formal')">CHECK</button></div><div class="fi-row"><span class="fi-n">04</span><span>"Can you get back to me asap about the schedule?"</span><input class="fi-inp" id="w4" placeholder="formal/informal" autocomplete="off"><span></span><button class="chk" onclick="cf('w4','informal')">CHECK</button></div><button class="main-btn" onclick="done(0)">PROCEED TO GRAMMAR →</button></div>
+</div><div class="block" id="s1">
+  <div class="block-top" onclick="tog(1)">
+    <div class="b-ico">📐</div>
+    <div class="b-meta"><h2>Grammar — Register Features & Nominalisation</h2><p>Structural differences between formal and informal professional English</p></div>
+    <span class="b-tag">10 MIN</span>
+    <span class="b-chev" id="ch1">▼</span>
+  </div>
+  <div class="block-body" id="b1"><div class="gram"><h3>// KEY FORMAL REGISTER FEATURES</h3><div class="formula"><div><span class="hi">1. Nominalisation</span> — convert verbs/adjectives into nouns</div><div class="err">✗ "We decided to expand." → </div><div class="ok">✓ "A decision was made to pursue expansion."</div><div style="margin-top:6px;"><span class="hi">2. Impersonal constructions</span> — remove "I" and "we"</div><div class="ok">✓ "It was agreed that... / It has been determined that..."</div><div style="margin-top:6px;"><span class="hi">3. Passive voice preference</span></div><div class="ok">✓ "The contract was signed by both parties."</div><div style="margin-top:6px;"><span class="hi">4. Formal connectives</span> — furthermore, however, consequently, notwithstanding</div><div style="margin-top:6px;"><span class="hi">5. Complete sentences, no contractions</span></div><div class="err">✗ "We can't confirm." → </div><div class="ok">✓ "It is not currently possible to confirm."</div></div></div><div class="gram-amber"><h3>// NOMINALISATION — THE FORMAL TRANSFORMATION</h3><p>Converting verb phrases into noun phrases is a hallmark of formal written English.</p><div class="formula"><div>investigate → <span class="ok">investigation into</span></div><div>decide → <span class="ok">a decision regarding</span></div><div>analyse → <span class="ok">an analysis of</span></div><div>implement → <span class="ok">implementation of</span></div><div>collaborate → <span class="ok">collaboration between</span></div><div>apply → <span class="ok">application of</span></div></div></div><div class="gram-violet"><h3>// PROFESSIONAL VOCABULARY: LEGAL & FINANCIAL CLUSTERS</h3><div class="formula"><div><span class="hi">Legal:</span> <span class="ok">pursuant to, in accordance with, hereinafter, notwithstanding, liable, contractual obligation, indemnify, waiver</span></div><div style="margin-top:6px;"><span class="hi">Financial:</span> <span class="ok">budget allocation, revenue projection, expenditure, fiscal year, cost-benefit, amortisation, net margin, liquidity</span></div><div style="margin-top:6px;"><span class="hi">Life admin (professional):</span> <span class="ok">on behalf of, as per, with reference to, in the event of, subject to, as outlined, as detailed above</span></div></div></div><button class="main-btn" onclick="done(1)">VOCABULARY →</button></div>
+</div><div class="block" id="s2">
+  <div class="block-top" onclick="tog(2)">
+    <div class="b-ico">🔬</div>
+    <div class="b-meta"><h2>Vocabulary — Formal Synonyms & Professional Phrases</h2><p>Essential vocabulary for B2 professional communication</p></div>
+    <span class="b-tag">5 MIN</span>
+    <span class="b-chev" id="ch2">▼</span>
+  </div>
+  <div class="block-body" id="b2"><div class="vc-grid"><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">formal synonym</div><div class="vc-term">inform → notify</div><div class="vc-ex">Please notify all relevant stakeholders of the schedule change.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">formal synonym</div><div class="vc-term">ask → request</div><div class="vc-ex">We would like to request an extension of the submission deadline.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">formal synonym</div><div class="vc-term">start → commence</div><div class="vc-ex">Construction is due to commence in Q2 of the upcoming fiscal year.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">formal synonym</div><div class="vc-term">help → facilitate</div><div class="vc-ex">The new platform will facilitate cross-departmental data sharing.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">formal synonym</div><div class="vc-term">send → transmit / forward</div><div class="vc-ex">Please find the signed documentation transmitted herewith.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">formal synonym</div><div class="vc-term">buy → procure</div><div class="vc-ex">The department has authorised the procurement of replacement units.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">legal</div><div class="vc-term">pursuant to</div><div class="vc-ex">Pursuant to clause 4.2, all modifications require written consent.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">legal</div><div class="vc-term">in accordance with</div><div class="vc-ex">The procedure was conducted in accordance with ISO 9001 guidelines.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">financial</div><div class="vc-term">budget allocation</div><div class="vc-ex">The budget allocation for Q3 R&D activity has been approved.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">financial</div><div class="vc-term">cost-benefit analysis</div><div class="vc-ex">A cost-benefit analysis was undertaken before the investment decision.</div></div></div><button class="main-btn" onclick="done(2)">EXERCISES →</button></div>
+</div><div class="block" id="s3">
+  <div class="block-top" onclick="tog(3)">
+    <div class="b-ico">✏️</div>
+    <div class="b-meta"><h2>Exercise 1 — Informal to Formal Transformation</h2><p>Rewrite informal sentences in a formal register</p></div>
+    <span class="b-tag">7 MIN</span>
+    <span class="b-chev" id="ch3">▼</span>
+  </div>
+  <div class="block-body" id="b3"><div class="ex-hdr"><span class="ex-label">EX 01</span> Rewrite each sentence in formal written English.</div><div class="ec-block"><div class="ec-n">Informal email</div><div class="ec-wrong"><span class="err"></span>"<span class="err"></span>C<span class="err"></span>a<span class="err"></span>n<span class="err"></span> <span class="err"></span>y<span class="err"></span>o<span class="err"></span>u<span class="err"></span> <span class="err"></span>s<span class="err"></span>e<span class="err"></span>n<span class="err"></span>d<span class="err"></span> <span class="err"></span>m<span class="err"></span>e<span class="err"></span> <span class="err"></span>t<span class="err"></span>h<span class="err"></span>e<span class="err"></span> <span class="err"></span>r<span class="err"></span>e<span class="err"></span>p<span class="err"></span>o<span class="err"></span>r<span class="err"></span>t<span class="err"></span>?<span class="err"></span> <span class="err"></span>I<span class="err"></span> <span class="err"></span>n<span class="err"></span>e<span class="err"></span>e<span class="err"></span>d<span class="err"></span> <span class="err"></span>i<span class="err"></span>t<span class="err"></span> <span class="err"></span>a<span class="err"></span>s<span class="err"></span>a<span class="err"></span>p<span class="err"></span>.<span class="err"></span>"<span class="err"></span></div><input class="ec-inp" id="ec1" autocomplete="off" placeholder="Write the corrected sentence..."><button class="chk" style="margin-top:7px;" onclick="cec('ec1','please forward the report')">CHECK</button></div><div class="ec-block"><div class="ec-n">Informal report</div><div class="ec-wrong"><span class="err"></span>"<span class="err"></span>W<span class="err"></span>e<span class="err"></span> <span class="err"></span>f<span class="err"></span>o<span class="err"></span>u<span class="err"></span>n<span class="err"></span>d<span class="err"></span> <span class="err"></span>o<span class="err"></span>u<span class="err"></span>t<span class="err"></span> <span class="err"></span>t<span class="err"></span>h<span class="err"></span>a<span class="err"></span>t<span class="err"></span> <span class="err"></span>o<span class="err"></span>u<span class="err"></span>r<span class="err"></span> <span class="err"></span>c<span class="err"></span>o<span class="err"></span>s<span class="err"></span>t<span class="err"></span>s<span class="err"></span> <span class="err"></span>w<span class="err"></span>e<span class="err"></span>n<span class="err"></span>t<span class="err"></span> <span class="err"></span>u<span class="err"></span>p<span class="err"></span> <span class="err"></span>a<span class="err"></span> <span class="err"></span>l<span class="err"></span>o<span class="err"></span>t<span class="err"></span> <span class="err"></span>t<span class="err"></span>h<span class="err"></span>i<span class="err"></span>s<span class="err"></span> <span class="err"></span>y<span class="err"></span>e<span class="err"></span>a<span class="err"></span>r<span class="err"></span>.<span class="err"></span>"<span class="err"></span></div><input class="ec-inp" id="ec2" autocomplete="off" placeholder="Write the corrected sentence..."><button class="chk" style="margin-top:7px;" onclick="cec('ec2','it was found that expenditure increased significantly')">CHECK</button></div><div class="ec-block"><div class="ec-n">Casual update</div><div class="ec-wrong"><span class="err"></span>"<span class="err"></span>W<span class="err"></span>e<span class="err"></span>'<span class="err"></span>r<span class="err"></span>e<span class="err"></span> <span class="err"></span>g<span class="err"></span>o<span class="err"></span>n<span class="err"></span>n<span class="err"></span>a<span class="err"></span> <span class="err"></span>s<span class="err"></span>t<span class="err"></span>a<span class="err"></span>r<span class="err"></span>t<span class="err"></span> <span class="err"></span>t<span class="err"></span>h<span class="err"></span>e<span class="err"></span> <span class="err"></span>n<span class="err"></span>e<span class="err"></span>w<span class="err"></span> <span class="err"></span>p<span class="err"></span>r<span class="err"></span>o<span class="err"></span>j<span class="err"></span>e<span class="err"></span>c<span class="err"></span>t<span class="err"></span> <span class="err"></span>n<span class="err"></span>e<span class="err"></span>x<span class="err"></span>t<span class="err"></span> <span class="err"></span>m<span class="err"></span>o<span class="err"></span>n<span class="err"></span>t<span class="err"></span>h<span class="err"></span>.<span class="err"></span>"<span class="err"></span></div><input class="ec-inp" id="ec3" autocomplete="off" placeholder="Write the corrected sentence..."><button class="chk" style="margin-top:7px;" onclick="cec('ec3','the new project is scheduled to commence')">CHECK</button></div><div class="ec-block"><div class="ec-n">Informal refusal</div><div class="ec-wrong"><span class="err"></span>"<span class="err"></span>W<span class="err"></span>e<span class="err"></span> <span class="err"></span>c<span class="err"></span>a<span class="err"></span>n<span class="err"></span>'<span class="err"></span>t<span class="err"></span> <span class="err"></span>d<span class="err"></span>o<span class="err"></span> <span class="err"></span>t<span class="err"></span>h<span class="err"></span>a<span class="err"></span>t<span class="err"></span> <span class="err"></span>b<span class="err"></span>e<span class="err"></span>c<span class="err"></span>a<span class="err"></span>u<span class="err"></span>s<span class="err"></span>e<span class="err"></span> <span class="err"></span>i<span class="err"></span>t<span class="err"></span>'<span class="err"></span>s<span class="err"></span> <span class="err"></span>t<span class="err"></span>o<span class="err"></span>o<span class="err"></span> <span class="err"></span>e<span class="err"></span>x<span class="err"></span>p<span class="err"></span>e<span class="err"></span>n<span class="err"></span>s<span class="err"></span>i<span class="err"></span>v<span class="err"></span>e<span class="err"></span>.<span class="err"></span>"<span class="err"></span></div><input class="ec-inp" id="ec4" autocomplete="off" placeholder="Write the corrected sentence..."><button class="chk" style="margin-top:7px;" onclick="cec('ec4','this is not feasible due to budgetary constraints')">CHECK</button></div><div class="ec-block"><div class="ec-n">Informal request</div><div class="ec-wrong"><span class="err"></span>"<span class="err"></span>C<span class="err"></span>a<span class="err"></span>n<span class="err"></span> <span class="err"></span>w<span class="err"></span>e<span class="err"></span> <span class="err"></span>c<span class="err"></span>h<span class="err"></span>a<span class="err"></span>n<span class="err"></span>g<span class="err"></span>e<span class="err"></span> <span class="err"></span>t<span class="err"></span>h<span class="err"></span>e<span class="err"></span> <span class="err"></span>d<span class="err"></span>e<span class="err"></span>a<span class="err"></span>d<span class="err"></span>l<span class="err"></span>i<span class="err"></span>n<span class="err"></span>e<span class="err"></span>?<span class="err"></span> <span class="err"></span>W<span class="err"></span>e<span class="err"></span>'<span class="err"></span>r<span class="err"></span>e<span class="err"></span> <span class="err"></span>n<span class="err"></span>o<span class="err"></span>t<span class="err"></span> <span class="err"></span>r<span class="err"></span>e<span class="err"></span>a<span class="err"></span>d<span class="err"></span>y<span class="err"></span>.<span class="err"></span>"<span class="err"></span></div><input class="ec-inp" id="ec5" autocomplete="off" placeholder="Write the corrected sentence..."><button class="chk" style="margin-top:7px;" onclick="cec('ec5','we would like to request an extension')">CHECK</button></div><button class="main-btn" onclick="done(3)">NEXT EXERCISE →</button></div>
+</div><div class="block" id="s4">
+  <div class="block-top" onclick="tog(4)">
+    <div class="b-ico">🔧</div>
+    <div class="b-meta"><h2>Exercise 2 — Nominalisation</h2><p>Convert verbal phrases into nominal (noun phrase) constructions</p></div>
+    <span class="b-tag">6 MIN</span>
+    <span class="b-chev" id="ch4">▼</span>
+  </div>
+  <div class="block-body" id="b4"><div class="ex-hdr"><span class="ex-label">EX 02</span> Rewrite using nominalisation. Full sentence expected.</div><div class="fi-row"><span class="fi-n">01</span><span>"We decided to investigate the issue." →</span><input class="fi-inp" id="f1" placeholder="nominalised version" autocomplete="off"><span></span><button class="chk" onclick="cf('f1','a decision was made to investigate')">CHECK</button></div><div class="fi-row"><span class="fi-n">02</span><span>"The team will implement the new protocol." →</span><input class="fi-inp" id="f2" placeholder="nominalised version" autocomplete="off"><span></span><button class="chk" onclick="cf('f2','implementation of the new protocol')">CHECK</button></div><div class="fi-row"><span class="fi-n">03</span><span>"We need to analyse the results carefully." →</span><input class="fi-inp" id="f3" placeholder="nominalised version" autocomplete="off"><span></span><button class="chk" onclick="cf('f3','a thorough analysis of the results is required')">CHECK</button></div><div class="fi-row"><span class="fi-n">04</span><span>"They collaborated on the project for six months." →</span><input class="fi-inp" id="f4" placeholder="nominalised version" autocomplete="off"><span></span><button class="chk" onclick="cf('f4','collaboration on the project')">CHECK</button></div><button class="main-btn" onclick="done(4)">NEXT EXERCISE →</button></div>
+</div><div class="block" id="s5">
+  <div class="block-top" onclick="tog(5)">
+    <div class="b-ico">⚠️</div>
+    <div class="b-meta"><h2>Exercise 3 — Multiple Choice Register</h2><p>Choose the most appropriate formal option</p></div>
+    <span class="b-tag">6 MIN</span>
+    <span class="b-chev" id="ch5">▼</span>
+  </div>
+  <div class="block-body" id="b5"><div class="mc-block" id="mc1"><div class="mc-q">You need to politely refuse a meeting time:</div><div class="mc-opts"><button class="mc-btn" onclick="smc('mc1',this,'I can't do that time, try another.','Unfortunately, I am unavailable at the proposed time and would like to suggest an alternative.')">I can't do that time, try another.</button><button class="mc-btn" onclick="smc('mc1',this,'Unfortunately, I am unavailable at the proposed time and would like to suggest an alternative.','Unfortunately, I am unavailable at the proposed time and would like to suggest an alternative.')">Unfortunately, I am unavailable at the proposed time and would like to suggest an alternative.</button><button class="mc-btn" onclick="smc('mc1',this,'That doesn't work for me.','Unfortunately, I am unavailable at the proposed time and would like to suggest an alternative.')">That doesn't work for me.</button></div><div class="mc-fb" id="f-mc1"></div></div><div class="mc-block" id="mc2"><div class="mc-q">Confirming receipt of a document in a formal email:</div><div class="mc-opts"><button class="mc-btn" onclick="smc('mc2',this,'Got it, thanks!','I confirm receipt of the document referenced above.')">Got it, thanks!</button><button class="mc-btn" onclick="smc('mc2',this,'I confirm receipt of the document referenced above.','I confirm receipt of the document referenced above.')">I confirm receipt of the document referenced above.</button><button class="mc-btn" onclick="smc('mc2',this,'Yep, received.','I confirm receipt of the document referenced above.')">Yep, received.</button></div><div class="mc-fb" id="f-mc2"></div></div><div class="mc-block" id="mc3"><div class="mc-q">Describing a budget change in a report:</div><div class="mc-opts"><button class="mc-btn" onclick="smc('mc3',this,'Costs went way over budget.','The project experienced a significant deviation from the approved budget allocation.')">Costs went way over budget.</button><button class="mc-btn" onclick="smc('mc3',this,'The project experienced a significant deviation from the approved budget allocation.','The project experienced a significant deviation from the approved budget allocation.')">The project experienced a significant deviation from the approved budget allocation.</button><button class="mc-btn" onclick="smc('mc3',this,'We spent too much.','The project experienced a significant deviation from the approved budget allocation.')">We spent too much.</button></div><div class="mc-fb" id="f-mc3"></div></div><button class="main-btn" onclick="done(5)">FINAL EXERCISE →</button></div>
+</div><div class="block" id="s6">
+  <div class="block-top" onclick="tog(6)">
+    <div class="b-ico">✍️</div>
+    <div class="b-meta"><h2>Exercise 4 — Rewrite a Professional Email</h2><p>Transform an informal email into formal professional English</p></div>
+    <span class="b-tag">9 MIN</span>
+    <span class="b-chev" id="ch6">▼</span>
+  </div>
+  <div class="block-body" id="b6"><div class="gram"><h3>// TASK</h3><p>Below is an informal email draft. Rewrite it as a formal professional email (6–8 sentences). Apply all register features from this lesson: no contractions, formal vocabulary, nominalisation, impersonal constructions where appropriate.</p></div><div class="gram-amber"><h3>// ORIGINAL (informal)</h3><p style="font-style:italic;font-size:12.5px;color:var(--muted);">"Hi, just wanted to let you know that we went over budget because things were more expensive than we thought. We're gonna need more money. Can you get back to me? We need to sort this out soon or we'll miss the deadline."</p></div><div class="wl"><div class="wl-n">1</div><input class="wl-inp" placeholder="Dear [Name / Hiring Manager],"></div><div class="wl"><div class="wl-n">2</div><input class="wl-inp" placeholder="I am writing to inform you that ..."></div><div class="wl"><div class="wl-n">3</div><input class="wl-inp" placeholder="As a result of ..., the project has ..."></div><div class="wl"><div class="wl-n">4</div><input class="wl-inp" placeholder="It is therefore requested that ..."></div><div class="wl"><div class="wl-n">5</div><input class="wl-inp" placeholder="Should this not be possible, ..."></div><div class="wl"><div class="wl-n">6</div><input class="wl-inp" placeholder="I would welcome the opportunity to discuss ..."></div><div class="wl"><div class="wl-n">7</div><input class="wl-inp" placeholder="Kind regards,"></div><button class="main-btn" onclick="finishLesson(5)">✓ COMPLETE LESSON 5</button><div class="score-card" id="finalSc"></div></div>
+</div>
+<div class="lesson-nav">
+  <button class="nav-btn" onclick="alert('Open Lesson 4')">← LESSON 04</button>
+  <div class="nav-info">B2 PATHWAY · PHASE 2<br>LESSON 05 OF 08</div>
+  <button class="nav-btn next" onclick="alert('Open Lesson 6')">LESSON 06 →</button>
+</div>
+</div>
+<script>
+
+const comp=new Array(7).fill(false);
+function upd(){const d=comp.filter(Boolean).length;const s=document.getElementById('steps').children;for(let i=0;i<s.length;i++){s[i].classList.remove('done','active');if(i<d)s[i].classList.add('done');else if(i===d)s[i].classList.add('active');}document.getElementById('pct').textContent=Math.round(d/8*100)+'%';}
+function tog(i){const b=document.getElementById('b'+i);const c=document.getElementById('ch'+i);b.classList.toggle('open');if(b.classList.contains('open')){b.style.maxHeight='3000px';b.style.padding='18px';if(c)c.style.transform='rotate(180deg)';}else{b.style.maxHeight='0';b.style.padding='0 18px';if(c)c.style.transform='';}}
+function done(i){comp[i]=true;upd();const ni='b'+(i+1);const nb=document.getElementById(ni);if(nb&&!nb.classList.contains('open')){nb.classList.add('open');nb.style.maxHeight='3000px';nb.style.padding='18px';const nc=document.getElementById('ch'+(i+1));if(nc)nc.style.transform='rotate(180deg)';document.getElementById('s'+(i+1))?.scrollIntoView({behavior:'smooth',block:'start'});}}
+function cf(id,a,b2){const el=document.getElementById(id);if(!el)return;const v=el.value.trim().toLowerCase();const ok=v===a||(b2&&v===b2);el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);}
+function cec(id,kw){const el=document.getElementById(id);if(!el)return;const v=el.value.trim().toLowerCase();const ok=v.includes(kw);el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);}
+function smc(pid,btn,val,correct){const par=document.getElementById(pid);par.querySelectorAll('.mc-btn').forEach(b=>b.classList.remove('cor','wrng'));const ok=val===correct;btn.classList.add(ok?'cor':'wrng');if(!ok)par.querySelectorAll('.mc-btn').forEach(b=>{if(b.textContent.trim()===correct||b.textContent.trim().startsWith(correct))b.classList.add('cor');});const fb=document.getElementById('f-'+pid);fb.textContent=ok?'✓ Correct.':'✗ Incorrect — correct answer highlighted above.';fb.className='mc-fb show '+(ok?'ok':'no');}
+function showSc(id,got,total){const el=document.getElementById(id);if(!el)return;const p=Math.round(got/total*100);el.innerHTML=`<div class="sc-val">${got}<span>/${total}</span></div><div class="sc-label">${p>=80?'Excellent control':'Review required'}</div><div class="sc-sub">${p>=80?'Strong grasp of this structure demonstrated.':'Revisit the grammar section and retry.'}</div>`;el.classList.add('show');el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function finishLesson(num){comp[6]=true;upd();const sc=document.getElementById('finalSc');sc.innerHTML=`<div class="sc-val">✓</div><div class="sc-label">Lesson ${num} Complete</div><div class="sc-sub">Well done. Proceed to the homework to consolidate this lesson.</div>`;sc.classList.add('show');sc.scrollIntoView({behavior:'smooth'});}
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('b0');if(b){b.style.maxHeight='3000px';b.style.padding='18px';}const c=document.getElementById('ch0');if(c)c.style.transform='rotate(180deg)';});
+
+
+
+const LS_KEY='onur_b2_lesson5';
+function saveProgress(){
+  const s={comp:comp,inputs:{}};
+  document.querySelectorAll('input[id]').forEach(e=>{s.inputs[e.id]=e.value;});
+  document.querySelectorAll('textarea[id]').forEach(e=>{s.inputs[e.id]=e.value;});
+  try{localStorage.setItem(LS_KEY,JSON.stringify(s));showSaveToast();}catch(e){}
+}
+function loadProgress(){
+  try{
+    const r=localStorage.getItem(LS_KEY);
+    if(!r)return;
+    const s=JSON.parse(r);
+    if(s.comp){
+      s.comp.forEach((v,i)=>{comp[i]=v;});
+      upd();
+      comp.forEach((v,i)=>{
+        if(v){
+          const b=document.getElementById('b'+i);
+          const c=document.getElementById('ch'+i);
+          if(b&&!b.classList.contains('open')){
+            b.classList.add('open');
+            b.style.maxHeight='3000px';
+            b.style.padding='18px';
+            if(c)c.style.transform='rotate(180deg)';
+          }
+        }
+      });
+    }
+    if(s.inputs){
+      Object.entries(s.inputs).forEach(([id,val])=>{
+        const el=document.getElementById(id);
+        if(el)el.value=val;
+      });
+    }
+  }catch(e){}
+}
+function clearProgress(){
+  if(confirm('Clear all saved progress for this lesson?')){
+    localStorage.removeItem(LS_KEY);
+    location.reload();
+  }
+}
+function showSaveToast(){
+  const t=document.getElementById('save-toast');
+  if(!t)return;
+  t.style.opacity='1';
+  t.style.transform='translateY(0)';
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(10px)';},2000);
+}
+document.addEventListener('input',()=>saveProgress());
+document.addEventListener('DOMContentLoaded',()=>loadProgress());
+</script>
+<div id="save-toast">&#10003; PROGRESS SAVED</div>
+<div class="save-bar">
+  <button class="save-btn clear" onclick="clearProgress()">RESET</button>
+  <button class="save-btn" onclick="saveProgress()">SAVE PROGRESS</button>
+</div>
+</body>
+</html>

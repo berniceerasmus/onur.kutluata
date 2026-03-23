@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onur B2 · Lesson 1 — Passive Voice</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060c10;--bg2:#0a1318;--surface:#0d1b22;--surface2:#112028;
+  --border:#1a3040;--border2:#1f3a4d;
+  --teal:#0d9488;--teal-l:#14b8a6;--teal-dim:rgba(13,148,136,0.12);
+  --cyan:#22d3ee;--cyan-dim:rgba(34,211,238,0.08);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.1);
+  --red:#ef4444;--red-dim:rgba(239,68,68,0.1);
+  --green:#22c55e;--green-dim:rgba(34,197,94,0.08);
+  --violet:#8b5cf6;--violet-dim:rgba(139,92,246,0.1);
+  --text:#e2f0f5;--muted:#5a8090;--muted2:#3a5060;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-weight:300;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(13,148,136,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,0.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+.page{max-width:820px;margin:0 auto;padding:40px 20px 100px;position:relative;z-index:1;}
+
+/* HEADER */
+.lesson-header{border-bottom:1px solid var(--border);padding-bottom:28px;margin-bottom:32px;position:relative;overflow:hidden;}
+.lesson-header::after{content:'01';position:absolute;right:0;top:-10px;font-family:'Fraunces',serif;font-size:160px;font-weight:700;color:rgba(13,148,136,0.04);line-height:1;pointer-events:none;}
+.l-tag{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dim);border:1px solid rgba(13,148,136,0.25);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal-l);padding:4px 12px;margin-bottom:14px;}
+.lesson-header h1{font-family:'Fraunces',serif;font-size:clamp(26px,5vw,46px);font-weight:700;font-style:italic;color:var(--text);margin-bottom:8px;line-height:1.05;}
+.lesson-header p{font-size:13.5px;color:var(--muted);max-width:500px;line-height:1.65;margin-bottom:16px;}
+.l-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.l-meta span{background:rgba(255,255,255,0.04);border:1px solid var(--border);font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);padding:3px 10px;letter-spacing:0.05em;}
+
+/* PROGRESS */
+.prog-row{display:flex;align-items:center;gap:12px;margin-bottom:28px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);}
+.prog-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.prog-steps{display:flex;gap:3px;flex:1;}
+.prog-step{flex:1;height:3px;background:var(--border);}
+.prog-step.done{background:var(--teal);}
+.prog-step.active{background:var(--amber);}
+.prog-pct{font-family:'Space Mono',monospace;font-size:11px;color:var(--teal-l);}
+
+/* BLOCK */
+.block{background:var(--surface);border:1px solid var(--border);margin-bottom:10px;overflow:hidden;transition:border-color 0.2s;}
+.block:hover{border-color:var(--border2);}
+.block-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
+.b-ico{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.b-meta{flex:1;}
+.b-meta h2{font-size:13px;font-weight:700;color:var(--text);margin-bottom:1px;}
+.b-meta p{font-size:10.5px;color:var(--muted);}
+.b-tag{font-family:'Space Mono',monospace;font-size:8px;padding:2px 8px;border:1px solid var(--border);color:var(--muted);}
+.b-chev{color:var(--muted);font-size:11px;transition:transform 0.25s;flex-shrink:0;}
+.block-body{padding:0 18px;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
+.block-body.open{max-height:3000px;padding:18px;}
+
+/* GRAMMAR */
+.gram{border-left:2px solid var(--teal);padding:14px 16px;margin-bottom:12px;background:var(--teal-dim);}
+.gram h3{font-size:12.5px;font-weight:700;color:var(--teal-l);margin-bottom:7px;font-family:'Space Mono',monospace;letter-spacing:0.05em;}
+.gram p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:8px;}
+.formula{background:var(--surface2);border:1px solid var(--border);padding:11px 14px;font-family:'Space Mono',monospace;font-size:11px;line-height:2.2;margin-bottom:9px;}
+.formula .ok{color:var(--green);}
+.formula .err{color:var(--red);}
+.formula .hi{color:var(--teal-l);}
+.formula .amb{color:var(--amber);}
+
+.amber-box{border-left:2px solid var(--amber);background:var(--amber-dim);padding:9px 13px;font-size:12.5px;color:#b28420;margin-bottom:12px;line-height:1.65;}
+.violet-box{border-left:2px solid var(--violet);background:var(--violet-dim);padding:9px 13px;font-size:12.5px;color:#a78bfa;margin-bottom:12px;line-height:1.65;}
+
+/* VOCAB */
+.vc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:7px;margin-bottom:12px;}
+.vc{background:var(--surface2);border:1px solid var(--border);padding:11px 13px;cursor:pointer;transition:border-color 0.2s;}
+.vc:hover{border-color:var(--teal);}
+.vc-cat{font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:3px;}
+.vc-term{font-size:13px;font-weight:700;color:var(--teal-l);margin-bottom:3px;}
+.vc-ex{font-size:11px;color:var(--muted);line-height:1.45;display:none;font-style:italic;margin-top:4px;}
+.vc.flip .vc-ex{display:block;}
+.vc.flip{border-color:var(--teal);}
+
+/* EX HEADER */
+.ex-hdr{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:11px;display:flex;align-items:center;gap:10px;}
+.ex-hdr::after{content:'';flex:1;height:1px;background:var(--border);}
+.ex-label{background:var(--teal);color:white;padding:2px 9px;font-size:8px;font-weight:700;}
+
+.instr{font-size:12.5px;color:var(--muted);margin-bottom:11px;line-height:1.6;padding:8px 12px;background:var(--surface2);border-left:2px solid var(--border);}
+
+/* FILL IN */
+.fi-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 13px;background:var(--surface2);border:1px solid var(--border);margin-bottom:6px;font-size:13px;line-height:1.9;}
+.fi-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);min-width:20px;}
+.fi-inp{display:inline-block;min-width:130px;padding:2px 8px;border:none;border-bottom:1.5px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-weight:500;font-size:12.5px;color:var(--text);outline:none;transition:border-color 0.2s;vertical-align:middle;}
+.fi-inp:focus{border-bottom-color:var(--teal);}
+.fi-inp.ok{border-bottom-color:var(--green);color:var(--green);}
+.fi-inp.no{border-bottom-color:var(--red);color:var(--red);}
+.chk{padding:2px 9px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;cursor:pointer;letter-spacing:0.05em;vertical-align:middle;margin-left:3px;}
+.chk:hover{background:var(--cyan);color:var(--bg);}
+
+/* MC */
+.mc-block{background:var(--surface2);border:1px solid var(--border);padding:12px 14px;margin-bottom:7px;}
+.mc-q{font-size:13px;color:var(--text);margin-bottom:9px;font-weight:500;line-height:1.55;}
+.mc-opts{display:flex;gap:6px;flex-wrap:wrap;}
+.mc-btn{padding:5px 14px;border:1px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-size:12px;color:var(--muted);cursor:pointer;transition:all 0.15s;}
+.mc-btn:hover{border-color:var(--teal);color:var(--teal-l);}
+.mc-btn.cor{background:var(--green-dim);border-color:var(--green);color:var(--green);}
+.mc-btn.wrng{background:var(--red-dim);border-color:var(--red);color:var(--red);}
+.mc-fb{font-size:11px;margin-top:7px;padding:4px 9px;display:none;}
+.mc-fb.show{display:block;}
+.mc-fb.ok{background:var(--green-dim);color:var(--green);}
+.mc-fb.no{background:var(--red-dim);color:var(--red);}
+
+/* ERROR CORRECTION */
+.ec-block{background:var(--surface2);border:1px solid var(--border);padding:12px 14px;margin-bottom:7px;}
+.ec-n{font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:5px;}
+.ec-wrong{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--red);margin-bottom:8px;padding:6px 10px;background:var(--red-dim);border-left:2px solid var(--red);}
+.ec-wrong .err{text-decoration:line-through;opacity:0.6;}
+.ec-inp{width:100%;padding:7px 11px;background:var(--surface);border:1px solid var(--border);font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--text);outline:none;}
+.ec-inp:focus{border-color:var(--teal);}
+.ec-inp.ok{border-color:var(--green);background:var(--green-dim);}
+.ec-inp.no{border-color:var(--red);background:var(--red-dim);}
+
+/* WRITING */
+.write-box{background:var(--surface2);border:1px solid var(--border);padding:14px 16px;margin-bottom:10px;}
+.write-box h4{font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.write-box p{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.65;}
+.wl{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;}
+.wl-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);width:20px;flex-shrink:0;margin-top:5px;}
+.wl-inp{flex:1;background:transparent;border:none;border-bottom:1px solid var(--border2);font-family:'Outfit',sans-serif;font-size:13px;color:var(--text);outline:none;padding:3px 5px;}
+.wl-inp:focus{border-bottom-color:var(--teal);}
+
+/* BUTTON */
+.main-btn{width:100%;padding:11px;background:linear-gradient(90deg,var(--teal),rgba(13,148,136,0.7));color:white;border:none;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;margin-top:10px;transition:opacity 0.15s;}
+.main-btn:hover{opacity:0.85;}
+
+/* SCORE */
+.score-card{background:var(--surface2);border:1px solid var(--teal);padding:18px;text-align:center;display:none;margin-top:10px;}
+.score-card.show{display:block;}
+.sc-val{font-family:'Space Mono',monospace;font-size:42px;color:var(--teal-l);line-height:1;}
+.sc-val span{font-size:16px;}
+.sc-label{font-family:'Fraunces',serif;font-size:18px;font-style:italic;color:var(--text);margin:6px 0 4px;}
+.sc-sub{font-size:12px;color:var(--muted);}
+
+/* NAV */
+.lesson-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--border);}
+.nav-btn{padding:9px 20px;border:1px solid var(--border);background:transparent;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);cursor:pointer;letter-spacing:0.05em;transition:all 0.15s;}
+.nav-btn:hover{border-color:var(--teal);color:var(--teal-l);}
+.nav-btn.next{background:var(--teal);color:white;border-color:var(--teal);}
+.nav-info{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);text-align:center;line-height:1.8;}
+
+.callout{border:1px solid var(--border);border-left:2px solid var(--cyan);background:var(--cyan-dim);padding:10px 14px;font-size:12.5px;color:var(--muted);line-height:1.65;margin:10px 0;}
+.callout strong{color:var(--text);}
+
+/* SAVE TOAST + BUTTON */
+.save-bar{position:fixed;bottom:18px;right:18px;display:flex;gap:8px;z-index:999;}
+.save-btn{padding:7px 14px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:opacity 0.15s;}
+.save-btn:hover{opacity:0.8;}
+.save-btn.clear{background:var(--surface2);border:1px solid var(--border);color:var(--muted);}
+#save-toast{position:fixed;bottom:58px;right:18px;background:var(--teal);color:white;font-family:'Space Mono',monospace;font-size:9px;padding:6px 14px;letter-spacing:0.1em;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none;z-index:1000;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="lesson-header">
+  <div class="l-tag">// B2_PATHWAY · PHASE_1 · LESSON_01</div>
+  <h1>Passive Voice<br>in Professional Context</h1>
+  <p>Master passive constructions across all tenses — with a focus on lab reports, technical documentation, and formal process description.</p>
+  <div class="l-meta">
+    <span>⏱ 45 MIN</span><span>PHASE 1 — ACCURACY FOUNDATION</span><span>Grammar + Writing</span><span>B2 Level</span>
+  </div>
+</div>
+
+<div class="prog-row">
+  <span class="prog-lbl">lesson_progress</span>
+  <div class="prog-steps" id="steps">
+    <div class="prog-step active"></div><div class="prog-step"></div><div class="prog-step"></div>
+    <div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div>
+    <div class="prog-step"></div><div class="prog-step"></div>
+  </div>
+  <span class="prog-pct" id="pct">0%</span>
+</div>
+
+<!-- WARM-UP -->
+<div class="block" id="s0">
+  <div class="block-top" onclick="tog(0)">
+    <div class="b-ico">⚡</div>
+    <div class="b-meta"><h2>Warm-Up — Active or Passive?</h2><p>Identify the voice in each sentence before we begin</p></div>
+    <span class="b-tag">5 MIN</span><span class="b-chev" id="ch0" style="transform:rotate(180deg);">▼</span>
+  </div>
+  <div class="block-body open" id="b0">
+    <div class="instr">Classify each sentence as ACTIVE or PASSIVE. Then rewrite it in the opposite voice.</div>
+    <div class="fi-row"><span class="fi-n">01</span><span>"The technician calibrated the equipment every morning."</span><span style="color:var(--muted);font-size:12px;margin-left:4px;">→</span><input class="fi-inp" id="w1" placeholder="active / passive" autocomplete="off"><button class="chk" onclick="cf('w1','active')">CHECK</button></div>
+    <div class="fi-row"><span class="fi-n">02</span><span>"The samples were stored at −20°C overnight."</span><span style="color:var(--muted);font-size:12px;margin-left:4px;">→</span><input class="fi-inp" id="w2" placeholder="active / passive" autocomplete="off"><button class="chk" onclick="cf('w2','passive')">CHECK</button></div>
+    <div class="fi-row"><span class="fi-n">03</span><span>"Results were analysed using SPSS software."</span><span style="color:var(--muted);font-size:12px;margin-left:4px;">→</span><input class="fi-inp" id="w3" placeholder="active / passive" autocomplete="off"><button class="chk" onclick="cf('w3','passive')">CHECK</button></div>
+    <div class="fi-row"><span class="fi-n">04</span><span>"Our team submitted the report on Friday."</span><span style="color:var(--muted);font-size:12px;margin-left:4px;">→</span><input class="fi-inp" id="w4" placeholder="active / passive" autocomplete="off"><button class="chk" onclick="cf('w4','active')">CHECK</button></div>
+    <button class="main-btn" onclick="done(0)">PROCEED TO GRAMMAR →</button>
+  </div>
+</div>
+
+<!-- GRAMMAR -->
+<div class="block" id="s1">
+  <div class="block-top" onclick="tog(1)">
+    <div class="b-ico">📐</div>
+    <div class="b-meta"><h2>Grammar — Passive Formation: All Tenses</h2><p>Construction, agent omission, and when to prefer passive in professional writing</p></div>
+    <span class="b-tag">10 MIN</span><span class="b-chev" id="ch1">▼</span>
+  </div>
+  <div class="block-body" id="b1">
+    <div class="gram">
+      <h3>// PASSIVE CONSTRUCTION</h3>
+      <p>The passive is formed with <strong style="color:var(--teal-l);">be (in any tense) + past participle</strong>. The focus shifts from the agent to the action or result.</p>
+      <div class="formula">
+        <div class="hi">Subject + be[tense] + past participle (+ by + agent)</div>
+        <div style="margin-top:6px;">PRESENT SIMPLE: <span class="ok">The data is collected weekly.</span></div>
+        <div>PAST SIMPLE: <span class="ok">The experiment was conducted in 2023.</span></div>
+        <div>PRESENT PERFECT: <span class="ok">The results have been published.</span></div>
+        <div>PAST CONTINUOUS: <span class="ok">The sample was being processed when the power failed.</span></div>
+        <div>FUTURE (will): <span class="ok">The findings will be presented next month.</span></div>
+        <div>MODAL: <span class="ok">The procedure must be followed precisely.</span></div>
+        <div style="margin-top:6px;"><span class="err">✗ The data is collected by us weekly.</span> <span style="color:var(--muted);font-size:10px;">— agent omitted when obvious/irrelevant</span></div>
+      </div>
+    </div>
+    <div class="gram" style="border-left-color:var(--amber);background:var(--amber-dim);">
+      <h3 style="color:var(--amber);">// AGENT OMISSION — WHEN TO DROP "BY"</h3>
+      <p>In academic and technical writing, the agent (doer) is frequently omitted when it is <strong style="color:var(--text);">obvious, unknown, or irrelevant</strong>. This is the norm in lab reports.</p>
+      <div class="formula">
+        <div>OBVIOUS: <span class="ok">Samples were centrifuged at 3,000 rpm.</span> <span style="color:var(--muted);font-size:10px;">(by the researcher — unnecessary)</span></div>
+        <div>RELEVANT: <span class="ok">The algorithm was developed by Chen et al. (2019).</span> <span style="color:var(--muted);font-size:10px;">(attribution matters)</span></div>
+      </div>
+    </div>
+    <div class="gram" style="border-left-color:var(--violet);background:var(--violet-dim);">
+      <h3 style="color:var(--violet);">// PASSIVE IN LAB/TECHNICAL CONTEXT</h3>
+      <p>Lab reports almost exclusively use passive to maintain an objective, impersonal tone. Active voice sounds too personal for formal documentation.</p>
+      <div class="formula">
+        <div class="err">✗ We measured the temperature every hour.</div>
+        <div class="ok">✓ The temperature was measured every hour.</div>
+        <div style="margin-top:4px;" class="err">✗ I will submit the final report on Friday.</div>
+        <div class="ok">✓ The final report will be submitted on Friday.</div>
+      </div>
+    </div>
+    <div class="callout"><strong>Key B2 distinction:</strong> Some verbs are rarely or never passivised: happen, occur, appear, consist of, belong to. If you're unsure, ask: does the sentence make semantic sense with "be + pp"?</div>
+    <button class="main-btn" onclick="done(1)">VOCABULARY →</button>
+  </div>
+</div>
+
+<!-- VOCABULARY -->
+<div class="block" id="s2">
+  <div class="block-top" onclick="tog(2)">
+    <div class="b-ico">🔬</div>
+    <div class="b-meta"><h2>Vocabulary — Lab Process Verbs</h2><p>12 essential verbs for technical and scientific passive writing</p></div>
+    <span class="b-tag">6 MIN</span><span class="b-chev" id="ch2">▼</span>
+  </div>
+  <div class="block-body" id="b2">
+    <div class="instr">Study each term and its use in passive context. Click to reveal the example.</div>
+    <div class="vc-grid">
+      <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">process</div><div class="vc-term">conduct</div><div class="vc-ex">The trial was conducted over six months under controlled conditions.</div></div>
+      <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">process</div><div class="vc-term">carry out</div><div class="vc-ex">The analysis was carried out using gas chromatography.</div></div>
+      <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">process</div><div class="vc-term">perform</div><div class="vc-ex">All measurements were performed under standard atmospheric pressure.</div></div>
+      <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">analysis</div><div class="vc-term">analyse</div><div class="vc-ex">The samples were analysed using a scanning electron microscope.</div></div>
+      <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">analysis</div><div class="vc-term">evaluate</div><div class="vc-ex">The prototype was evaluated against ISO 9001 standards.</div></div>
+      <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">observation</div><div class="vc-term">observe</div><div class="vc-ex">A significant reduction in viscosity was observed at 80°C.</div></div>
+      <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">measurement</div><div class="vc-term">measure</div><div class="vc-ex">Tensile strength was measured using a universal testing machine.</div></div>
+      <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">production</div><div class="vc-term">synthesise</div><div class="vc-ex">The compound was synthesised via a three-step reaction process.</div></div>
+      <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">documentation</div><div class="vc-term">record</div><div class="vc-ex">All anomalies were recorded in the experimental log.</div></div>
+      <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">publication</div><div class="vc-term">report</div><div class="vc-ex">The findings were reported in the Journal of Materials Science.</div></div>
+      <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">preparation</div><div class="vc-term">prepare</div><div class="vc-ex">Solutions were prepared in advance and stored at 4°C.</div></div>
+      <div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">comparison</div><div class="vc-term">compare</div><div class="vc-ex">The new alloy was compared to the baseline material under load.</div></div>
+    </div>
+    <button class="main-btn" onclick="done(2)">EXERCISES →</button>
+  </div>
+</div>
+
+<!-- EX 1: TRANSFORM -->
+<div class="block" id="s3">
+  <div class="block-top" onclick="tog(3)">
+    <div class="b-ico">✏️</div>
+    <div class="b-meta"><h2>Exercise 1 — Active → Passive Transformation</h2><p>Rewrite each sentence in the passive. Omit the agent where appropriate.</p></div>
+    <span class="b-tag">7 MIN</span><span class="b-chev" id="ch3">▼</span>
+  </div>
+  <div class="block-body" id="b3">
+    <div class="ex-hdr"><span class="ex-label">EX 01</span> Active → Passive — write the full passive sentence in the input.</div>
+    <div class="instr">Rewrite in the passive. Omit "by" + agent when the agent is obvious or irrelevant.</div>
+    <div class="ec-block">
+      <div class="ec-n">Sentence 01 — Past Simple</div>
+      <div class="ec-wrong">The researchers collected the samples at dawn.</div>
+      <input class="ec-inp" id="e1" autocomplete="off" placeholder="The samples were collected at dawn.">
+      <button class="chk" style="margin-top:7px;" onclick="cec('e1','were collected')">CHECK</button>
+    </div>
+    <div class="ec-block">
+      <div class="ec-n">Sentence 02 — Present Perfect</div>
+      <div class="ec-wrong">The team has submitted the final version of the report.</div>
+      <input class="ec-inp" id="e2" autocomplete="off" placeholder="The final version of the report has been submitted.">
+      <button class="chk" style="margin-top:7px;" onclick="cec('e2','has been submitted')">CHECK</button>
+    </div>
+    <div class="ec-block">
+      <div class="ec-n">Sentence 03 — Modal</div>
+      <div class="ec-wrong">Engineers must calibrate the device before every use.</div>
+      <input class="ec-inp" id="e3" autocomplete="off" placeholder="The device must be calibrated before every use.">
+      <button class="chk" style="margin-top:7px;" onclick="cec('e3','must be calibrated')">CHECK</button>
+    </div>
+    <div class="ec-block">
+      <div class="ec-n">Sentence 04 — Future (will)</div>
+      <div class="ec-wrong">The committee will announce the results next week.</div>
+      <input class="ec-inp" id="e4" autocomplete="off" placeholder="The results will be announced next week.">
+      <button class="chk" style="margin-top:7px;" onclick="cec('e4','will be announced')">CHECK</button>
+    </div>
+    <div class="ec-block">
+      <div class="ec-n">Sentence 05 — Past Continuous</div>
+      <div class="ec-wrong">A technician was processing the samples when the alarm sounded.</div>
+      <input class="ec-inp" id="e5" autocomplete="off" placeholder="The samples were being processed when the alarm sounded.">
+      <button class="chk" style="margin-top:7px;" onclick="cec('e5','were being processed')">CHECK</button>
+    </div>
+    <button class="main-btn" onclick="done(3)">NEXT EXERCISE →</button>
+  </div>
+</div>
+
+<!-- EX 2: FILL IN -->
+<div class="block" id="s4">
+  <div class="block-top" onclick="tog(4)">
+    <div class="b-ico">🔧</div>
+    <div class="b-meta"><h2>Exercise 2 — Fill in the Passive Form</h2><p>Complete each sentence with the correct passive construction</p></div>
+    <span class="b-tag">7 MIN</span><span class="b-chev" id="ch4">▼</span>
+  </div>
+  <div class="block-body" id="b4">
+    <div class="ex-hdr"><span class="ex-label">EX 02</span> Complete with correct passive form of the verb in brackets.</div>
+    <div class="fi-row"><span class="fi-n">01</span><span>The polymer matrix</span><input class="fi-inp" id="f1" placeholder="[heat]" autocomplete="off"><span>to 200°C before moulding.</span><button class="chk" onclick="cf('f1','was heated')">CHECK</button></div>
+    <div class="fi-row"><span class="fi-n">02</span><span>All findings</span><input class="fi-inp" id="f2" placeholder="[document]" autocomplete="off"><span>in real time during the trial.</span><button class="chk" onclick="cf('f2','were documented')">CHECK</button></div>
+    <div class="fi-row"><span class="fi-n">03</span><span>The prototype</span><input class="fi-inp" id="f3" placeholder="[test]" autocomplete="off"><span>under three different load conditions.</span><button class="chk" onclick="cf('f3','was tested')">CHECK</button></div>
+    <div class="fi-row"><span class="fi-n">04</span><span>Further validation</span><input class="fi-inp" id="f4" placeholder="[require]" autocomplete="off"><span>before the product can be certified.</span><button class="chk" onclick="cf('f4','is required')">CHECK</button></div>
+    <div class="fi-row"><span class="fi-n">05</span><span>The compound</span><input class="fi-inp" id="f5" placeholder="[not/observe]" autocomplete="off"><span>to react at room temperature.</span><button class="chk" onclick="cf('f5','was not observed')">CHECK</button></div>
+    <div class="fi-row"><span class="fi-n">06</span><span>Three control groups</span><input class="fi-inp" id="f6" placeholder="[establish]" autocomplete="off"><span>at the start of the study.</span><button class="chk" onclick="cf('f6','were established')">CHECK</button></div>
+    <div class="fi-row"><span class="fi-n">07</span><span>The data</span><input class="fi-inp" id="f7" placeholder="[analyse — present perfect]" autocomplete="off"><span>and the report is now ready.</span><button class="chk" onclick="cf('f7','has been analysed')">CHECK</button></div>
+    <div class="fi-row"><span class="fi-n">08</span><span>The deadline</span><input class="fi-inp" id="f8" placeholder="[extend — future will]" autocomplete="off"><span>by two weeks.</span><button class="chk" onclick="cf('f8','will be extended')">CHECK</button></div>
+    <button class="main-btn" onclick="chkFill()">CHECK ALL →</button>
+    <div class="score-card" id="fillSc"></div>
+  </div>
+</div>
+
+<!-- EX 3: MC -->
+<div class="block" id="s5">
+  <div class="block-top" onclick="tog(5)">
+    <div class="b-ico">🎯</div>
+    <div class="b-meta"><h2>Exercise 3 — Multiple Choice</h2><p>Choose the most appropriate form — passive vs active, tense selection</p></div>
+    <span class="b-tag">6 MIN</span><span class="b-chev" id="ch5">▼</span>
+  </div>
+  <div class="block-body" id="b5">
+    <div class="ex-hdr"><span class="ex-label">EX 03</span> Select the correct or most appropriate option.</div>
+    <div class="mc-block" id="mc1">
+      <div class="mc-q">1. A formal lab report sentence about temperature control:</div>
+      <div class="mc-opts">
+        <button class="mc-btn" onclick="smc('mc1',this,'A','B')">A) We maintained the temperature at 37°C.</button>
+        <button class="mc-btn" onclick="smc('mc1',this,'B','B')">B) The temperature was maintained at 37°C.</button>
+        <button class="mc-btn" onclick="smc('mc1',this,'C','B')">C) Temperature maintaining was at 37°C.</button>
+      </div><div class="mc-fb" id="f-mc1"></div>
+    </div>
+    <div class="mc-block" id="mc2">
+      <div class="mc-q">2. "The results ______ to the management board next Tuesday."</div>
+      <div class="mc-opts">
+        <button class="mc-btn" onclick="smc('mc2',this,'will be presented','will be presented')">will be presented</button>
+        <button class="mc-btn" onclick="smc('mc2',this,'will present','will be presented')">will present</button>
+        <button class="mc-btn" onclick="smc('mc2',this,'are presenting','will be presented')">are presenting</button>
+      </div><div class="mc-fb" id="f-mc2"></div>
+    </div>
+    <div class="mc-block" id="mc3">
+      <div class="mc-q">3. "Participants ______ not to consume food or drink for 12 hours prior to testing."</div>
+      <div class="mc-opts">
+        <button class="mc-btn" onclick="smc('mc3',this,'instructed','were instructed')">instructed</button>
+        <button class="mc-btn" onclick="smc('mc3',this,'were instructed','were instructed')">were instructed</button>
+        <button class="mc-btn" onclick="smc('mc3',this,'had instructed','were instructed')">had instructed</button>
+      </div><div class="mc-fb" id="f-mc3"></div>
+    </div>
+    <div class="mc-block" id="mc4">
+      <div class="mc-q">4. Which sentence is most appropriate in a technical report?</div>
+      <div class="mc-opts">
+        <button class="mc-btn" onclick="smc('mc4',this,'A','B')">A) We found that stress tolerance decreased by 15%.</button>
+        <button class="mc-btn" onclick="smc('mc4',this,'B','B')">B) A 15% decrease in stress tolerance was observed.</button>
+        <button class="mc-btn" onclick="smc('mc4',this,'C','B')">C) There was a finding of a 15% decrease in stress tolerance.</button>
+      </div><div class="mc-fb" id="f-mc4"></div>
+    </div>
+    <div class="mc-block" id="mc5">
+      <div class="mc-q">5. "The compound ______ under UV light for 48 hours before testing."</div>
+      <div class="mc-opts">
+        <button class="mc-btn" onclick="smc('mc5',this,'was exposed','was exposed')">was exposed</button>
+        <button class="mc-btn" onclick="smc('mc5',this,'exposed','was exposed')">exposed</button>
+        <button class="mc-btn" onclick="smc('mc5',this,'has been exposing','was exposed')">has been exposing</button>
+      </div><div class="mc-fb" id="f-mc5"></div>
+    </div>
+    <button class="main-btn" onclick="done(5)">NEXT EXERCISE →</button>
+  </div>
+</div>
+
+<!-- EX 4: ERROR CORRECTION -->
+<div class="block" id="s6">
+  <div class="block-top" onclick="tog(6)">
+    <div class="b-ico">⚠️</div>
+    <div class="b-meta"><h2>Exercise 4 — Error Correction</h2><p>Identify and correct the passive form error in each sentence</p></div>
+    <span class="b-tag">6 MIN</span><span class="b-chev" id="ch6">▼</span>
+  </div>
+  <div class="block-body" id="b6">
+    <div class="ex-hdr"><span class="ex-label">EX 04</span> Each sentence contains one error. Write the corrected sentence.</div>
+    <div class="ec-block">
+      <div class="ec-n">Error 01 — wrong auxiliary</div>
+      <div class="ec-wrong">The report <span class="err">is submitted</span> to the board last Friday.</div>
+      <input class="ec-inp" id="ec1" autocomplete="off" placeholder="The report was submitted to the board last Friday.">
+      <button class="chk" style="margin-top:7px;" onclick="cec('ec1','was submitted')">CHECK</button>
+    </div>
+    <div class="ec-block">
+      <div class="ec-n">Error 02 — past participle error</div>
+      <div class="ec-wrong">All samples were <span class="err">storing</span> at −80°C for six months.</div>
+      <input class="ec-inp" id="ec2" autocomplete="off" placeholder="All samples were stored at −80°C for six months.">
+      <button class="chk" style="margin-top:7px;" onclick="cec('ec2','stored')">CHECK</button>
+    </div>
+    <div class="ec-block">
+      <div class="ec-n">Error 03 — active where passive required</div>
+      <div class="ec-wrong">The pressure <span class="err">reduced</span> significantly after the valve was opened.</div>
+      <input class="ec-inp" id="ec3" autocomplete="off" placeholder="The pressure was reduced significantly after the valve was opened.">
+      <button class="chk" style="margin-top:7px;" onclick="cec('ec3','was reduced')">CHECK</button>
+    </div>
+    <div class="ec-block">
+      <div class="ec-n">Error 04 — wrong tense in passive</div>
+      <div class="ec-wrong">The prototype <span class="err">has tested</span> under three different load conditions.</div>
+      <input class="ec-inp" id="ec4" autocomplete="off" placeholder="The prototype has been tested under three different load conditions.">
+      <button class="chk" style="margin-top:7px;" onclick="cec('ec4','has been tested')">CHECK</button>
+    </div>
+    <button class="main-btn" onclick="done(6)">FINAL EXERCISE →</button>
+  </div>
+</div>
+
+<!-- EX 5: WRITING -->
+<div class="block" id="s7">
+  <div class="block-top" onclick="tog(7)">
+    <div class="b-ico">✍️</div>
+    <div class="b-meta"><h2>Exercise 5 — Lab Process Description</h2><p>Write a short formal description using passive constructions throughout</p></div>
+    <span class="b-tag">8 MIN</span><span class="b-chev" id="ch7">▼</span>
+  </div>
+  <div class="block-body" id="b7">
+    <div class="ex-hdr"><span class="ex-label">EX 05</span> Production writing — 6 sentences minimum.</div>
+    <div class="write-box">
+      <h4>Task</h4>
+      <p>Describe a lab process or R&D procedure from your work (or a hypothetical one) in 6–8 sentences. Use ONLY passive voice — no "I" or "we". Include at least three different tenses (e.g. past simple, present perfect, future/modal).</p>
+      <div class="callout"><strong>Suggested structure:</strong> 1–2 sentences on preparation / 2–3 on the procedure itself / 1–2 on results or next steps. Use vocabulary from the card set above.</div>
+      <div class="wl"><div class="wl-n">1</div><input class="wl-inp" placeholder="The [material / sample / system] was / is ..."></div>
+      <div class="wl"><div class="wl-n">2</div><input class="wl-inp" placeholder="[Verb — past passive]: ..."></div>
+      <div class="wl"><div class="wl-n">3</div><input class="wl-inp" placeholder="[Verb — past passive]: ..."></div>
+      <div class="wl"><div class="wl-n">4</div><input class="wl-inp" placeholder="[Verb — modal passive, e.g. must be / should be]: ..."></div>
+      <div class="wl"><div class="wl-n">5</div><input class="wl-inp" placeholder="[Result — present perfect passive]: ... has been ..."></div>
+      <div class="wl"><div class="wl-n">6</div><input class="wl-inp" placeholder="[Next step — future passive]: ... will be ..."></div>
+    </div>
+    <div class="amber-box">
+      <strong>Self-check before submitting:</strong> Every sentence should have a form of "be" + past participle. No first-person pronouns. Agent omitted unless attribution is important.
+    </div>
+    <button class="main-btn" onclick="finish()">✓ COMPLETE LESSON 1</button>
+    <div class="score-card" id="finalSc"></div>
+  </div>
+</div>
+
+<div class="lesson-nav">
+  <button class="nav-btn" onclick="alert('This is Lesson 1')">← PREVIOUS</button>
+  <div class="nav-info">B2 PATHWAY · PHASE 1<br>LESSON 01 OF 08</div>
+  <button class="nav-btn next" onclick="alert('Open Lesson 2')">LESSON 02 →</button>
+</div>
+</div>
+
+<script>
+const comp=new Array(8).fill(false);
+function upd(){const d=comp.filter(Boolean).length;const s=document.getElementById('steps').children;for(let i=0;i<s.length;i++){s[i].classList.remove('done','active');if(i<d)s[i].classList.add('done');else if(i===d)s[i].classList.add('active');}document.getElementById('pct').textContent=Math.round(d/8*100)+'%';}
+function tog(i){const b=document.getElementById('b'+i);const c=document.getElementById('ch'+i);b.classList.toggle('open');if(b.classList.contains('open')){b.style.maxHeight='3000px';b.style.padding='18px';if(c)c.style.transform='rotate(180deg)';}else{b.style.maxHeight='0';b.style.padding='0 18px';if(c)c.style.transform='';}}
+function done(i){comp[i]=true;upd();const ni='b'+(i+1);const nb=document.getElementById(ni);if(nb&&!nb.classList.contains('open')){nb.classList.add('open');nb.style.maxHeight='3000px';nb.style.padding='18px';const nc=document.getElementById('ch'+(i+1));if(nc)nc.style.transform='rotate(180deg)';document.getElementById('s'+(i+1))?.scrollIntoView({behavior:'smooth',block:'start'});}}
+function cf(id,a,b2){const el=document.getElementById(id);if(!el)return;const v=el.value.trim().toLowerCase();const ok=v===a||(b2&&v===b2);el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);}
+function cec(id,kw){const el=document.getElementById(id);if(!el)return;const v=el.value.trim().toLowerCase();const ok=v.includes(kw);el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);}
+function smc(pid,btn,val,correct){const par=document.getElementById(pid);par.querySelectorAll('.mc-btn').forEach(b=>b.classList.remove('cor','wrng'));const ok=val===correct;btn.classList.add(ok?'cor':'wrng');if(!ok)par.querySelectorAll('.mc-btn').forEach(b=>{if(b.textContent.trim().startsWith(correct)||b.textContent.trim()===correct)b.classList.add('cor');});const fb=document.getElementById('f-'+pid);fb.textContent=ok?'✓ Correct.':'✗ Incorrect — correct answer highlighted above.';fb.className='mc-fb show '+(ok?'ok':'no');}
+function chkFill(){const a={f1:'was heated',f2:'were documented',f3:'was tested',f4:'is required',f5:'was not observed',f6:'were established',f7:'has been analysed',f8:'will be extended'};let ok=0;Object.entries(a).forEach(([id,v])=>{cf(id,v);if(document.getElementById(id)?.classList.contains('ok'))ok++;});comp[4]=ok>=6;upd();showSc('fillSc',ok,8,'fill');done(4);}
+function showSc(id,got,total,type){const el=document.getElementById(id);if(!el)return;const p=Math.round(got/total*100);el.innerHTML=`<div class="sc-val">${got}<span>/${total}</span></div><div class="sc-label">${p>=80?'Excellent':'Good effort'}</div><div class="sc-sub">${p>=80?'Strong passive voice control demonstrated.':'Review red answers and check tense selection.'}</div>`;el.classList.add('show');}
+function finish(){comp[7]=true;upd();const sc=document.getElementById('finalSc');sc.innerHTML='<div class="sc-val">✓</div><div class="sc-label">Lesson 1 Complete</div><div class="sc-sub">Passive voice across all tenses — covered. See you in Lesson 2: Reported Speech Backshift.</div>';sc.classList.add('show');sc.scrollIntoView({behavior:'smooth'});}
+
+
+// ── LOCAL STORAGE SAVE / LOAD ──────────────────────────────
+const LS_KEY = 'onur_b2_lesson1';
+
+function saveProgress() {
+  const state = { comp: comp, inputs: {} };
+  document.querySelectorAll('input[id]').forEach(el => { state.inputs[el.id] = el.value; });
+  document.querySelectorAll('textarea[id]').forEach(el => { state.inputs[el.id] = el.value; });
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); showSaveToast(); } catch(e) {}
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return;
+    const state = JSON.parse(raw);
+    if (state.comp) {
+      state.comp.forEach((v, i) => { comp[i] = v; });
+      upd();
+      comp.forEach((v, i) => {
+        if (v) {
+          const b = document.getElementById('b' + i);
+          const c = document.getElementById('ch' + i);
+          if (b && !b.classList.contains('open')) {
+            b.classList.add('open');
+            b.style.maxHeight = '3000px';
+            b.style.padding = '18px';
+            if (c) c.style.transform = 'rotate(180deg)';
+          }
+        }
+      });
+    }
+    if (state.inputs) {
+      Object.entries(state.inputs).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+    }
+  } catch(e) {}
+}
+
+function clearProgress() {
+  if (confirm('Clear all saved progress for this lesson?')) {
+    localStorage.removeItem(LS_KEY);
+    location.reload();
+  }
+}
+
+function showSaveToast() {
+  const t = document.getElementById('save-toast');
+  if (!t) return;
+  t.style.opacity = '1'; t.style.transform = 'translateY(0)';
+  setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(10px)'; }, 2000);
+}
+
+document.addEventListener('input', () => saveProgress());
+
+document.addEventListener('DOMContentLoaded', () => {
+  const b = document.getElementById('b0');
+  if (b) { b.style.maxHeight = '3000px'; b.style.padding = '18px'; }
+  const c = document.getElementById('ch0');
+  if (c) c.style.transform = 'rotate(180deg)';
+  loadProgress();
+});
+</script>
+
+<div id="save-toast">✓ PROGRESS SAVED</div>
+<div class="save-bar">
+  <button class="save-btn clear" onclick="clearProgress()">RESET</button>
+  <button class="save-btn" onclick="saveProgress()">SAVE PROGRESS</button>
+</div>
+</body>
+<script>
+  const PAGE_KEY = 'ls_save_' + window.location.pathname;
+  function getAllInputs() {
+    return document.querySelectorAll("input[type='text'], input:not([type]), textarea");
+  }
+  function saveAnswers() {
+    const data = {};
+    getAllInputs().forEach((el, index) => {
+      const key = el.id || 'field_' + index;
+      data[key] = el.value;
+    });
+    localStorage.setItem(PAGE_KEY, JSON.stringify(data));
+  }
+  function loadAnswers() {
+    const saved = localStorage.getItem(PAGE_KEY);
+    if (!saved) return;
+    try {
+      const data = JSON.parse(saved);
+      getAllInputs().forEach((el, index) => {
+        const key = el.id || 'field_' + index;
+        if (data[key] !== undefined) el.value = data[key];
+      });
+    } catch(e) {}
+  }
+  window.addEventListener('load', loadAnswers);
+  document.addEventListener('input', saveAnswers);
+</script>
+</body>
+</html>

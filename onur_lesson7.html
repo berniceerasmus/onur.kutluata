@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onur B2 · Lesson 7 — Debate & Discussion Language</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060c10;--bg2:#0a1318;--surface:#0d1b22;--surface2:#112028;
+  --border:#1a3040;--border2:#1f3a4d;
+  --teal:#0d9488;--teal-l:#14b8a6;--teal-dim:rgba(13,148,136,0.12);
+  --cyan:#22d3ee;--cyan-dim:rgba(34,211,238,0.08);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.1);
+  --red:#ef4444;--red-dim:rgba(239,68,68,0.1);
+  --green:#22c55e;--green-dim:rgba(34,197,94,0.08);
+  --violet:#8b5cf6;--violet-dim:rgba(139,92,246,0.1);
+  --text:#e2f0f5;--muted:#5a8090;--muted2:#3a5060;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-weight:300;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(13,148,136,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,0.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+.page{max-width:820px;margin:0 auto;padding:40px 20px 100px;position:relative;z-index:1;}
+.lesson-header{border-bottom:1px solid var(--border);padding-bottom:28px;margin-bottom:32px;position:relative;overflow:hidden;}
+.l-num{position:absolute;right:0;top:-10px;font-family:'Fraunces',serif;font-size:160px;font-weight:700;color:rgba(13,148,136,0.04);line-height:1;pointer-events:none;}
+.l-tag{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dim);border:1px solid rgba(13,148,136,0.25);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal-l);padding:4px 12px;margin-bottom:14px;}
+.lesson-header h1{font-family:'Fraunces',serif;font-size:clamp(24px,5vw,44px);font-weight:700;font-style:italic;color:var(--text);margin-bottom:8px;line-height:1.05;}
+.lesson-header p{font-size:13.5px;color:var(--muted);max-width:500px;line-height:1.65;margin-bottom:16px;}
+.l-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.l-meta span{background:rgba(255,255,255,0.04);border:1px solid var(--border);font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);padding:3px 10px;letter-spacing:0.05em;}
+.prog-row{display:flex;align-items:center;gap:12px;margin-bottom:28px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);}
+.prog-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.prog-steps{display:flex;gap:3px;flex:1;}
+.prog-step{flex:1;height:3px;background:var(--border);}
+.prog-step.done{background:var(--teal);}
+.prog-step.active{background:var(--amber);}
+.prog-pct{font-family:'Space Mono',monospace;font-size:11px;color:var(--teal-l);}
+.block{background:var(--surface);border:1px solid var(--border);margin-bottom:10px;overflow:hidden;transition:border-color 0.2s;}
+.block:hover{border-color:var(--border2);}
+.block-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
+.b-ico{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.b-meta{flex:1;}
+.b-meta h2{font-size:13px;font-weight:700;color:var(--text);margin-bottom:1px;}
+.b-meta p{font-size:10.5px;color:var(--muted);}
+.b-tag{font-family:'Space Mono',monospace;font-size:8px;padding:2px 8px;border:1px solid var(--border);color:var(--muted);}
+.b-chev{color:var(--muted);font-size:11px;transition:transform 0.25s;flex-shrink:0;}
+.block-body{padding:0 18px;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
+.block-body.open{max-height:3000px;padding:18px;}
+.gram{border-left:2px solid var(--teal);padding:14px 16px;margin-bottom:12px;background:var(--teal-dim);}
+.gram h3{font-size:11px;font-weight:700;color:var(--teal-l);margin-bottom:7px;font-family:'Space Mono',monospace;letter-spacing:0.08em;}
+.gram p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:8px;}
+.gram-amber{border-left:2px solid var(--amber);padding:14px 16px;margin-bottom:12px;background:var(--amber-dim);}
+.gram-amber h3{font-size:11px;font-weight:700;color:var(--amber);margin-bottom:7px;font-family:'Space Mono',monospace;letter-spacing:0.08em;}
+.gram-amber p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:8px;}
+.gram-violet{border-left:2px solid var(--violet);padding:14px 16px;margin-bottom:12px;background:var(--violet-dim);}
+.gram-violet h3{font-size:11px;font-weight:700;color:var(--violet);margin-bottom:7px;font-family:'Space Mono',monospace;letter-spacing:0.08em;}
+.gram-violet p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:8px;}
+.formula{background:var(--surface2);border:1px solid var(--border);padding:11px 14px;font-family:'Space Mono',monospace;font-size:11px;line-height:2.2;margin-bottom:9px;}
+.formula .ok{color:var(--green);}
+.formula .err{color:var(--red);}
+.formula .hi{color:var(--teal-l);}
+.formula .amb{color:var(--amber);}
+.callout{border:1px solid var(--border);border-left:2px solid var(--cyan);background:var(--cyan-dim);padding:10px 14px;font-size:12.5px;color:var(--muted);line-height:1.65;margin:10px 0;}
+.callout strong{color:var(--text);}
+.vc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:7px;margin-bottom:12px;}
+.vc{background:var(--surface2);border:1px solid var(--border);padding:11px 13px;cursor:pointer;transition:border-color 0.2s;}
+.vc:hover{border-color:var(--teal);}
+.vc.flip{border-color:var(--teal);}
+.vc-cat{font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:3px;}
+.vc-term{font-size:13px;font-weight:700;color:var(--teal-l);margin-bottom:2px;}
+.vc-ex{font-size:11px;color:var(--muted);line-height:1.45;display:none;font-style:italic;margin-top:4px;}
+.vc.flip .vc-ex{display:block;}
+.ex-hdr{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:11px;display:flex;align-items:center;gap:10px;}
+.ex-hdr::after{content:'';flex:1;height:1px;background:var(--border);}
+.ex-label{background:var(--teal);color:white;padding:2px 9px;font-size:8px;font-weight:700;}
+.instr{font-size:12.5px;color:var(--muted);margin-bottom:11px;line-height:1.6;padding:8px 12px;background:var(--surface2);border-left:2px solid var(--border);}
+.fi-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 13px;background:var(--surface2);border:1px solid var(--border);margin-bottom:6px;font-size:13px;line-height:1.9;}
+.fi-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);min-width:20px;}
+.fi-inp{display:inline-block;min-width:130px;padding:2px 8px;border:none;border-bottom:1.5px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-weight:500;font-size:12.5px;color:var(--text);outline:none;transition:border-color 0.2s;vertical-align:middle;}
+.fi-inp:focus{border-bottom-color:var(--teal);}
+.fi-inp.ok{border-bottom-color:var(--green);color:var(--green);}
+.fi-inp.no{border-bottom-color:var(--red);color:var(--red);}
+.chk{padding:2px 9px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;cursor:pointer;letter-spacing:0.05em;vertical-align:middle;margin-left:3px;}
+.chk:hover{background:var(--cyan);color:var(--bg);}
+.mc-block{background:var(--surface2);border:1px solid var(--border);padding:12px 14px;margin-bottom:7px;}
+.mc-q{font-size:13px;color:var(--text);margin-bottom:9px;font-weight:500;line-height:1.55;}
+.mc-opts{display:flex;gap:6px;flex-wrap:wrap;}
+.mc-btn{padding:5px 14px;border:1px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-size:12px;color:var(--muted);cursor:pointer;transition:all 0.15s;}
+.mc-btn:hover{border-color:var(--teal);color:var(--teal-l);}
+.mc-btn.cor{background:var(--green-dim);border-color:var(--green);color:var(--green);}
+.mc-btn.wrng{background:var(--red-dim);border-color:var(--red);color:var(--red);}
+.mc-fb{font-size:11px;margin-top:7px;padding:4px 9px;display:none;}
+.mc-fb.show{display:block;}
+.mc-fb.ok{background:var(--green-dim);color:var(--green);}
+.mc-fb.no{background:var(--red-dim);color:var(--red);}
+.ec-block{background:var(--surface2);border:1px solid var(--border);padding:12px 14px;margin-bottom:7px;}
+.ec-n{font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:5px;}
+.ec-wrong{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--red);margin-bottom:8px;padding:6px 10px;background:var(--red-dim);border-left:2px solid var(--red);}
+.ec-wrong .err{text-decoration:line-through;opacity:0.6;}
+.ec-inp{width:100%;padding:7px 11px;background:var(--surface);border:1px solid var(--border);font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--text);outline:none;}
+.ec-inp:focus{border-color:var(--teal);}
+.ec-inp.ok{border-color:var(--green);background:var(--green-dim);}
+.ec-inp.no{border-color:var(--red);background:var(--red-dim);}
+.wl{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;}
+.wl-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);width:20px;flex-shrink:0;margin-top:6px;}
+.wl-inp{flex:1;background:transparent;border:none;border-bottom:1px solid var(--border2);font-family:'Outfit',sans-serif;font-size:13px;color:var(--text);outline:none;padding:3px 5px;}
+.wl-inp:focus{border-bottom-color:var(--teal);}
+.main-btn{width:100%;padding:11px;background:linear-gradient(90deg,var(--teal),rgba(13,148,136,0.7));color:white;border:none;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;margin-top:10px;transition:opacity 0.15s;}
+.main-btn:hover{opacity:0.85;}
+.score-card{background:var(--surface2);border:1px solid var(--teal);padding:18px;text-align:center;display:none;margin-top:10px;}
+.score-card.show{display:block;}
+.sc-val{font-family:'Space Mono',monospace;font-size:42px;color:var(--teal-l);line-height:1;}
+.sc-val span{font-size:16px;}
+.sc-label{font-family:'Fraunces',serif;font-size:18px;font-style:italic;color:var(--text);margin:6px 0 4px;}
+.sc-sub{font-size:12px;color:var(--muted);}
+.lesson-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--border);}
+.nav-btn{padding:9px 20px;border:1px solid var(--border);background:transparent;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);cursor:pointer;letter-spacing:0.05em;transition:all 0.15s;}
+.nav-btn:hover{border-color:var(--teal);color:var(--teal-l);}
+.nav-btn.next{background:var(--teal);color:white;border-color:var(--teal);}
+.nav-info{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);text-align:center;line-height:1.8;}
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px;}
+.pair-wrong{background:var(--red-dim);border:1px solid rgba(239,68,68,0.2);border-left:2px solid var(--red);padding:8px 11px;font-family:'Space Mono',monospace;font-size:11px;color:var(--red);}
+.pair-right{background:var(--green-dim);border:1px solid rgba(34,197,94,0.2);border-left:2px solid var(--green);padding:8px 11px;font-family:'Space Mono',monospace;font-size:11px;color:var(--green);}
+.pair-lbl{font-size:9px;opacity:0.6;margin-bottom:3px;}
+@media(max-width:580px){.pair-grid{grid-template-columns:1fr;}}
+
+.save-bar{position:fixed;bottom:18px;right:18px;display:flex;gap:8px;z-index:999;}
+.save-btn{padding:7px 14px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:opacity 0.15s;}
+.save-btn:hover{opacity:0.8;}
+.save-btn.clear{background:var(--surface2);border:1px solid var(--border);color:var(--muted);}
+#save-toast{position:fixed;bottom:58px;right:18px;background:var(--teal);color:white;font-family:'Space Mono',monospace;font-size:9px;padding:6px 14px;letter-spacing:0.1em;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none;z-index:1000;}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="lesson-header">
+  <div class="l-num">07</div>
+  <div class="l-tag">// B2_PATHWAY · PHASE_3 · LESSON_07</div>
+  <h1>Debate & Discussion Language<br><span style="font-style:normal;font-size:0.65em;color:var(--muted);">Concession Structures, Meeting Phrases & Professional Stance</span></h1>
+  <p>Develop the language to engage in professional debates and discussions — acknowledging, countering, and persuading with precision and diplomacy.</p>
+  <div class="l-meta"><span>⏱ 45 MIN</span><span>PHASE 3</span><span>Speaking</span><span>Discussion</span><span>B2 LEVEL</span></div>
+</div>
+<div class="prog-row">
+  <span class="prog-lbl">lesson_progress</span>
+  <div class="prog-steps" id="steps"><div class="prog-step active"></div><div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div></div>
+  <span class="prog-pct" id="pct">0%</span>
+</div>
+<div class="block" id="s0">
+  <div class="block-top" onclick="tog(0)">
+    <div class="b-ico">⚡</div>
+    <div class="b-meta"><h2>Warm-Up — Function Matching</h2><p>Match each phrase to its discussion function</p></div>
+    <span class="b-tag">5 MIN</span>
+    <span class="b-chev" id="ch0" style="transform:rotate(180deg);">▼</span>
+  </div>
+  <div class="block-body open" id="b0" style="max-height:3000px;padding:18px;"><div class="instr">Match to: AGREEING / DISAGREEING POLITELY / CONCEDING / CLARIFYING / BUILDING ON</div><div class="fi-row"><span class="fi-n">01</span><span>"That's a fair point. However, I'd argue that..."</span><input class="fi-inp" id="w1" placeholder="function" autocomplete="off"><span></span><button class="chk" onclick="cf('w1','disagreeing politely')">CHECK</button></div><div class="fi-row"><span class="fi-n">02</span><span>"Exactly — and I'd also add that..."</span><input class="fi-inp" id="w2" placeholder="function" autocomplete="off"><span></span><button class="chk" onclick="cf('w2','building on')">CHECK</button></div><div class="fi-row"><span class="fi-n">03</span><span>"Could you clarify what you mean by acceptable tolerance?"</span><input class="fi-inp" id="w3" placeholder="function" autocomplete="off"><span></span><button class="chk" onclick="cf('w3','clarifying')">CHECK</button></div><div class="fi-row"><span class="fi-n">04</span><span>"I take your point, but in practice this may not be feasible."</span><input class="fi-inp" id="w4" placeholder="function" autocomplete="off"><span></span><button class="chk" onclick="cf('w4','conceding')">CHECK</button></div><button class="main-btn" onclick="done(0)">PROCEED TO GRAMMAR →</button></div>
+</div><div class="block" id="s1">
+  <div class="block-top" onclick="tog(1)">
+    <div class="b-ico">📐</div>
+    <div class="b-meta"><h2>Grammar — Discussion Language & Concession Structures</h2><p>Concession clauses, modal verbs for opinion, and meeting language</p></div>
+    <span class="b-tag">10 MIN</span>
+    <span class="b-chev" id="ch1">▼</span>
+  </div>
+  <div class="block-body" id="b1"><div class="gram"><h3>// CONCESSION STRUCTURES</h3><p>Concession structures allow you to acknowledge a point before countering it.</p><div class="formula"><div><span class="hi">Although / While / Even though</span> + clause + main clause</div><div class="ok">Although the initial data looks promising, further validation is required.</div><div style="margin-top:5px;"><span class="hi">Despite / In spite of</span> + noun phrase / gerund</div><div class="ok">Despite the cost implications, the long-term benefits justify the investment.</div><div style="margin-top:5px;"><span class="hi">Whereas</span> — direct contrast between two things</div><div class="ok">Whereas the first model requires extensive calibration, the revised version is self-regulating.</div></div></div><div class="gram-amber"><h3>// MEETING DISCUSSION PHRASES</h3><div class="formula"><div><span class="hi">Agreeing:</span> <span class="ok">I'd concur with that. / That aligns with our findings.</span></div><div><span class="hi">Polite disagreement:</span> <span class="ok">With respect, I'd argue that... / That may be the case, however...</span></div><div><span class="hi">Clarifying:</span> <span class="ok">Could you elaborate on...? / To clarify...</span></div><div><span class="hi">Building on:</span> <span class="ok">Building on that point... / I'd also add that...</span></div><div><span class="hi">Redirecting:</span> <span class="ok">If I could bring us back to... / Returning to the main point...</span></div></div></div><button class="main-btn" onclick="done(1)">VOCABULARY →</button></div>
+</div><div class="block" id="s2">
+  <div class="block-top" onclick="tog(2)">
+    <div class="b-ico">🔬</div>
+    <div class="b-meta"><h2>Vocabulary — Professional Discussion Phrases</h2><p>Click to see each phrase in a meeting context</p></div>
+    <span class="b-tag">5 MIN</span>
+    <span class="b-chev" id="ch2">▼</span>
+  </div>
+  <div class="block-body" id="b2"><div class="vc-grid"><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">agree</div><div class="vc-term">I'd concur with that</div><div class="vc-ex">I'd concur with that assessment — the data strongly support the revised timeline.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">disagree</div><div class="vc-term">With respect</div><div class="vc-ex">With respect, I'd argue that the proposed solution overlooks the supply chain risk.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">concede</div><div class="vc-term">I take your point, but</div><div class="vc-ex">I take your point about cost, but the safety implications cannot be disregarded.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">concede</div><div class="vc-term">That said</div><div class="vc-ex">The timeline is tight. That said, with additional resource it remains achievable.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">clarify</div><div class="vc-term">Could you elaborate on</div><div class="vc-ex">Could you elaborate on what you mean by acceptable variance in this context?</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">build on</div><div class="vc-term">Building on that</div><div class="vc-ex">Building on that point, I'd suggest we also consider the regulatory framework.</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">redirect</div><div class="vc-term">If I could bring us back to</div><div class="vc-ex">If I could bring us back to the core question — what is the minimum viable specification?</div></div><div class="vc" onclick="this.classList.toggle('flip')"><div class="vc-cat">stance</div><div class="vc-term">My position is that</div><div class="vc-ex">My position is that we should not proceed without an independent audit.</div></div></div><button class="main-btn" onclick="done(2)">EXERCISES →</button></div>
+</div><div class="block" id="s3">
+  <div class="block-top" onclick="tog(3)">
+    <div class="b-ico">✏️</div>
+    <div class="b-meta"><h2>Exercise 1 — Complete the Discussion Exchange</h2><p>Fill in the appropriate discussion phrase</p></div>
+    <span class="b-tag">7 MIN</span>
+    <span class="b-chev" id="ch3">▼</span>
+  </div>
+  <div class="block-body" id="b3"><div class="ex-hdr"><span class="ex-label">EX 01</span> Write an appropriate phrase for each gap in the exchange.</div><div class="fi-row"><span class="fi-n">01</span><span>A: "The project is on track." B: "</span><input class="fi-inp" id="f1" placeholder="phrase" autocomplete="off"><span>" the latest procurement data suggests we are behind schedule."</span><button class="chk" onclick="cf('f1','I take your point, but')">CHECK</button></div><div class="fi-row"><span class="fi-n">02</span><span>A: "We should reduce the testing phase." B: "</span><input class="fi-inp" id="f2" placeholder="phrase" autocomplete="off"><span>" it may compromise the quality certification process."</span><button class="chk" onclick="cf('f2','Although that would save time')">CHECK</button></div><div class="fi-row"><span class="fi-n">03</span><span>A: "Could you clarify acceptable margin?" B: "</span><input class="fi-inp" id="f3" placeholder="phrase" autocomplete="off"><span>" I'm referring to a deviation within plus or minus 2% of the target."</span><button class="chk" onclick="cf('f3','To clarify')">CHECK</button></div><div class="fi-row"><span class="fi-n">04</span><span>B agrees and adds a point: "</span><input class="fi-inp" id="f4" placeholder="phrase" autocomplete="off"><span>" I would also suggest reviewing the logistics budget allocation."</span><button class="chk" onclick="cf('f4','Building on that')">CHECK</button></div><button class="main-btn" onclick="done(3)">NEXT EXERCISE →</button></div>
+</div><div class="block" id="s4">
+  <div class="block-top" onclick="tog(4)">
+    <div class="b-ico">🔧</div>
+    <div class="b-meta"><h2>Exercise 2 — Concession Structures</h2><p>Complete with the correct concession structure</p></div>
+    <span class="b-tag">6 MIN</span>
+    <span class="b-chev" id="ch4">▼</span>
+  </div>
+  <div class="block-body" id="b4"><div class="fi-row"><span class="fi-n">01</span><span></span><input class="fi-inp" id="g1" placeholder="Although / Despite / Whereas" autocomplete="off"><span>the results are encouraging, the sample size remains too small for definitive conclusions.</span><button class="chk" onclick="cf('g1','Although')">CHECK</button></div><div class="fi-row"><span class="fi-n">02</span><span></span><input class="fi-inp" id="g2" placeholder="Although / Despite / Whereas" autocomplete="off"><span>the cost implications, the board approved the full investment.</span><button class="chk" onclick="cf('g2','Despite')">CHECK</button></div><div class="fi-row"><span class="fi-n">03</span><span></span><input class="fi-inp" id="g3" placeholder="Although / Despite / Whereas" autocomplete="off"><span>the first prototype failed under dynamic load, the revised version performed within specification.</span><button class="chk" onclick="cf('g3','Whereas')">CHECK</button></div><div class="fi-row"><span class="fi-n">04</span><span></span><input class="fi-inp" id="g4" placeholder="Although / Despite / Whereas" autocomplete="off"><span>I understand the urgency, sign-off cannot be given without proper documentation.</span><button class="chk" onclick="cf('g4','Even though')">CHECK</button></div><button class="main-btn" onclick="done(4)">FINAL EXERCISE →</button></div>
+</div><div class="block" id="s5">
+  <div class="block-top" onclick="tog(5)">
+    <div class="b-ico">✍️</div>
+    <div class="b-meta"><h2>Exercise 3 — Write a Discussion Response</h2><p>Respond to a professional argument with concession and counter-argument</p></div>
+    <span class="b-tag">10 MIN</span>
+    <span class="b-chev" id="ch5">▼</span>
+  </div>
+  <div class="block-body" id="b5"><div class="gram"><h3>// TASK</h3><p>You are in a project review meeting. Write 6–8 sentences in which you: acknowledge the argument, use a concession structure, politely counter with your position, support it with evidence, and propose a next step.</p></div><div class="gram-amber"><h3>// THEIR ARGUMENT</h3><p style="font-style:italic;font-size:12.5px;color:var(--muted);">"We should proceed with full deployment immediately. The testing phase has taken long enough and we're losing competitive advantage every week we delay."</p></div><div class="wl"><div class="wl-n">1</div><input class="wl-inp" placeholder="I take your point about competitive timing, and I'd concur that ..."></div><div class="wl"><div class="wl-n">2</div><input class="wl-inp" placeholder="That said / However ..."></div><div class="wl"><div class="wl-n">3</div><input class="wl-inp" placeholder="Although ... , ..."></div><div class="wl"><div class="wl-n">4</div><input class="wl-inp" placeholder="My position is that ..."></div><div class="wl"><div class="wl-n">5</div><input class="wl-inp" placeholder="The data indicate that ..."></div><div class="wl"><div class="wl-n">6</div><input class="wl-inp" placeholder="I would therefore propose that ..."></div><div class="wl"><div class="wl-n">7</div><input class="wl-inp" placeholder="..."></div><button class="main-btn" onclick="finishLesson(7)">✓ COMPLETE LESSON 7</button><div class="score-card" id="finalSc"></div></div>
+</div>
+<div class="lesson-nav">
+  <button class="nav-btn" onclick="alert('Open Lesson 6')">← LESSON 06</button>
+  <div class="nav-info">B2 PATHWAY · PHASE 3<br>LESSON 07 OF 08</div>
+  <button class="nav-btn next" onclick="alert('Open Lesson 8')">LESSON 08 →</button>
+</div>
+</div>
+<script>
+
+const comp=new Array(6).fill(false);
+function upd(){const d=comp.filter(Boolean).length;const s=document.getElementById('steps').children;for(let i=0;i<s.length;i++){s[i].classList.remove('done','active');if(i<d)s[i].classList.add('done');else if(i===d)s[i].classList.add('active');}document.getElementById('pct').textContent=Math.round(d/8*100)+'%';}
+function tog(i){const b=document.getElementById('b'+i);const c=document.getElementById('ch'+i);b.classList.toggle('open');if(b.classList.contains('open')){b.style.maxHeight='3000px';b.style.padding='18px';if(c)c.style.transform='rotate(180deg)';}else{b.style.maxHeight='0';b.style.padding='0 18px';if(c)c.style.transform='';}}
+function done(i){comp[i]=true;upd();const ni='b'+(i+1);const nb=document.getElementById(ni);if(nb&&!nb.classList.contains('open')){nb.classList.add('open');nb.style.maxHeight='3000px';nb.style.padding='18px';const nc=document.getElementById('ch'+(i+1));if(nc)nc.style.transform='rotate(180deg)';document.getElementById('s'+(i+1))?.scrollIntoView({behavior:'smooth',block:'start'});}}
+function cf(id,a,b2){const el=document.getElementById(id);if(!el)return;const v=el.value.trim().toLowerCase();const ok=v===a||(b2&&v===b2);el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);}
+function cec(id,kw){const el=document.getElementById(id);if(!el)return;const v=el.value.trim().toLowerCase();const ok=v.includes(kw);el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);}
+function smc(pid,btn,val,correct){const par=document.getElementById(pid);par.querySelectorAll('.mc-btn').forEach(b=>b.classList.remove('cor','wrng'));const ok=val===correct;btn.classList.add(ok?'cor':'wrng');if(!ok)par.querySelectorAll('.mc-btn').forEach(b=>{if(b.textContent.trim()===correct||b.textContent.trim().startsWith(correct))b.classList.add('cor');});const fb=document.getElementById('f-'+pid);fb.textContent=ok?'✓ Correct.':'✗ Incorrect — correct answer highlighted above.';fb.className='mc-fb show '+(ok?'ok':'no');}
+function showSc(id,got,total){const el=document.getElementById(id);if(!el)return;const p=Math.round(got/total*100);el.innerHTML=`<div class="sc-val">${got}<span>/${total}</span></div><div class="sc-label">${p>=80?'Excellent control':'Review required'}</div><div class="sc-sub">${p>=80?'Strong grasp of this structure demonstrated.':'Revisit the grammar section and retry.'}</div>`;el.classList.add('show');el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function finishLesson(num){comp[5]=true;upd();const sc=document.getElementById('finalSc');sc.innerHTML=`<div class="sc-val">✓</div><div class="sc-label">Lesson ${num} Complete</div><div class="sc-sub">Well done. Proceed to the homework to consolidate this lesson.</div>`;sc.classList.add('show');sc.scrollIntoView({behavior:'smooth'});}
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('b0');if(b){b.style.maxHeight='3000px';b.style.padding='18px';}const c=document.getElementById('ch0');if(c)c.style.transform='rotate(180deg)';});
+
+
+
+const LS_KEY='onur_b2_lesson7';
+function saveProgress(){
+  const s={comp:comp,inputs:{}};
+  document.querySelectorAll('input[id]').forEach(e=>{s.inputs[e.id]=e.value;});
+  document.querySelectorAll('textarea[id]').forEach(e=>{s.inputs[e.id]=e.value;});
+  try{localStorage.setItem(LS_KEY,JSON.stringify(s));showSaveToast();}catch(e){}
+}
+function loadProgress(){
+  try{
+    const r=localStorage.getItem(LS_KEY);
+    if(!r)return;
+    const s=JSON.parse(r);
+    if(s.comp){
+      s.comp.forEach((v,i)=>{comp[i]=v;});
+      upd();
+      comp.forEach((v,i)=>{
+        if(v){
+          const b=document.getElementById('b'+i);
+          const c=document.getElementById('ch'+i);
+          if(b&&!b.classList.contains('open')){
+            b.classList.add('open');
+            b.style.maxHeight='3000px';
+            b.style.padding='18px';
+            if(c)c.style.transform='rotate(180deg)';
+          }
+        }
+      });
+    }
+    if(s.inputs){
+      Object.entries(s.inputs).forEach(([id,val])=>{
+        const el=document.getElementById(id);
+        if(el)el.value=val;
+      });
+    }
+  }catch(e){}
+}
+function clearProgress(){
+  if(confirm('Clear all saved progress for this lesson?')){
+    localStorage.removeItem(LS_KEY);
+    location.reload();
+  }
+}
+function showSaveToast(){
+  const t=document.getElementById('save-toast');
+  if(!t)return;
+  t.style.opacity='1';
+  t.style.transform='translateY(0)';
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(10px)';},2000);
+}
+document.addEventListener('input',()=>saveProgress());
+document.addEventListener('DOMContentLoaded',()=>loadProgress());
+</script>
+<div id="save-toast">&#10003; PROGRESS SAVED</div>
+<div class="save-bar">
+  <button class="save-btn clear" onclick="clearProgress()">RESET</button>
+  <button class="save-btn" onclick="saveProgress()">SAVE PROGRESS</button>
+</div>
+</body>
+</html>

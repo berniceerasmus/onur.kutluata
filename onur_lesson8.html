@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onur B2 · Lesson 8 — Abstract Writing</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060c10;--bg2:#0a1318;--surface:#0d1b22;--surface2:#112028;
+  --border:#1a3040;--border2:#1f3a4d;
+  --teal:#0d9488;--teal-l:#14b8a6;--teal-dim:rgba(13,148,136,0.12);
+  --cyan:#22d3ee;--cyan-dim:rgba(34,211,238,0.08);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.1);
+  --red:#ef4444;--red-dim:rgba(239,68,68,0.1);
+  --green:#22c55e;--green-dim:rgba(34,197,94,0.08);
+  --violet:#8b5cf6;--violet-dim:rgba(139,92,246,0.1);
+  --text:#e2f0f5;--muted:#5a8090;--muted2:#3a5060;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-weight:300;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(13,148,136,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,0.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+.page{max-width:820px;margin:0 auto;padding:40px 20px 100px;position:relative;z-index:1;}
+.lesson-header{border-bottom:1px solid var(--border);padding-bottom:28px;margin-bottom:32px;position:relative;overflow:hidden;}
+.l-num{position:absolute;right:0;top:-10px;font-family:'Fraunces',serif;font-size:160px;font-weight:700;color:rgba(13,148,136,0.04);line-height:1;pointer-events:none;}
+.l-tag{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dim);border:1px solid rgba(13,148,136,0.25);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal-l);padding:4px 12px;margin-bottom:14px;}
+.lesson-header h1{font-family:'Fraunces',serif;font-size:clamp(24px,5vw,44px);font-weight:700;font-style:italic;color:var(--text);margin-bottom:8px;line-height:1.05;}
+.lesson-header p{font-size:13.5px;color:var(--muted);max-width:500px;line-height:1.65;margin-bottom:16px;}
+.l-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.l-meta span{background:rgba(255,255,255,0.04);border:1px solid var(--border);font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);padding:3px 10px;letter-spacing:0.05em;}
+.prog-row{display:flex;align-items:center;gap:12px;margin-bottom:28px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);}
+.prog-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.prog-steps{display:flex;gap:3px;flex:1;}
+.prog-step{flex:1;height:3px;background:var(--border);}
+.prog-step.done{background:var(--teal);}
+.prog-step.active{background:var(--amber);}
+.prog-pct{font-family:'Space Mono',monospace;font-size:11px;color:var(--teal-l);}
+.block{background:var(--surface);border:1px solid var(--border);margin-bottom:10px;overflow:hidden;transition:border-color 0.2s;}
+.block:hover{border-color:var(--border2);}
+.block-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
+.b-ico{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.b-meta{flex:1;}
+.b-meta h2{font-size:13px;font-weight:700;color:var(--text);margin-bottom:1px;}
+.b-meta p{font-size:10.5px;color:var(--muted);}
+.b-tag{font-family:'Space Mono',monospace;font-size:8px;padding:2px 8px;border:1px solid var(--border);color:var(--muted);}
+.b-chev{color:var(--muted);font-size:11px;transition:transform 0.25s;flex-shrink:0;}
+.block-body{padding:0 18px;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
+.block-body.open{max-height:3000px;padding:18px;}
+.gram{border-left:2px solid var(--teal);padding:14px 16px;margin-bottom:12px;background:var(--teal-dim);}
+.gram h3{font-size:11px;font-weight:700;color:var(--teal-l);margin-bottom:7px;font-family:'Space Mono',monospace;letter-spacing:0.08em;}
+.gram p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:8px;}
+.gram-amber{border-left:2px solid var(--amber);padding:14px 16px;margin-bottom:12px;background:var(--amber-dim);}
+.gram-amber h3{font-size:11px;font-weight:700;color:var(--amber);margin-bottom:7px;font-family:'Space Mono',monospace;letter-spacing:0.08em;}
+.gram-amber p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:8px;}
+.gram-violet{border-left:2px solid var(--violet);padding:14px 16px;margin-bottom:12px;background:var(--violet-dim);}
+.gram-violet h3{font-size:11px;font-weight:700;color:var(--violet);margin-bottom:7px;font-family:'Space Mono',monospace;letter-spacing:0.08em;}
+.gram-violet p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:8px;}
+.formula{background:var(--surface2);border:1px solid var(--border);padding:11px 14px;font-family:'Space Mono',monospace;font-size:11px;line-height:2.2;margin-bottom:9px;}
+.formula .ok{color:var(--green);}
+.formula .err{color:var(--red);}
+.formula .hi{color:var(--teal-l);}
+.formula .amb{color:var(--amber);}
+.callout{border:1px solid var(--border);border-left:2px solid var(--cyan);background:var(--cyan-dim);padding:10px 14px;font-size:12.5px;color:var(--muted);line-height:1.65;margin:10px 0;}
+.callout strong{color:var(--text);}
+.vc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:7px;margin-bottom:12px;}
+.vc{background:var(--surface2);border:1px solid var(--border);padding:11px 13px;cursor:pointer;transition:border-color 0.2s;}
+.vc:hover{border-color:var(--teal);}
+.vc.flip{border-color:var(--teal);}
+.vc-cat{font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:3px;}
+.vc-term{font-size:13px;font-weight:700;color:var(--teal-l);margin-bottom:2px;}
+.vc-ex{font-size:11px;color:var(--muted);line-height:1.45;display:none;font-style:italic;margin-top:4px;}
+.vc.flip .vc-ex{display:block;}
+.ex-hdr{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:11px;display:flex;align-items:center;gap:10px;}
+.ex-hdr::after{content:'';flex:1;height:1px;background:var(--border);}
+.ex-label{background:var(--teal);color:white;padding:2px 9px;font-size:8px;font-weight:700;}
+.instr{font-size:12.5px;color:var(--muted);margin-bottom:11px;line-height:1.6;padding:8px 12px;background:var(--surface2);border-left:2px solid var(--border);}
+.fi-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 13px;background:var(--surface2);border:1px solid var(--border);margin-bottom:6px;font-size:13px;line-height:1.9;}
+.fi-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);min-width:20px;}
+.fi-inp{display:inline-block;min-width:130px;padding:2px 8px;border:none;border-bottom:1.5px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-weight:500;font-size:12.5px;color:var(--text);outline:none;transition:border-color 0.2s;vertical-align:middle;}
+.fi-inp:focus{border-bottom-color:var(--teal);}
+.fi-inp.ok{border-bottom-color:var(--green);color:var(--green);}
+.fi-inp.no{border-bottom-color:var(--red);color:var(--red);}
+.chk{padding:2px 9px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;cursor:pointer;letter-spacing:0.05em;vertical-align:middle;margin-left:3px;}
+.chk:hover{background:var(--cyan);color:var(--bg);}
+.mc-block{background:var(--surface2);border:1px solid var(--border);padding:12px 14px;margin-bottom:7px;}
+.mc-q{font-size:13px;color:var(--text);margin-bottom:9px;font-weight:500;line-height:1.55;}
+.mc-opts{display:flex;gap:6px;flex-wrap:wrap;}
+.mc-btn{padding:5px 14px;border:1px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-size:12px;color:var(--muted);cursor:pointer;transition:all 0.15s;}
+.mc-btn:hover{border-color:var(--teal);color:var(--teal-l);}
+.mc-btn.cor{background:var(--green-dim);border-color:var(--green);color:var(--green);}
+.mc-btn.wrng{background:var(--red-dim);border-color:var(--red);color:var(--red);}
+.mc-fb{font-size:11px;margin-top:7px;padding:4px 9px;display:none;}
+.mc-fb.show{display:block;}
+.mc-fb.ok{background:var(--green-dim);color:var(--green);}
+.mc-fb.no{background:var(--red-dim);color:var(--red);}
+.ec-block{background:var(--surface2);border:1px solid var(--border);padding:12px 14px;margin-bottom:7px;}
+.ec-n{font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:5px;}
+.ec-wrong{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--red);margin-bottom:8px;padding:6px 10px;background:var(--red-dim);border-left:2px solid var(--red);}
+.ec-wrong .err{text-decoration:line-through;opacity:0.6;}
+.ec-inp{width:100%;padding:7px 11px;background:var(--surface);border:1px solid var(--border);font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--text);outline:none;}
+.ec-inp:focus{border-color:var(--teal);}
+.ec-inp.ok{border-color:var(--green);background:var(--green-dim);}
+.ec-inp.no{border-color:var(--red);background:var(--red-dim);}
+.wl{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;}
+.wl-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);width:20px;flex-shrink:0;margin-top:6px;}
+.wl-inp{flex:1;background:transparent;border:none;border-bottom:1px solid var(--border2);font-family:'Outfit',sans-serif;font-size:13px;color:var(--text);outline:none;padding:3px 5px;}
+.wl-inp:focus{border-bottom-color:var(--teal);}
+.main-btn{width:100%;padding:11px;background:linear-gradient(90deg,var(--teal),rgba(13,148,136,0.7));color:white;border:none;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;margin-top:10px;transition:opacity 0.15s;}
+.main-btn:hover{opacity:0.85;}
+.score-card{background:var(--surface2);border:1px solid var(--teal);padding:18px;text-align:center;display:none;margin-top:10px;}
+.score-card.show{display:block;}
+.sc-val{font-family:'Space Mono',monospace;font-size:42px;color:var(--teal-l);line-height:1;}
+.sc-val span{font-size:16px;}
+.sc-label{font-family:'Fraunces',serif;font-size:18px;font-style:italic;color:var(--text);margin:6px 0 4px;}
+.sc-sub{font-size:12px;color:var(--muted);}
+.lesson-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--border);}
+.nav-btn{padding:9px 20px;border:1px solid var(--border);background:transparent;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);cursor:pointer;letter-spacing:0.05em;transition:all 0.15s;}
+.nav-btn:hover{border-color:var(--teal);color:var(--teal-l);}
+.nav-btn.next{background:var(--teal);color:white;border-color:var(--teal);}
+.nav-info{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);text-align:center;line-height:1.8;}
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px;}
+.pair-wrong{background:var(--red-dim);border:1px solid rgba(239,68,68,0.2);border-left:2px solid var(--red);padding:8px 11px;font-family:'Space Mono',monospace;font-size:11px;color:var(--red);}
+.pair-right{background:var(--green-dim);border:1px solid rgba(34,197,94,0.2);border-left:2px solid var(--green);padding:8px 11px;font-family:'Space Mono',monospace;font-size:11px;color:var(--green);}
+.pair-lbl{font-size:9px;opacity:0.6;margin-bottom:3px;}
+@media(max-width:580px){.pair-grid{grid-template-columns:1fr;}}
+
+.save-bar{position:fixed;bottom:18px;right:18px;display:flex;gap:8px;z-index:999;}
+.save-btn{padding:7px 14px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:opacity 0.15s;}
+.save-btn:hover{opacity:0.8;}
+.save-btn.clear{background:var(--surface2);border:1px solid var(--border);color:var(--muted);}
+#save-toast{position:fixed;bottom:58px;right:18px;background:var(--teal);color:white;font-family:'Space Mono',monospace;font-size:9px;padding:6px 14px;letter-spacing:0.1em;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none;z-index:1000;}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="lesson-header">
+  <div class="l-num">08</div>
+  <div class="l-tag">// B2_PATHWAY · PHASE_3 · LESSON_08</div>
+  <h1>Abstract Writing<br><span style="font-style:normal;font-size:0.65em;color:var(--muted);">+ B2 Consolidation Test</span></h1>
+  <p>Write a professional abstract with precision and accuracy, then demonstrate mastery across all 8 lessons in the comprehensive B2 consolidation test.</p>
+  <div class="l-meta"><span>⏱ 45 MIN</span><span>PHASE 3</span><span>Writing</span><span>Assessment</span><span>B2 LEVEL</span></div>
+</div>
+<div class="prog-row">
+  <span class="prog-lbl">lesson_progress</span>
+  <div class="prog-steps" id="steps"><div class="prog-step active"></div><div class="prog-step"></div><div class="prog-step"></div></div>
+  <span class="prog-pct" id="pct">0%</span>
+</div>
+<div class="block" id="s0">
+  <div class="block-top" onclick="tog(0)">
+    <div class="b-ico">⚡</div>
+    <div class="b-meta"><h2>Warm-Up — Full Review Sprint</h2><p>Quick recall of key structures from all 7 lessons</p></div>
+    <span class="b-tag">8 MIN</span>
+    <span class="b-chev" id="ch0" style="transform:rotate(180deg);">▼</span>
+  </div>
+  <div class="block-body open" id="b0" style="max-height:3000px;padding:18px;"><div class="instr">Complete each sentence. These cover all lesson types.</div><div class="fi-row"><span class="fi-n">01</span><span>[Passive] The prototype</span><input class="fi-inp" id="w1" placeholder="[test — past simple passive]" autocomplete="off"><span>under three different load conditions.</span><button class="chk" onclick="cf('w1','was tested')">CHECK</button></div><div class="fi-row"><span class="fi-n">02</span><span>[Reported speech] She confirmed that the deadline</span><input class="fi-inp" id="w2" placeholder="[extend — reported past]" autocomplete="off"><span></span><button class="chk" onclick="cf('w2','had been extended')">CHECK</button></div><div class="fi-row"><span class="fi-n">03</span><span>[Collocation] The team</span><input class="fi-inp" id="w3" placeholder="conduct / carry out / run" autocomplete="off"><span>a comprehensive analysis of the failure data.</span><button class="chk" onclick="cf('w3','conducted')">CHECK</button></div><div class="fi-row"><span class="fi-n">04</span><span>[Hedging] These findings</span><input class="fi-inp" id="w4" placeholder="suggest / indicate" autocomplete="off"><span>that grain boundary diffusion may play a role.</span><button class="chk" onclick="cf('w4','suggest')">CHECK</button></div><div class="fi-row"><span class="fi-n">05</span><span>[Discourse marker — contrast] The model performs well.</span><input class="fi-inp" id="w5" placeholder="discourse marker" autocomplete="off"><span>further validation is required.</span><button class="chk" onclick="cf('w5','That said / However')">CHECK</button></div><button class="main-btn" onclick="done(0)">PROCEED TO GRAMMAR →</button></div>
+</div><div class="block" id="s1">
+  <div class="block-top" onclick="tog(1)">
+    <div class="b-ico">📐</div>
+    <div class="b-meta"><h2>Grammar — Abstract Writing Structure</h2><p>How to write a concise, precise abstract for technical documents</p></div>
+    <span class="b-tag">8 MIN</span>
+    <span class="b-chev" id="ch1">▼</span>
+  </div>
+  <div class="block-body" id="b1"><div class="gram"><h3>// ABSTRACT STRUCTURE — IMRaD COMPRESSED</h3><p>An abstract is a 150–250 word self-contained summary. It must cover: background, method, results, conclusion.</p><div class="formula"><div><span class="hi">1. AIM / BACKGROUND</span></div><div class="ok">This paper investigates / examines / presents findings on...</div><div style="margin-top:5px;"><span class="hi">2. METHOD</span> — passive, brief</div><div class="ok">Specimens were subjected to... / Data were collected using... / Analysis was performed via...</div><div style="margin-top:5px;"><span class="hi">3. RESULTS</span> — precise, quantified where possible</div><div class="ok">The results indicate / demonstrate / reveal that...</div><div style="margin-top:5px;"><span class="hi">4. CONCLUSION</span></div><div class="ok">These findings suggest / It is concluded that...</div></div></div><div class="gram-amber"><h3>// B2 ABSTRACT CHECKLIST</h3><div class="formula"><div class="ok">✓ Passive voice in method section</div><div class="ok">✓ Hedging in interpretation (suggest, indicate, may)</div><div class="ok">✓ At least one quantified result (%, mm, °C)</div><div class="ok">✓ No first person pronouns</div><div class="ok">✓ Formal register throughout</div></div></div><button class="main-btn" onclick="done(1)">CONSOLIDATION TEST →</button></div>
+</div><div class="block" id="s2">
+  <div class="block-top" onclick="tog(2)">
+    <div class="b-ico">🧪</div>
+    <div class="b-meta"><h2>B2 Consolidation Test — All 7 Lessons</h2><p>Demonstrate mastery across the full Phase 1 & 2 curriculum</p></div>
+    <span class="b-tag">20 MIN</span>
+    <span class="b-chev" id="ch2">▼</span>
+  </div>
+  <div class="block-body" id="b2"><div class="gram"><h3>// TEST — 40 POINTS (Sections A–D auto-marked · Section E teacher-reviewed)</h3></div><div style="background:var(--surface2);border:1px solid var(--border);border-left:2px solid var(--teal);padding:13px 15px;margin-bottom:10px;"><div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--teal-l);margin-bottom:10px;">SECTION A — PASSIVE VOICE (8 pts)</div><div class="fi-row"><span class="fi-n">A1</span><span>The thermal properties of the material</span><input class="fi-inp" id="t1" placeholder="[evaluate — past perfect passive]" autocomplete="off"><span>before the trial commenced.</span><button class="chk" onclick="cf('t1','had been evaluated')">CHECK</button></div><div class="fi-row"><span class="fi-n">A2</span><span>Further modifications</span><input class="fi-inp" id="t2" placeholder="[require — modal passive]" autocomplete="off"><span>before production can scale.</span><button class="chk" onclick="cf('t2','will be required')">CHECK</button></div><div class="fi-row"><span class="fi-n">A3</span><span>The data</span><input class="fi-inp" id="t3" placeholder="[analyse — present perfect passive]" autocomplete="off"><span>and the report is now ready.</span><button class="chk" onclick="cf('t3','have been analysed')">CHECK</button></div><div class="fi-row"><span class="fi-n">A4</span><span>Control parameters</span><input class="fi-inp" id="t4" placeholder="[set — past simple passive]" autocomplete="off"><span>to replicate service temperatures.</span><button class="chk" onclick="cf('t4','were set')">CHECK</button></div></div><div style="background:var(--surface2);border:1px solid var(--border);border-left:2px solid var(--amber);padding:13px 15px;margin-bottom:10px;"><div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--amber);margin-bottom:10px;">SECTION B — REPORTED SPEECH (8 pts)</div><div class="ec-block"><div class="ec-n">Backshift required</div><div class="ec-wrong">The system <span class="err"><span class="err">is running</span></span> above capacity. She noted that the system...</div><input class="ec-inp" id="rb1" autocomplete="off" placeholder="Write the corrected sentence..."><button class="chk" style="margin-top:7px;" onclick="cec('rb1','was running')">CHECK</button></div><div class="ec-block"><div class="ec-n">Reporting verb error</div><div class="ec-wrong">He <span class="err"><span class="err">said me</span></span> that the deadline had been extended.</div><input class="ec-inp" id="rb2" autocomplete="off" placeholder="Write the corrected sentence..."><button class="chk" style="margin-top:7px;" onclick="cec('rb2','told me')">CHECK</button></div></div><div style="background:var(--surface2);border:1px solid var(--border);border-left:2px solid var(--violet);padding:13px 15px;margin-bottom:10px;"><div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--violet);margin-bottom:10px;">SECTION C — COLLOCATIONS & HEDGING (8 pts)</div><div class="mc-block" id="tc1"><div class="mc-q">The most appropriate collocation in a formal context:</div><div class="mc-opts"><button class="mc-btn" onclick="smc('tc1',this,'conduct a study','conduct a study')">conduct a study</button><button class="mc-btn" onclick="smc('tc1',this,'do a study','conduct a study')">do a study</button><button class="mc-btn" onclick="smc('tc1',this,'make a study','conduct a study')">make a study</button></div><div class="mc-fb" id="f-tc1"></div></div><div class="mc-block" id="tc2"><div class="mc-q">Appropriate hedging for an interpreted finding:</div><div class="mc-opts"><button class="mc-btn" onclick="smc('tc2',this,'This proves grain size controls the outcome.','These results suggest grain size may influence the outcome.')">This proves grain size controls the outcome.</button><button class="mc-btn" onclick="smc('tc2',this,'These results suggest grain size may influence the outcome.','These results suggest grain size may influence the outcome.')">These results suggest grain size may influence the outcome.</button><button class="mc-btn" onclick="smc('tc2',this,'Grain size definitely controls the outcome.','These results suggest grain size may influence the outcome.')">Grain size definitely controls the outcome.</button></div><div class="mc-fb" id="f-tc2"></div></div></div><div style="background:var(--surface2);border:1px solid var(--border);border-left:2px solid var(--cyan);padding:13px 15px;margin-bottom:10px;"><div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--cyan);margin-bottom:10px;">SECTION D — ERROR CORRECTION (8 pts)</div><div class="ec-block"><div class="ec-n">Wrong passive tense</div><div class="ec-wrong">The sample <span class="err"><span class="err">is stored</span></span> at minus 40 degrees for three weeks. — past action required</div><input class="ec-inp" id="ed1" autocomplete="off" placeholder="Write the corrected sentence..."><button class="chk" style="margin-top:7px;" onclick="cec('ed1','was stored')">CHECK</button></div><div class="ec-block"><div class="ec-n">Informal register</div><div class="ec-wrong"><span class="err"></span>W<span class="err"></span>e<span class="err"></span>'<span class="err"></span>r<span class="err"></span>e<span class="err"></span> <span class="err"></span>g<span class="err"></span>o<span class="err"></span>n<span class="err"></span>n<span class="err"></span>a<span class="err"></span> <span class="err"></span>n<span class="err"></span>e<span class="err"></span>e<span class="err"></span>d<span class="err"></span> <span class="err"></span>m<span class="err"></span>o<span class="err"></span>r<span class="err"></span>e<span class="err"></span> <span class="err"></span>t<span class="err"></span>i<span class="err"></span>m<span class="err"></span>e<span class="err"></span> <span class="err"></span>o<span class="err"></span>n<span class="err"></span> <span class="err"></span>t<span class="err"></span>h<span class="err"></span>i<span class="err"></span>s<span class="err"></span>.<span class="err"></span> <span class="err"></span>—<span class="err"></span> <span class="err"></span>r<span class="err"></span>e<span class="err"></span>w<span class="err"></span>r<span class="err"></span>i<span class="err"></span>t<span class="err"></span>e<span class="err"></span> <span class="err"></span>f<span class="err"></span>o<span class="err"></span>r<span class="err"></span>m<span class="err"></span>a<span class="err"></span>l<span class="err"></span>l<span class="err"></span>y<span class="err"></span></div><input class="ec-inp" id="ed2" autocomplete="off" placeholder="Write the corrected sentence..."><button class="chk" style="margin-top:7px;" onclick="cec('ed2','An extension of the timeline is required')">CHECK</button></div></div><div style="background:var(--surface2);border:1px solid var(--border);border-left:2px solid var(--green);padding:13px 15px;margin-bottom:10px;"><div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--green);margin-bottom:10px;">SECTION E — ABSTRACT WRITING (8 pts) — Teacher Review</div><div class="instr">Write a 4-section abstract (aim, method, results, conclusion) for a real or hypothetical R&D project. 100–150 words. Apply all B2 language features covered in this course.</div><div class="wl"><div class="wl-n">1</div><input class="wl-inp" placeholder="[Aim] This paper investigates / examines ..."></div><div class="wl"><div class="wl-n">2</div><input class="wl-inp" placeholder="[Method] Specimens were subjected to ... / Analysis was performed ..."></div><div class="wl"><div class="wl-n">3</div><input class="wl-inp" placeholder="[Results] The results indicate that ... / A statistically significant ... was observed."></div><div class="wl"><div class="wl-n">4</div><input class="wl-inp" placeholder="[Conclusion] These findings suggest that ..."></div></div><button class="main-btn" onclick="calcTest()">✓ SUBMIT TEST</button><div class="score-card" id="finalSc"></div><div id="finale" style="display:none;background:var(--surface);border:1px solid var(--teal);padding:24px;margin-top:14px;text-align:center;">
+  <div style="font-family:'Fraunces',serif;font-size:34px;font-style:italic;color:var(--teal-l);margin-bottom:8px;">B2 Pathway — Phases 1 & 2 Complete</div>
+  <div style="font-size:13px;color:var(--muted);max-width:480px;margin:0 auto 16px;line-height:1.7;">All 8 lessons completed. You have demonstrated control of B2 grammar, professional writing, and spoken communication structures. Phase 3 awaits.</div>
+  <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;">
+    <span style="background:var(--teal-dim);border:1px solid rgba(13,148,136,0.3);font-family:'Space Mono',monospace;font-size:9px;color:var(--teal-l);padding:3px 10px;">✓ Passive</span><span style="background:var(--teal-dim);border:1px solid rgba(13,148,136,0.3);font-family:'Space Mono',monospace;font-size:9px;color:var(--teal-l);padding:3px 10px;">✓ Reported Speech</span><span style="background:var(--teal-dim);border:1px solid rgba(13,148,136,0.3);font-family:'Space Mono',monospace;font-size:9px;color:var(--teal-l);padding:3px 10px;">✓ Collocations</span><span style="background:var(--teal-dim);border:1px solid rgba(13,148,136,0.3);font-family:'Space Mono',monospace;font-size:9px;color:var(--teal-l);padding:3px 10px;">✓ Academic Writing</span><span style="background:var(--teal-dim);border:1px solid rgba(13,148,136,0.3);font-family:'Space Mono',monospace;font-size:9px;color:var(--teal-l);padding:3px 10px;">✓ Register</span><span style="background:var(--teal-dim);border:1px solid rgba(13,148,136,0.3);font-family:'Space Mono',monospace;font-size:9px;color:var(--teal-l);padding:3px 10px;">✓ Monologue</span><span style="background:var(--teal-dim);border:1px solid rgba(13,148,136,0.3);font-family:'Space Mono',monospace;font-size:9px;color:var(--teal-l);padding:3px 10px;">✓ Discussion</span><span style="background:var(--teal-dim);border:1px solid rgba(13,148,136,0.3);font-family:'Space Mono',monospace;font-size:9px;color:var(--teal-l);padding:3px 10px;">✓ Abstract</span>
+  </div>
+</div></div>
+</div>
+<div class="lesson-nav">
+  <button class="nav-btn" onclick="alert('Open Lesson 7')">← LESSON 07</button>
+  <div class="nav-info">B2 PATHWAY · PHASE 3<br>LESSON 08 OF 08</div>
+  <button class="nav-btn next" onclick="alert('Open Lesson 8')">LESSON 08 →</button>
+</div>
+</div>
+<script>
+
+const comp=new Array(3).fill(false);
+function upd(){const d=comp.filter(Boolean).length;const s=document.getElementById('steps').children;for(let i=0;i<s.length;i++){s[i].classList.remove('done','active');if(i<d)s[i].classList.add('done');else if(i===d)s[i].classList.add('active');}document.getElementById('pct').textContent=Math.round(d/8*100)+'%';}
+function tog(i){const b=document.getElementById('b'+i);const c=document.getElementById('ch'+i);b.classList.toggle('open');if(b.classList.contains('open')){b.style.maxHeight='3000px';b.style.padding='18px';if(c)c.style.transform='rotate(180deg)';}else{b.style.maxHeight='0';b.style.padding='0 18px';if(c)c.style.transform='';}}
+function done(i){comp[i]=true;upd();const ni='b'+(i+1);const nb=document.getElementById(ni);if(nb&&!nb.classList.contains('open')){nb.classList.add('open');nb.style.maxHeight='3000px';nb.style.padding='18px';const nc=document.getElementById('ch'+(i+1));if(nc)nc.style.transform='rotate(180deg)';document.getElementById('s'+(i+1))?.scrollIntoView({behavior:'smooth',block:'start'});}}
+function cf(id,a,b2){const el=document.getElementById(id);if(!el)return;const v=el.value.trim().toLowerCase();const ok=v===a||(b2&&v===b2);el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);}
+function cec(id,kw){const el=document.getElementById(id);if(!el)return;const v=el.value.trim().toLowerCase();const ok=v.includes(kw);el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);}
+function smc(pid,btn,val,correct){const par=document.getElementById(pid);par.querySelectorAll('.mc-btn').forEach(b=>b.classList.remove('cor','wrng'));const ok=val===correct;btn.classList.add(ok?'cor':'wrng');if(!ok)par.querySelectorAll('.mc-btn').forEach(b=>{if(b.textContent.trim()===correct||b.textContent.trim().startsWith(correct))b.classList.add('cor');});const fb=document.getElementById('f-'+pid);fb.textContent=ok?'✓ Correct.':'✗ Incorrect — correct answer highlighted above.';fb.className='mc-fb show '+(ok?'ok':'no');}
+function showSc(id,got,total){const el=document.getElementById(id);if(!el)return;const p=Math.round(got/total*100);el.innerHTML=`<div class="sc-val">${got}<span>/${total}</span></div><div class="sc-label">${p>=80?'Excellent control':'Review required'}</div><div class="sc-sub">${p>=80?'Strong grasp of this structure demonstrated.':'Revisit the grammar section and retry.'}</div>`;el.classList.add('show');el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function finishLesson(num){comp[2]=true;upd();const sc=document.getElementById('finalSc');sc.innerHTML=`<div class="sc-val">✓</div><div class="sc-label">Lesson ${num} Complete</div><div class="sc-sub">Well done. Proceed to the homework to consolidate this lesson.</div>`;sc.classList.add('show');sc.scrollIntoView({behavior:'smooth'});}
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('b0');if(b){b.style.maxHeight='3000px';b.style.padding='18px';}const c=document.getElementById('ch0');if(c)c.style.transform='rotate(180deg)';});
+
+
+function calcTest(){
+  const a={t1:'had been evaluated',t2:'will be required',t3:'have been analysed',t4:'were set'};
+  let ok=0;
+  Object.entries(a).forEach(([id,v])=>{cf(id,v);if(document.getElementById(id)?.classList.contains('ok'))ok++;});
+  ['rb1','rb2','ed1','ed2'].forEach((id,i)=>{
+    const kws=['was running','told me','was stored','extension'];
+    cec(id,kws[i]);if(document.getElementById(id)?.classList.contains('ok'))ok++;
+  });
+  const mcOk=['tc1','tc2'].filter(id=>document.querySelector('#'+id+' .cor')).length;
+  const total=ok+mcOk;
+  const pts=Math.round(total/10*40);
+  const pct=Math.round(total/10*100);
+  comp[2]=total>=7;comp[2]=true;upd();
+  const sc=document.getElementById('finalSc');
+  sc.innerHTML='<div class="sc-val">'+pts+'<span>/40</span></div><div class="sc-label">'+(pct>=75?'B2 Proficiency Demonstrated':'Continue Practising')+'</div><div class="sc-sub">'+(pct>=75?'Strong command across all Phase 1 & 2 structures.':'Review red answers and retry.')+'</div>';
+  sc.classList.add('show');
+  const finale=document.getElementById('finale');if(finale)finale.style.display='block';
+  sc.scrollIntoView({behavior:'smooth'});
+}
+
+
+const LS_KEY='onur_b2_lesson8';
+function saveProgress(){
+  const s={comp:comp,inputs:{}};
+  document.querySelectorAll('input[id]').forEach(e=>{s.inputs[e.id]=e.value;});
+  document.querySelectorAll('textarea[id]').forEach(e=>{s.inputs[e.id]=e.value;});
+  try{localStorage.setItem(LS_KEY,JSON.stringify(s));showSaveToast();}catch(e){}
+}
+function loadProgress(){
+  try{
+    const r=localStorage.getItem(LS_KEY);
+    if(!r)return;
+    const s=JSON.parse(r);
+    if(s.comp){
+      s.comp.forEach((v,i)=>{comp[i]=v;});
+      upd();
+      comp.forEach((v,i)=>{
+        if(v){
+          const b=document.getElementById('b'+i);
+          const c=document.getElementById('ch'+i);
+          if(b&&!b.classList.contains('open')){
+            b.classList.add('open');
+            b.style.maxHeight='3000px';
+            b.style.padding='18px';
+            if(c)c.style.transform='rotate(180deg)';
+          }
+        }
+      });
+    }
+    if(s.inputs){
+      Object.entries(s.inputs).forEach(([id,val])=>{
+        const el=document.getElementById(id);
+        if(el)el.value=val;
+      });
+    }
+  }catch(e){}
+}
+function clearProgress(){
+  if(confirm('Clear all saved progress for this lesson?')){
+    localStorage.removeItem(LS_KEY);
+    location.reload();
+  }
+}
+function showSaveToast(){
+  const t=document.getElementById('save-toast');
+  if(!t)return;
+  t.style.opacity='1';
+  t.style.transform='translateY(0)';
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(10px)';},2000);
+}
+document.addEventListener('input',()=>saveProgress());
+document.addEventListener('DOMContentLoaded',()=>loadProgress());
+</script>
+<div id="save-toast">&#10003; PROGRESS SAVED</div>
+<div class="save-bar">
+  <button class="save-btn clear" onclick="clearProgress()">RESET</button>
+  <button class="save-btn" onclick="saveProgress()">SAVE PROGRESS</button>
+</div>
+</body>
+</html>
