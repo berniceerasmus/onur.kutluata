@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onur B2 · Homework 10 — Reported Speech &amp; Collocations</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ea;--surface:#ffffff;--surface2:#faf7ef;
+  --border:#ddd4bd;--border2:#cabf9f;
+  --teal:#0d7a70;--teal-l:#129e90;--teal-dim:rgba(13,122,112,0.09);
+  --copper:#a8672e;--copper-dim:rgba(168,103,46,0.1);
+  --red:#b23b3b;--red-dim:rgba(178,59,59,0.09);
+  --green:#2f7d52;--green-dim:rgba(47,125,82,0.09);
+  --ink:#20241f;--muted:#6b6252;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-weight:300;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(13,122,112,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(13,122,112,0.035) 1px,transparent 1px);background-size:36px 36px;pointer-events:none;z-index:0;}
+.page{max-width:820px;margin:0 auto;padding:40px 20px 100px;position:relative;z-index:1;}
+.hw-header{border-bottom:2px solid var(--border);padding-bottom:24px;margin-bottom:28px;}
+.h-tag{display:inline-flex;gap:8px;background:var(--copper-dim);border:1px solid rgba(168,103,46,0.35);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--copper);padding:4px 12px;margin-bottom:14px;}
+.hw-header h1{font-family:'Fraunces',serif;font-size:clamp(22px,4.5vw,38px);font-weight:700;font-style:italic;margin-bottom:8px;}
+.hw-header p{font-size:13px;color:var(--muted);max-width:540px;margin-bottom:14px;}
+.h-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.h-meta span{background:var(--surface2);border:1px solid var(--border);font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);padding:3px 10px;}
+.sec{background:var(--surface);border:1px solid var(--border);padding:18px;margin-bottom:14px;}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.sec-letter{width:28px;height:28px;background:var(--teal);color:white;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;flex-shrink:0;}
+.sec-head h2{font-size:14px;font-weight:700;}
+.sec-head p{font-size:11px;color:var(--muted);}
+.instr{font-size:12.5px;color:var(--muted);margin-bottom:11px;padding:8px 12px;background:var(--surface2);border-left:2px solid var(--border);}
+.fi-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 13px;background:var(--surface2);border:1px solid var(--border);margin-bottom:6px;font-size:13px;line-height:1.9;}
+.fi-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);min-width:20px;}
+.fi-inp{display:inline-block;min-width:150px;padding:2px 8px;border:none;border-bottom:1.5px solid var(--border2);background:transparent;font-weight:500;font-size:12.5px;color:var(--ink);outline:none;}
+.fi-inp:focus{border-bottom-color:var(--teal);}
+.fi-inp.ok{border-bottom-color:var(--green);color:var(--green);}
+.fi-inp.no{border-bottom-color:var(--red);color:var(--red);}
+.chk{padding:2px 9px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;cursor:pointer;margin-left:3px;}
+.chk:hover{background:var(--teal-l);}
+.hint{display:none;font-family:'Space Mono',monospace;font-size:10.5px;color:var(--copper);background:var(--copper-dim);border-left:2px solid var(--copper);padding:5px 10px;margin-top:4px;width:100%;}
+.hint.show{display:block;}
+.ta{width:100%;min-height:120px;padding:11px 13px;background:var(--surface2);border:1px solid var(--border);font-size:13px;color:var(--ink);outline:none;resize:vertical;line-height:1.6;}
+.ta:focus{border-color:var(--teal);background:var(--surface);}
+.wc{text-align:right;font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);margin-top:4px;}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.bank span{background:var(--teal-dim);border:1px solid rgba(13,122,112,0.3);color:var(--teal);font-family:'Space Mono',monospace;font-size:10.5px;padding:4px 9px;}
+.main-btn{width:100%;padding:11px;background:linear-gradient(90deg,var(--teal),var(--teal-l));color:white;border:none;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;margin-top:10px;}
+.main-btn:hover{opacity:0.87;}
+.save-bar{position:fixed;bottom:18px;right:18px;display:flex;gap:8px;z-index:999;}
+.save-btn{padding:7px 14px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;}
+.save-btn.clear{background:var(--surface);border:1px solid var(--border);color:var(--muted);}
+#save-toast{position:fixed;bottom:58px;right:18px;background:var(--teal);color:white;font-family:'Space Mono',monospace;font-size:9px;padding:6px 14px;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none;z-index:1000;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hw-header">
+<div class="h-tag">// HOMEWORK 10 · CONSOLIDATION</div>
+<h1>Reported Speech &amp; Collocations</h1>
+<p>Practise backshift on real conversations and lock in the verb-noun pairings from Lesson 10.</p>
+<div class="h-meta"><span>⏱ 60 MIN</span><span>Self-paced</span><span>Written</span></div>
+</div>
+
+<div class="sec">
+<div class="sec-head"><div class="sec-letter">A</div><div><h2>Reported Speech Conversion</h2><p>10 sentences from real workplace situations</p></div></div>
+<div class="instr">Report each direct quote. Type only the missing verb form.</div>
+<div class="fi-row"><span class="fi-n">01</span><span>"I need the data by Monday." → My manager said she</span><input class="fi-inp" id="a1" autocomplete="off"><span>the data by Monday.</span><button class="chk" onclick="cf('a1')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">02</span><span>"We are launching the product in June." → They said they</span><input class="fi-inp" id="a2" autocomplete="off"><span>the product in June.</span><button class="chk" onclick="cf('a2')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">03</span><span>"I finished the tests." → He told me he</span><input class="fi-inp" id="a3" autocomplete="off"><span>the tests.</span><button class="chk" onclick="cf('a3')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">04</span><span>"I will send the invoice tomorrow." → She said she</span><input class="fi-inp" id="a4" autocomplete="off"><span>the invoice the next day.</span><button class="chk" onclick="cf('a4')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">05</span><span>"We must reduce costs this quarter." → The director said they</span><input class="fi-inp" id="a5" autocomplete="off"><span>reduce costs that quarter.</span><button class="chk" onclick="cf('a5')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">06</span><span>"I can help you with that." → My colleague said he</span><input class="fi-inp" id="a6" autocomplete="off"><span>help me with that.</span><button class="chk" onclick="cf('a6')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">07</span><span>"I have already spoken to the client." → She said she</span><input class="fi-inp" id="a7" autocomplete="off"><span>already spoken to the client.</span><button class="chk" onclick="cf('a7')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">08</span><span>"We are reviewing the budget now." → They said they</span><input class="fi-inp" id="a8" autocomplete="off"><span>the budget then.</span><button class="chk" onclick="cf('a8')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">09</span><span>"I saw the results yesterday." → He said he</span><input class="fi-inp" id="a9" autocomplete="off"><span>the results the day before.</span><button class="chk" onclick="cf('a9')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">10</span><span>"I don't have the report yet." → She said she</span><input class="fi-inp" id="a10" autocomplete="off"><span>the report yet.</span><button class="chk" onclick="cf('a10')">CHECK</button></div>
+</div>
+
+<div class="sec">
+<div class="sec-head"><div class="sec-letter">B</div><div><h2>Collocation Fill-In</h2><p>Use the bank below — one word per gap</p></div></div>
+<div class="bank"><span>conduct</span><span>obtain</span><span>extract</span><span>run</span><span>reach</span><span>isolate</span></div>
+<div class="fi-row"><span class="fi-n">01</span><span>We need to</span><input class="fi-inp" id="b1" autocomplete="off"><span>a full analysis before we present.</span><button class="chk" onclick="cf('b1')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">02</span><span>It took two weeks to</span><input class="fi-inp" id="b2" autocomplete="off"><span>a clear result.</span><button class="chk" onclick="cf('b2')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">03</span><span>The team managed to</span><input class="fi-inp" id="b3" autocomplete="off"><span>the compound successfully.</span><button class="chk" onclick="cf('b3')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">04</span><span>We will</span><input class="fi-inp" id="b4" autocomplete="off"><span>a series of tests next week.</span><button class="chk" onclick="cf('b4')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">05</span><span>After the discussion, we finally</span><input class="fi-inp" id="b5" autocomplete="off"><span>a conclusion.</span><button class="chk" onclick="cf('b5')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">06</span><span>We had to</span><input class="fi-inp" id="b6" autocomplete="off"><span>the sample from the rest of the mixture.</span><button class="chk" onclick="cf('b6')">CHECK</button></div>
+</div>
+
+<div class="sec">
+<div class="sec-head"><div class="sec-letter">C</div><div><h2>Writing — A Report From Colleagues</h2><p>100-150 words, mostly reported speech</p></div></div>
+<div class="instr">Write a short written update summarising what three different colleagues told you this week. Use reported speech throughout, and at least two collocations from Section B. Reviewed by your teacher, not auto-marked.</div>
+<textarea class="ta" id="writing1" placeholder="Example start: 'My supervisor told me that the trial had been completed...'"></textarea>
+<div class="wc"><span id="wcount">0</span> words</div>
+</div>
+
+<button class="main-btn" onclick="finishHW()">✓ MARK HOMEWORK COMPLETE</button>
+<div id="doneMsg" style="display:none;text-align:center;margin-top:14px;font-family:'Fraunces',serif;font-style:italic;color:var(--teal);">Homework 10 saved. See you at Lesson 11.</div>
+
+</div>
+
+<script>
+const KEYS = {
+  a1:['needed'],
+  a2:['were launching'],
+  a3:['had finished'],
+  a4:['would send'],
+  a5:['had to','must'],
+  a6:['could'],
+  a7:['had'],
+  a8:['were reviewing'],
+  a9:['had seen'],
+  a10:['did not have',"didn't have"],
+  b1:['conduct'],
+  b2:['obtain'],
+  b3:['isolate'],
+  b4:['run'],
+  b5:['reached'],
+  b6:['extract']
+};
+const HINTS = {
+  a1:'Present simple → past simple.',
+  a2:'Present continuous → past continuous.',
+  a3:'Past simple → past perfect.',
+  a4:'"will" → "would".',
+  a5:'"must" → "had to" (or "must" can stay — check your reporting verb).',
+  a6:'"can" → "could".',
+  a7:'Present perfect → past perfect.',
+  a8:'Present continuous → past continuous.',
+  a9:'Past simple → past perfect.',
+  a10:'Present simple negative → past simple negative.',
+  b1:'The verb that pairs with "a full analysis" is conduct.',
+  b2:'The verb that pairs with "a clear result" is obtain.',
+  b3:'The verb that pairs with "the compound" is isolate.',
+  b4:'The verb that pairs with "a series of tests" is run.',
+  b5:'The verb that pairs with "a conclusion" is reach (past: reached).',
+  b6:'The verb that pairs with "the sample...from the mixture" is extract.'
+};
+function norm(s){return s.replace(/[^a-zA-Z0-9%.,'!? -]/g,'').trim().toLowerCase().replace(/\s+/g,' ');}
+function normLoose(s){return norm(s).replace(/[.,!?]+$/,'');}
+function ensureHint(el){let h=document.getElementById('hint-'+el.id);if(!h){h=document.createElement('div');h.className='hint';h.id='hint-'+el.id;h.textContent=HINTS[el.id]||'Check your grammar and spelling, then try again.';el.insertAdjacentElement('afterend',h);}return h;}
+function cf(id){const el=document.getElementById(id);if(!el)return;const v=normLoose(el.value);const ok=KEYS[id]&&KEYS[id].some(a=>normLoose(a)===v);el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);const h=ensureHint(el);h.classList.toggle('show',!ok);}
+document.getElementById('writing1').addEventListener('input',function(){const w=this.value.trim().split(/\s+/).filter(Boolean).length;document.getElementById('wcount').textContent=this.value.trim()?w:0;});
+function finishHW(){document.getElementById('doneMsg').style.display='block';saveProgress();}
+
+const LS_KEY='onur_b2_hw10';
+function saveProgress(){const s={};document.querySelectorAll('input[id],textarea[id]').forEach(e=>{s[e.id]=e.value;});try{localStorage.setItem(LS_KEY,JSON.stringify(s));showSaveToast();}catch(e){}}
+function loadProgress(){try{const r=localStorage.getItem(LS_KEY);if(!r)return;const s=JSON.parse(r);Object.entries(s).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.value=val;});const w=document.getElementById('writing1');if(w){const c=w.value.trim().split(/\s+/).filter(Boolean).length;document.getElementById('wcount').textContent=w.value.trim()?c:0;}}catch(e){}}
+function clearProgress(){if(confirm('Clear all saved answers for this homework?')){localStorage.removeItem(LS_KEY);location.reload();}}
+function showSaveToast(){const t=document.getElementById('save-toast');if(!t)return;t.style.opacity='1';t.style.transform='translateY(0)';setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(10px)';},2000);}
+document.addEventListener('input',()=>saveProgress());
+document.addEventListener('DOMContentLoaded',loadProgress);
+</script>
+<div id="save-toast">&#10003; PROGRESS SAVED</div>
+<div class="save-bar">
+<button class="save-btn clear" onclick="clearProgress()">RESET</button>
+<button class="save-btn" onclick="saveProgress()">SAVE PROGRESS</button>
+</div>
+</body>
+</html>
