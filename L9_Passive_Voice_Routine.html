@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onur B2 · Lesson 9 — Passive Voice &amp; Routine Aspect</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ea;--surface:#ffffff;--surface2:#faf7ef;
+  --border:#ddd4bd;--border2:#cabf9f;
+  --teal:#0d7a70;--teal-l:#129e90;--teal-dim:rgba(13,122,112,0.09);
+  --copper:#a8672e;--copper-dim:rgba(168,103,46,0.1);
+  --red:#b23b3b;--red-dim:rgba(178,59,59,0.09);
+  --green:#2f7d52;--green-dim:rgba(47,125,82,0.09);
+  --violet:#6a4fa0;--violet-dim:rgba(106,79,160,0.09);
+  --ink:#20241f;--muted:#6b6252;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-weight:300;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(13,122,112,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(13,122,112,0.035) 1px,transparent 1px);background-size:36px 36px;pointer-events:none;z-index:0;}
+.page{max-width:840px;margin:0 auto;padding:40px 20px 100px;position:relative;z-index:1;}
+.lesson-header{border-bottom:2px solid var(--border);padding-bottom:28px;margin-bottom:32px;position:relative;overflow:hidden;}
+.l-num{position:absolute;right:0;top:-10px;font-family:'Fraunces',serif;font-size:160px;font-weight:700;color:rgba(13,122,112,0.06);line-height:1;pointer-events:none;}
+.l-tag{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dim);border:1px solid rgba(13,122,112,0.3);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);padding:4px 12px;margin-bottom:14px;}
+.lesson-header h1{font-family:'Fraunces',serif;font-size:clamp(24px,5vw,44px);font-weight:700;font-style:italic;margin-bottom:8px;line-height:1.05;}
+.lesson-header p{font-size:13.5px;color:var(--muted);max-width:560px;line-height:1.65;margin-bottom:16px;}
+.l-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.l-meta span{background:var(--surface2);border:1px solid var(--border);font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);padding:3px 10px;}
+.prog-row{display:flex;align-items:center;gap:12px;margin-bottom:28px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);}
+.prog-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.prog-steps{display:flex;gap:3px;flex:1;}
+.prog-step{flex:1;height:3px;background:var(--border);}
+.prog-step.done{background:var(--teal);}
+.prog-step.active{background:var(--copper);}
+.prog-pct{font-family:'Space Mono',monospace;font-size:11px;color:var(--teal);}
+.block{background:var(--surface);border:1px solid var(--border);margin-bottom:10px;overflow:hidden;}
+.block:hover{border-color:var(--border2);}
+.block-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
+.b-ico{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:var(--surface2);}
+.b-meta{flex:1;}
+.b-meta h2{font-size:13px;font-weight:700;margin-bottom:1px;}
+.b-meta p{font-size:10.5px;color:var(--muted);}
+.b-tag{font-family:'Space Mono',monospace;font-size:8px;padding:2px 8px;border:1px solid var(--border);color:var(--muted);}
+.b-chev{color:var(--muted);font-size:11px;transition:transform 0.25s;flex-shrink:0;}
+.block-body{padding:0 18px;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
+.block-body.open{max-height:20000px;padding:18px;}
+.gram{border-left:2px solid var(--teal);padding:14px 16px;margin-bottom:12px;background:var(--teal-dim);}
+.gram h3{font-size:11px;font-weight:700;color:var(--teal);margin-bottom:7px;font-family:'Space Mono',monospace;letter-spacing:0.08em;}
+.gram p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:8px;}
+.formula{background:var(--surface2);border:1px solid var(--border);padding:11px 14px;font-family:'Space Mono',monospace;font-size:11px;line-height:2.2;margin-bottom:9px;}
+.formula .hi{color:var(--teal);}
+.instr{font-size:12.5px;color:var(--muted);margin-bottom:11px;line-height:1.6;padding:8px 12px;background:var(--surface2);border-left:2px solid var(--border);}
+.fi-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 13px;background:var(--surface2);border:1px solid var(--border);margin-bottom:6px;font-size:13px;line-height:1.9;}
+.fi-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);min-width:20px;}
+.fi-inp{display:inline-block;min-width:150px;padding:2px 8px;border:none;border-bottom:1.5px solid var(--border2);background:transparent;font-weight:500;font-size:12.5px;color:var(--ink);outline:none;}
+.fi-inp:focus{border-bottom-color:var(--teal);}
+.fi-inp.ok{border-bottom-color:var(--green);color:var(--green);}
+.fi-inp.no{border-bottom-color:var(--red);color:var(--red);}
+.chk{padding:2px 9px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;cursor:pointer;margin-left:3px;}
+.chk:hover{background:var(--teal-l);}
+.hint{display:none;font-family:'Space Mono',monospace;font-size:10.5px;color:var(--copper);background:var(--copper-dim);border-left:2px solid var(--copper);padding:5px 10px;margin-top:4px;width:100%;}
+.hint.show{display:block;}
+.wide-row{display:block;padding:10px 13px;background:var(--surface2);border:1px solid var(--border);margin-bottom:6px;}
+.wide-row .lead{font-size:12.5px;margin-bottom:6px;}
+.wide-row .lead b{color:var(--red);font-family:'Space Mono',monospace;font-weight:400;}
+.wide-inp{width:100%;padding:6px 10px;border:1px solid var(--border2);background:var(--surface);font-size:12.5px;color:var(--ink);outline:none;}
+.wide-inp:focus{border-color:var(--teal);}
+.wide-inp.ok{border-color:var(--green);background:var(--green-dim);}
+.wide-inp.no{border-color:var(--red);background:var(--red-dim);}
+.reading-box{background:var(--surface2);border:1px solid var(--border);padding:16px;margin-bottom:14px;font-size:13px;line-height:1.85;color:var(--ink);}
+.reading-box h4{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.1em;color:var(--teal);margin-bottom:8px;text-transform:uppercase;}
+.ta{width:100%;min-height:70px;padding:11px 13px;background:var(--surface);border:1px solid var(--border);font-size:13px;color:var(--ink);outline:none;resize:vertical;line-height:1.6;}
+.ta:focus{border-color:var(--teal);}
+.prompt-card{background:var(--surface2);border:1px solid var(--border);border-left:2px solid var(--violet);padding:11px 14px;margin-bottom:7px;font-size:12.5px;}
+.prompt-card b{color:var(--violet);}
+.main-btn{width:100%;padding:11px;background:linear-gradient(90deg,var(--teal),var(--teal-l));color:white;border:none;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;margin-top:10px;}
+.main-btn:hover{opacity:0.87;}
+.score-card{background:var(--surface2);border:1px solid var(--teal);padding:18px;text-align:center;display:none;margin-top:10px;}
+.score-card.show{display:block;}
+.sc-val{font-family:'Space Mono',monospace;font-size:42px;color:var(--teal);line-height:1;}
+.sc-label{font-family:'Fraunces',serif;font-size:18px;font-style:italic;margin:6px 0 4px;}
+.sc-sub{font-size:12px;color:var(--muted);}
+.lesson-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--border);}
+.nav-btn{padding:9px 20px;border:1px solid var(--border);background:var(--surface);font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);cursor:pointer;}
+.nav-btn:hover{border-color:var(--teal);color:var(--teal);}
+.nav-btn.next{background:var(--teal);color:white;border-color:var(--teal);}
+.nav-info{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);text-align:center;line-height:1.8;}
+.save-bar{position:fixed;bottom:18px;right:18px;display:flex;gap:8px;z-index:999;}
+.save-btn{padding:7px 14px;background:var(--teal);color:white;border:none;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;}
+.save-btn.clear{background:var(--surface);border:1px solid var(--border);color:var(--muted);}
+#save-toast{position:fixed;bottom:58px;right:18px;background:var(--teal);color:white;font-family:'Space Mono',monospace;font-size:9px;padding:6px 14px;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none;z-index:1000;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="lesson-header">
+<div class="l-num">09</div>
+<div class="l-tag">// B2_PATHWAY · PHASE_3 · LESSON_09 · 8-SECTION FORMAT</div>
+<h1>Passive Voice &amp;<br>Routine Aspect</h1>
+<p>Full 8-section lesson: fill in the gaps, matching, error correction, word order, dialogue order, reading &amp; comprehension, discussion, writing. Every check accepts UK/US spelling; punctuation and capitalisation matter.</p>
+<div class="l-meta"><span>⏱ 45 MIN</span><span>8 Sections · 10 Qs each</span><span>B2 LEVEL</span></div>
+</div>
+
+<div class="prog-row">
+<span class="prog-lbl">lesson_progress</span>
+<div class="prog-steps" id="steps"><div class="prog-step active"></div><div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div><div class="prog-step"></div></div>
+<span class="prog-pct" id="pct">0%</span>
+</div>
+
+<!-- SECTION 1: FILL IN THE GAPS -->
+<div class="block" id="s0">
+<div class="block-top" onclick="tog(0)">
+<div class="b-ico">1</div>
+<div class="b-meta"><h2>Fill in the Gaps</h2><p>Passive voice and simple vs. continuous aspect</p></div>
+<span class="b-tag">10 Qs</span>
+<span class="b-chev" id="ch0" style="transform:rotate(180deg);">▼</span>
+</div>
+<div class="block-body open" id="b0" style="max-height:20000px;padding:18px;">
+<div class="instr">Complete each sentence with the correct active or passive form, simple or continuous. Full sentences will be checked for punctuation.</div>
+<div class="fi-row"><span class="fi-n">01</span><span>Every batch</span><input class="fi-inp" id="g1" autocomplete="off"><span>(test) before it leaves the lab.</span><button class="chk" onclick="cf('g1')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">02</span><span>Right now, the technician</span><input class="fi-inp" id="g2" autocomplete="off"><span>(calibrate) the spectrometer.</span><button class="chk" onclick="cf('g2')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">03</span><span>The sample</span><input class="fi-inp" id="g3" autocomplete="off"><span>(dissolve) in acid an hour ago.</span><button class="chk" onclick="cf('g3')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">04</span><span>These days, because of the audit, I</span><input class="fi-inp" id="g4" autocomplete="off"><span>(stay) later than usual.</span><button class="chk" onclick="cf('g4')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">05</span><span>The results</span><input class="fi-inp" id="g5" autocomplete="off"><span>(will/announce) at Friday's meeting.</span><button class="chk" onclick="cf('g5')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">06</span><span>Normally, I</span><input class="fi-inp" id="g6" autocomplete="off"><span>(check) the equipment before I start.</span><button class="chk" onclick="cf('g6')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">07</span><span>The report</span><input class="fi-inp" id="g7" autocomplete="off"><span>(have/already/submit) by the time I arrived.</span><button class="chk" onclick="cf('g7')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">08</span><span>At the moment, the new alloy</span><input class="fi-inp" id="g8" autocomplete="off"><span>(test) under high pressure.</span><button class="chk" onclick="cf('g8')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">09</span><span>The purity level</span><input class="fi-inp" id="g9" autocomplete="off"><span>(measure) twice a day as standard procedure.</span><button class="chk" onclick="cf('g9')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">10</span><span>I</span><input class="fi-inp" id="g10" autocomplete="off"><span>(personally/handle) the escalation yesterday.</span><button class="chk" onclick="cf('g10')">CHECK</button></div>
+<button class="main-btn" onclick="done(0)">PROCEED TO MATCHING →</button>
+</div>
+</div>
+
+<!-- SECTION 2: MATCH -->
+<div class="block" id="s1">
+<div class="block-top" onclick="tog(1)">
+<div class="b-ico">2</div>
+<div class="b-meta"><h2>Match</h2><p>Match each active sentence to its correct passive equivalent</p></div>
+<span class="b-tag">10 Qs</span>
+<span class="b-chev" id="ch1">▼</span>
+</div>
+<div class="block-body" id="b1">
+<div class="instr">Type the letter (A–J) of the matching passive sentence next to each active sentence.</div>
+<div class="reading-box"><h4>Passive options</h4>
+A. The sample was dissolved overnight.<br>
+B. The prototype has been tested three times.<br>
+C. The results will be published next month.<br>
+D. The equipment is being serviced today.<br>
+E. The trial is conducted every quarter.<br>
+F. The data must be verified before submission.<br>
+G. The report was written by the whole team.<br>
+H. The compound had been isolated before the review.<br>
+I. New staff are trained during the first week.<br>
+J. The budget is being reviewed this week.
+</div>
+<div class="fi-row"><span class="fi-n">01</span><span>We dissolved the sample overnight.</span><input class="fi-inp" id="m1" style="max-width:60px;" autocomplete="off"><button class="chk" onclick="cf('m1')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">02</span><span>We have tested the prototype three times.</span><input class="fi-inp" id="m2" style="max-width:60px;" autocomplete="off"><button class="chk" onclick="cf('m2')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">03</span><span>We will publish the results next month.</span><input class="fi-inp" id="m3" style="max-width:60px;" autocomplete="off"><button class="chk" onclick="cf('m3')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">04</span><span>Someone is servicing the equipment today.</span><input class="fi-inp" id="m4" style="max-width:60px;" autocomplete="off"><button class="chk" onclick="cf('m4')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">05</span><span>We conduct the trial every quarter.</span><input class="fi-inp" id="m5" style="max-width:60px;" autocomplete="off"><button class="chk" onclick="cf('m5')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">06</span><span>We must verify the data before submission.</span><input class="fi-inp" id="m6" style="max-width:60px;" autocomplete="off"><button class="chk" onclick="cf('m6')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">07</span><span>The whole team wrote the report.</span><input class="fi-inp" id="m7" style="max-width:60px;" autocomplete="off"><button class="chk" onclick="cf('m7')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">08</span><span>We had isolated the compound before the review.</span><input class="fi-inp" id="m8" style="max-width:60px;" autocomplete="off"><button class="chk" onclick="cf('m8')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">09</span><span>We train new staff during the first week.</span><input class="fi-inp" id="m9" style="max-width:60px;" autocomplete="off"><button class="chk" onclick="cf('m9')">CHECK</button></div>
+<div class="fi-row"><span class="fi-n">10</span><span>We are reviewing the budget this week.</span><input class="fi-inp" id="m10" style="max-width:60px;" autocomplete="off"><button class="chk" onclick="cf('m10')">CHECK</button></div>
+<button class="main-btn" onclick="done(1)">PROCEED TO ERROR CORRECTION →</button>
+</div>
+</div>
+
+<!-- SECTION 3: ERROR CORRECTION -->
+<div class="block" id="s2">
+<div class="block-top" onclick="tog(2)">
+<div class="b-ico">3</div>
+<div class="b-meta"><h2>Error Correction</h2><p>Rewrite each sentence correctly — full sentence, correct punctuation</p></div>
+<span class="b-tag">10 Qs</span>
+<span class="b-chev" id="ch2">▼</span>
+</div>
+<div class="block-body" id="b2">
+<div class="instr">Type the full corrected sentence, with a capital letter and full stop.</div>
+<div class="wide-row"><div class="lead"><b>01.</b> "I was handled the complaint myself."</div><input class="wide-inp" id="e1" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('e1')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>02.</b> "It's contained 98 percent purity."</div><input class="wide-inp" id="e2" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('e2')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>03.</b> "Every day, I am checking the pH before I start."</div><input class="wide-inp" id="e3" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('e3')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>04.</b> "Right now, I check the results with my supervisor."</div><input class="wide-inp" id="e4" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('e4')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>05.</b> "The report was wrote by the whole team."</div><input class="wide-inp" id="e5" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('e5')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>06.</b> "The sample is dissolving yesterday."</div><input class="wide-inp" id="e6" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('e6')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>07.</b> "This month, I am usually staying later than normal because of the audit."</div><input class="wide-inp" id="e7" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('e7')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>08.</b> "The data must checked before we submit it."</div><input class="wide-inp" id="e8" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('e8')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>09.</b> "I am work at the research centre every day."</div><input class="wide-inp" id="e9" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('e9')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>10.</b> "The equipment was service last week."</div><input class="wide-inp" id="e10" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('e10')">CHECK</button></div>
+<button class="main-btn" onclick="done(2)">PROCEED TO WORD ORDER →</button>
+</div>
+</div>
+
+<!-- SECTION 4: WORD ORDER -->
+<div class="block" id="s3">
+<div class="block-top" onclick="tog(3)">
+<div class="b-ico">4</div>
+<div class="b-meta"><h2>Word Order</h2><p>Rearrange the words into a correct sentence</p></div>
+<span class="b-tag">10 Qs</span>
+<span class="b-chev" id="ch3">▼</span>
+</div>
+<div class="block-body" id="b3">
+<div class="instr">Type the words in the correct order, as a full sentence with correct punctuation.</div>
+<div class="wide-row"><div class="lead"><b>01.</b> tested / the / sample / this / was / morning</div><input class="wide-inp" id="wo1" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('wo1')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>02.</b> being / right / the / is / now / calibrated / machine</div><input class="wide-inp" id="wo2" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('wo2')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>03.</b> announced / results / will / the / Friday / be / on</div><input class="wide-inp" id="wo3" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('wo3')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>04.</b> checked / equipment / daily / the / is</div><input class="wide-inp" id="wo4" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('wo4')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>05.</b> already / had / analysed / data / the / been</div><input class="wide-inp" id="wo5" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('wo5')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>06.</b> normally / office / to / go / I / the</div><input class="wide-inp" id="wo6" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('wo6')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>07.</b> lab / this / week / staying / I / late / am / the / at</div><input class="wide-inp" id="wo7" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('wo7')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>08.</b> must / before / verified / submission / data / be / the</div><input class="wide-inp" id="wo8" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('wo8')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>09.</b> was / trial / by / the / conducted / whole / the / team</div><input class="wide-inp" id="wo9" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('wo9')">CHECK</button></div>
+<div class="wide-row"><div class="lead"><b>10.</b> tests / week / running / this / we / are / new / some</div><input class="wide-inp" id="wo10" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('wo10')">CHECK</button></div>
+<button class="main-btn" onclick="done(3)">PROCEED TO DIALOGUE ORDER →</button>
+</div>
+</div>
+
+<!-- SECTION 5: DIALOGUE ORDER -->
+<div class="block" id="s4">
+<div class="block-top" onclick="tog(4)">
+<div class="b-ico">5</div>
+<div class="b-meta"><h2>Sentence Order — Complete the Dialogue</h2><p>Two lab conversations, jumbled — put the lines in order</p></div>
+<span class="b-tag">10 Qs</span>
+<span class="b-chev" id="ch4">▼</span>
+</div>
+<div class="block-body" id="b4">
+<div class="instr">Each dialogue's lines are jumbled below. Type the correct order as letters separated by commas (e.g. C,A,D,B).</div>
+<div class="reading-box"><h4>Dialogue 1</h4>
+A. "Not yet — it's still being calibrated."<br>
+B. "Is the spectrometer ready?"<br>
+C. "OK, let me know when it's done."<br>
+D. "Sure, it should be ready in ten minutes."
+</div>
+<div class="fi-row"><span class="fi-n">Q1</span><span>Order for Dialogue 1:</span><input class="fi-inp" id="d1" style="max-width:160px;" autocomplete="off" placeholder="e.g. B,A,C,D"><button class="chk" onclick="cf('d1')">CHECK</button></div>
+<div class="reading-box"><h4>Dialogue 2</h4>
+A. "It was dissolved this morning, before the meeting."<br>
+B. "Good — send me the purity reading once it's checked."<br>
+C. "When was the sample prepared?"<br>
+D. "Will do, it's being measured right now."
+</div>
+<div class="fi-row"><span class="fi-n">Q2</span><span>Order for Dialogue 2:</span><input class="fi-inp" id="d2" style="max-width:160px;" autocomplete="off" placeholder="e.g. C,A,B,D"><button class="chk" onclick="cf('d2')">CHECK</button></div>
+<div class="instr">Now complete each exchange with your own natural reply, using passive or continuous where appropriate (these are teacher-reviewed).</div>
+<div class="fi-row" style="display:block;"><div>Q3. "Has the report been submitted yet?" — Your reply:</div><input class="fi-inp" id="d3" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('d3')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>Q4. "What are you working on at the moment?" — Your reply:</div><input class="fi-inp" id="d4" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('d4')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>Q5. "How often is the equipment serviced?" — Your reply:</div><input class="fi-inp" id="d5" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('d5')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>Q6. "Who checked the results this morning?" — Your reply:</div><input class="fi-inp" id="d6" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('d6')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>Q7. "Is the new alloy being tested this week?" — Your reply:</div><input class="fi-inp" id="d7" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('d7')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>Q8. "Was the budget approved?" — Your reply:</div><input class="fi-inp" id="d8" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('d8')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>Q9. "Do you usually stay late on Fridays?" — Your reply:</div><input class="fi-inp" id="d9" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('d9')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>Q10. "What's being discussed in today's meeting?" — Your reply:</div><input class="fi-inp" id="d10" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('d10')">✓ DONE</button></div>
+<button class="main-btn" onclick="done(4)">PROCEED TO READING →</button>
+</div>
+</div>
+
+<!-- SECTION 6: READING & COMPREHENSION -->
+<div class="block" id="s5">
+<div class="block-top" onclick="tog(5)">
+<div class="b-ico">6</div>
+<div class="b-meta"><h2>Reading &amp; Comprehension</h2><p>Medium-length passage on rare-earth processing, plus 10 questions</p></div>
+<span class="b-tag">10 Qs</span>
+<span class="b-chev" id="ch5">▼</span>
+</div>
+<div class="block-body" id="b5">
+<div class="reading-box"><h4>Purifying Rare-Earth Compounds</h4>
+Rare-earth elements are rarely found in a pure state. Instead, they are extracted from ore that has been mined and crushed into fine particles. Once the ore is processed, the individual elements must be separated from one another — a step that is complicated by the fact that rare earths share very similar chemical properties. Traditionally, this separation is carried out using a technique called solvent extraction, in which the ore is dissolved in acid and then passed through a series of chemical baths. Each bath is designed to draw out a slightly different element, and the process is often repeated hundreds of times before a sufficiently pure compound is obtained.<br><br>
+In recent years, new methods have been developed that reduce both the cost and the environmental impact of this process. Some laboratories are now testing bio-based extraction techniques, in which naturally occurring bacteria are used to bind to specific elements. Although these methods are still being refined, early results have been promising, and several companies are currently piloting them at a small scale. If the trials are successful, it is expected that bio-based extraction will be adopted more widely within the next decade, reducing the industry's reliance on large volumes of acid.
+</div>
+<div class="instr">Answer in full sentences where possible. Punctuation and spelling are checked (UK/US both accepted).</div>
+<div class="fi-row" style="display:block;"><div>01. Why are rare-earth elements rarely found in a pure state?</div><input class="fi-inp" id="r1" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('r1')">CHECK</button></div>
+<div class="fi-row" style="display:block;"><div>02. What makes separating rare-earth elements from each other difficult?</div><input class="fi-inp" id="r2" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('r2')">CHECK</button></div>
+<div class="fi-row" style="display:block;"><div>03. What is the traditional separation technique called?</div><input class="fi-inp" id="r3" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('r3')">CHECK</button></div>
+<div class="fi-row" style="display:block;"><div>04. In solvent extraction, what is the ore dissolved in?</div><input class="fi-inp" id="r4" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('r4')">CHECK</button></div>
+<div class="fi-row" style="display:block;"><div>05. Roughly how many times might the process be repeated?</div><input class="fi-inp" id="r5" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('r5')">CHECK</button></div>
+<div class="fi-row" style="display:block;"><div>06. What new technique uses naturally occurring bacteria?</div><input class="fi-inp" id="r6" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('r6')">CHECK</button></div>
+<div class="fi-row" style="display:block;"><div>07. According to the passage, how do bacteria help in this new method?</div><input class="fi-inp" id="r7" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('r7')">CHECK</button></div>
+<div class="fi-row" style="display:block;"><div>08. What word describes the early results of bio-based extraction?</div><input class="fi-inp" id="r8" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('r8')">CHECK</button></div>
+<div class="fi-row" style="display:block;"><div>09. When is bio-based extraction expected to be adopted more widely, if trials succeed?</div><input class="fi-inp" id="r9" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('r9')">CHECK</button></div>
+<div class="fi-row" style="display:block;"><div>10. What would the industry rely on less, if bio-based extraction succeeds?</div><input class="fi-inp" id="r10" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="cf('r10')">CHECK</button></div>
+<button class="main-btn" onclick="done(5)">PROCEED TO DISCUSSION →</button>
+</div>
+</div>
+
+<!-- SECTION 7: DISCUSSION -->
+<div class="block" id="s6">
+<div class="block-top" onclick="tog(6)">
+<div class="b-ico">7</div>
+<div class="b-meta"><h2>Discussion</h2><p>Speaking prompts — teacher-led, not auto-marked</p></div>
+<span class="b-tag">10 Qs</span>
+<span class="b-chev" id="ch6">▼</span>
+</div>
+<div class="block-body" id="b6">
+<div class="instr">Discuss each prompt out loud with your teacher. Use passive voice and the correct aspect (simple/continuous) wherever it fits naturally.</div>
+<div class="prompt-card"><b>1.</b> Describe how a sample moves from arrival to result in your own lab, using mostly passive voice.</div>
+<div class="prompt-card"><b>2.</b> What's something you're working on this particular week that's different from your normal routine?</div>
+<div class="prompt-card"><b>3.</b> Do you think bio-based extraction will really replace solvent extraction? Why or why not?</div>
+<div class="prompt-card"><b>4.</b> Tell me about a result you personally achieved recently — use active voice.</div>
+<div class="prompt-card"><b>5.</b> How is equipment normally maintained where you work?</div>
+<div class="prompt-card"><b>6.</b> What's a task that's usually done by someone else, but that you're doing yourself this week?</div>
+<div class="prompt-card"><b>7.</b> Explain one advantage and one disadvantage of a fully automated (passive) lab process.</div>
+<div class="prompt-card"><b>8.</b> What decisions have already been made about your current project?</div>
+<div class="prompt-card"><b>9.</b> Describe a typical Monday morning at work, mixing routine and passive language.</div>
+<div class="prompt-card"><b>10.</b> If a process could be redesigned, what would you change and why?</div>
+<textarea class="ta" id="notes7" placeholder="Optional notes from the discussion..."></textarea>
+<button class="main-btn" onclick="done(6)">PROCEED TO WRITING →</button>
+</div>
+</div>
+
+<!-- SECTION 8: WRITING -->
+<div class="block" id="s7">
+<div class="block-top" onclick="tog(7)">
+<div class="b-ico">8</div>
+<div class="b-meta"><h2>Writing</h2><p>10 short writing tasks, building toward one connected paragraph</p></div>
+<span class="b-tag">10 Qs</span>
+<span class="b-chev" id="ch7">▼</span>
+</div>
+<div class="block-body" id="b7">
+<div class="instr">Write one sentence for each prompt, in the voice/aspect specified. These are teacher-reviewed for content, but a minimum length is checked automatically.</div>
+<div class="fi-row" style="display:block;"><div>01. (passive) Describe how your samples are usually prepared.</div><input class="fi-inp" id="wr1" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('wr1')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>02. (active) Describe one thing you personally did today.</div><input class="fi-inp" id="wr2" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('wr2')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>03. (simple present) State a routine fact about your job.</div><input class="fi-inp" id="wr3" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('wr3')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>04. (present continuous) Say what you are working on this week.</div><input class="fi-inp" id="wr4" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('wr4')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>05. (passive, past) Describe something that was completed last week.</div><input class="fi-inp" id="wr5" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('wr5')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>06. (passive, future) Describe something that will be finished next month.</div><input class="fi-inp" id="wr6" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('wr6')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>07. (passive continuous) Describe something being done right now at work.</div><input class="fi-inp" id="wr7" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('wr7')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>08. (modal passive) Describe something that must be checked before use.</div><input class="fi-inp" id="wr8" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('wr8')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>09. (present perfect passive) Describe something that has already been decided.</div><input class="fi-inp" id="wr9" style="width:100%;min-width:0;margin-top:6px;" autocomplete="off"><button class="chk" style="margin-top:6px;" onclick="markManual('wr9')">✓ DONE</button></div>
+<div class="fi-row" style="display:block;"><div>10. Now combine any three of your sentences above into one short connected paragraph.</div><textarea class="ta" id="wr10" style="margin-top:6px;" placeholder="Combine three sentences here..."></textarea><button class="chk" style="margin-top:6px;" onclick="markManual('wr10')">✓ DONE</button></div>
+<button class="main-btn" onclick="finishLesson(9)">✓ COMPLETE LESSON 9</button>
+<div class="score-card" id="finalSc"></div>
+</div>
+</div>
+
+<div class="lesson-nav">
+<button class="nav-btn" onclick="alert('Open Lesson 8')">← LESSON 08</button>
+<div class="nav-info">B2 PATHWAY · PHASE 3<br>LESSON 09 OF 11</div>
+<button class="nav-btn next" onclick="alert('Open Homework 9')">HOMEWORK 09 →</button>
+</div>
+</div>
+
+<script>
+// Answers live ONLY here — never in placeholders, onclick, or visible HTML.
+const KEYS = {
+  g1:['is tested'],
+  g2:['is calibrating'],
+  g3:['was dissolved'],
+  g4:['am staying',"'m staying"],
+  g5:['will be announced'],
+  g6:['check'],
+  g7:['had already been submitted','had been submitted already'],
+  g8:['is being tested'],
+  g9:['is measured'],
+  g10:['personally handled'],
+  m1:['A'],m2:['B'],m3:['C'],m4:['D'],m5:['E'],m6:['F'],m7:['G'],m8:['H'],m9:['I'],m10:['J'],
+  e1:['I handled the complaint myself.'],
+  e2:['It contains 98 percent purity.','It contains 98% purity.'],
+  e3:['Every day, I check the pH before I start.'],
+  e4:['Right now, I am checking the results with my supervisor.',"Right now, I'm checking the results with my supervisor."],
+  e5:['The report was written by the whole team.'],
+  e6:['The sample was dissolved yesterday.'],
+  e7:['This month, I am staying later than normal because of the audit.',"This month, I'm staying later than normal because of the audit."],
+  e8:['The data must be checked before we submit it.'],
+  e9:['I work at the research centre every day.','I work at the research center every day.'],
+  e10:['The equipment was serviced last week.'],
+  wo1:['The sample was tested this morning.'],
+  wo2:['The machine is being calibrated right now.'],
+  wo3:['The results will be announced on Friday.'],
+  wo4:['The equipment is checked daily.'],
+  wo5:['The data had already been analysed.','The data had already been analyzed.'],
+  wo6:['I normally go to the office.'],
+  wo7:['I am staying late at the lab this week.',"I'm staying late at the lab this week."],
+  wo8:['The data must be verified before submission.'],
+  wo9:['The trial was conducted by the whole team.'],
+  wo10:['We are running some new tests this week.'],
+  d1:['B,A,D,C'],
+  d2:['C,A,D,B']
+};
+const HINTS = {
+  g1:'Routine, passive → simple present passive: is/are + past participle.',
+  g2:'Happening right now, active → present continuous.',
+  g3:'Finished action, passive → was/were + past participle.',
+  g4:'Temporary period → present continuous.',
+  g5:'Future, passive → will be + past participle.',
+  g6:'Routine, active, simple present, base form (no -s after "I").',
+  g7:'Earlier action before another past action → past perfect passive: had been + past participle.',
+  g8:'Happening now, passive → is/are being + past participle.',
+  g9:'Routine, passive → simple present passive.',
+  g10:'Active — you did it — plus an adverb between subject and verb.',
+  e1:'This should be active: "I handled it," not "I was handled it."',
+  e2:'No passive needed — active simple present: "It contains..."',
+  e3:'Routine ("every day") → simple present, not continuous.',
+  e4:'"Right now" needs present continuous, not simple present.',
+  e5:'Past participle of "write" is "written," not "wrote."',
+  e6:'This is a finished action → past simple passive: was dissolved.',
+  e7:'Contracted or full form of "am staying" both work — check the rest of the sentence too.',
+  e8:'Modal passive needs "be": must be checked, not must checked.',
+  e9:'Routine → simple present, not continuous.',
+  e10:'Past participle of "service" is "serviced."',
+  wo1:'Subject + was + past participle + time phrase.',
+  wo2:'Subject + is being + past participle + time phrase.',
+  wo3:'Subject + will be + past participle + time phrase.',
+  wo4:'Subject + is + past participle + adverb.',
+  wo5:'Subject + had already been + past participle.',
+  wo6:'Adverb of frequency usually comes before the main verb.',
+  wo7:'Subject + am + verb-ing + place + time phrase.',
+  wo8:'Subject + must be + past participle + time phrase.',
+  wo9:'Subject + was + past participle + by + agent.',
+  wo10:'Subject + are + verb-ing + object + time phrase.',
+  d1:'Think about which question comes first, then the answer, then the follow-up.',
+  d2:'The question about timing should come first.'
+};
+function norm(s){return s.replace(/[^a-zA-Z0-9%.,'!? -]/g,'').trim().toLowerCase().replace(/\s+/g,' ');}
+function normLoose(s){return norm(s).replace(/[.,!?]+$/,'');}
+function ensureHint(el){let h=document.getElementById('hint-'+el.id);if(!h){h=document.createElement('div');h.className='hint';h.id='hint-'+el.id;h.textContent=HINTS[el.id]||'Check your grammar, spelling, and punctuation, then try again.';el.insertAdjacentElement('afterend',h);}return h;}
+function cf(id){const el=document.getElementById(id);if(!el)return;const isShort=id.startsWith('g')||id.startsWith('m')||id.startsWith('d');const v=isShort?normLoose(el.value):norm(el.value);const ok=KEYS[id]&&KEYS[id].some(a=>(isShort?normLoose(a):norm(a))===v);el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);const h=ensureHint(el);h.classList.toggle('show',!ok);}
+function markManual(id){const el=document.getElementById(id);if(el.value.trim().length>8){el.classList.add('ok');el.classList.remove('no');}else{el.classList.add('no');}}
+
+const comp=new Array(8).fill(false);
+function upd(){const d=comp.filter(Boolean).length;const s=document.getElementById('steps').children;for(let i=0;i<s.length;i++){s[i].classList.remove('done','active');if(i<d)s[i].classList.add('done');else if(i===d)s[i].classList.add('active');}document.getElementById('pct').textContent=Math.round(d/8*100)+'%';}
+function tog(i){const b=document.getElementById('b'+i);const c=document.getElementById('ch'+i);b.classList.toggle('open');if(b.classList.contains('open')){b.style.maxHeight='20000px';b.style.padding='18px';if(c)c.style.transform='rotate(180deg)';}else{b.style.maxHeight='0';b.style.padding='0 18px';if(c)c.style.transform='';}}
+function done(i){comp[i]=true;upd();const nb=document.getElementById('b'+(i+1));if(nb&&!nb.classList.contains('open')){nb.classList.add('open');nb.style.maxHeight='20000px';nb.style.padding='18px';const nc=document.getElementById('ch'+(i+1));if(nc)nc.style.transform='rotate(180deg)';document.getElementById('s'+(i+1))?.scrollIntoView({behavior:'smooth',block:'start'});}}
+function finishLesson(num){comp[7]=true;upd();const sc=document.getElementById('finalSc');sc.innerHTML='<div class="sc-val">✓</div><div class="sc-label">Lesson '+num+' Complete</div><div class="sc-sub">All 8 sections done. Proceed to the homework to consolidate.</div>';sc.classList.add('show');sc.scrollIntoView({behavior:'smooth'});}
+
+const LS_KEY='onur_b2_lesson9_v2';
+function saveProgress(){const s={comp:comp,inputs:{}};document.querySelectorAll('input[id],textarea[id]').forEach(e=>{s.inputs[e.id]=e.value;});try{localStorage.setItem(LS_KEY,JSON.stringify(s));showSaveToast();}catch(e){}}
+function loadProgress(){try{const r=localStorage.getItem(LS_KEY);if(!r)return;const s=JSON.parse(r);if(s.comp){s.comp.forEach((v,i)=>{comp[i]=v;});upd();comp.forEach((v,i)=>{if(v){const b=document.getElementById('b'+i);const c=document.getElementById('ch'+i);if(b&&!b.classList.contains('open')){b.classList.add('open');b.style.maxHeight='20000px';b.style.padding='18px';if(c)c.style.transform='rotate(180deg)';}}});}if(s.inputs){Object.entries(s.inputs).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.value=val;});}}catch(e){}}
+function clearProgress(){if(confirm('Clear all saved progress and answers for this lesson?')){localStorage.removeItem(LS_KEY);location.reload();}}
+function showSaveToast(){const t=document.getElementById('save-toast');if(!t)return;t.style.opacity='1';t.style.transform='translateY(0)';setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(10px)';},2000);}
+document.addEventListener('input',()=>saveProgress());
+document.addEventListener('DOMContentLoaded',loadProgress);
+</script>
+<div id="save-toast">&#10003; PROGRESS SAVED</div>
+<div class="save-bar">
+<button class="save-btn clear" onclick="clearProgress()">RESET</button>
+<button class="save-btn" onclick="saveProgress()">SAVE PROGRESS</button>
+</div>
+</body>
+</html>
